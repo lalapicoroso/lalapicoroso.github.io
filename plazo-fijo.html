@@ -51,7 +51,7 @@
             <p class="ed-intro" data-es="Una prueba de concepto para uno de los bancos más grandes de Argentina. En lugar de pedirle a la gente que calcule sola cuánto dinero puede separar y por cuánto tiempo, <mark class='hl'>un agente se lo sugiere y la persona decide</mark>.">A proof of concept for one of Argentina’s largest banks. Instead of asking people to work out on their own how much money they can set aside and for how long, <mark class="hl">an agent suggests it and the person decides</mark>.</p>
           </div>
           <dl class="ed-meta">
-            <div><dt data-es="Rol">Role</dt><dd data-es="Senior Product Designer, de punta a punta">Senior Product Designer, end to end</dd></div>
+            <div><dt data-es="Rol">Role</dt><dd data-es="Líder de diseño de la prueba de concepto (única diseñadora)">Design lead on the proof of concept (sole designer)</dd></div>
             <div><dt data-es="Cliente">Client</dt><dd data-es="Uno de los bancos más grandes de Argentina">One of Argentina’s largest banks</dd></div>
             <div><dt data-es="Alcance">Scope</dt><dd data-es="App mobile · WhatsApp · Ahorro">Mobile banking app · WhatsApp · Savings</dd></div>
             <div><dt data-es="Período">Timeline</dt><dd>2026</dd></div>
@@ -67,6 +67,7 @@
         <figure class="ed-stage ed-stage--flush"><img src="assets/plazo-fijo/hero-v2.jpg" alt="Three screens: a suggestion card on the bank's home screen, the agent's proposal to set aside $300,000 for 30 days, and the term deposits overview" data-es-a-alt="Tres pantallas: una sugerencia en el inicio del banco, la propuesta del agente de separar $300.000 por 30 días y el resumen de plazos fijos"></figure>
       </div>
     </section>
+
 
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap reveal">
@@ -134,8 +135,8 @@
 
         <div class="ed-sub-block">
           <h3 class="ed-h4 ed-h4--big ed-h4--num" data-es="3. El agente tiene un color, no un personaje">3. The agent has a color, not a persona</h3>
-          <div class="ed-lead"><p data-es="Sin avatar ni nombre: el agente habla como la app. Se lo reconoce por el verde agua y un destello, y esa es la regla que sostiene todo el sistema: <mark class='hl'>si algo es agua, lo está diciendo o sugiriendo el agente</mark>. El violeta queda para lo que confirma la persona.">No avatar, no name: the agent speaks like the app. It’s recognized by agua and a spark, and that’s the rule holding the whole system together: <mark class="hl">if something is agua, the agent is saying or suggesting it</mark>. Violet is for what the person confirms.</p></div>
-          <figure class="ed-shot ed-shot--bare"><img src="assets/plazo-fijo/ds-agent-v2.webp" alt="A suggestion card with the agua agent color, next to the rules for using it" data-es-a-alt="Una tarjeta de sugerencia con el color agua del agente, junto a las reglas para usarlo" loading="lazy"></figure>
+          <div class="ed-lead"><p data-es="Sin avatar ni nombre: el agente habla como la app. Se lo reconoce por el verde agua y un destello, y esa es la regla que sostiene todo el sistema: <mark class='hl'>si algo es agua, lo está diciendo o sugiriendo el agente</mark>. El violeta queda para lo que confirma la persona.">No avatar, no name: the agent speaks like the app. It’s recognized by aqua and a spark, and that’s the rule holding the whole system together: <mark class="hl">if something is aqua, the agent is saying or suggesting it</mark>. Violet is for what the person confirms.</p></div>
+          <figure class="ed-shot ed-shot--bare"><img src="assets/plazo-fijo/ds-agent-v2.webp" alt="A suggestion card with the aqua agent color, next to the rules for using it" data-es-a-alt="Una tarjeta de sugerencia con el color agua del agente, junto a las reglas para usarlo" loading="lazy"></figure>
         </div>
 
         <div class="ed-sub-block">
@@ -150,7 +151,7 @@
       <div class="cs-wrap reveal">
         <p class="ed-label" data-es="Estados y casos borde">States and edge cases</p>
         <h2 class="ed-h2" data-es="Cada estado, <span class='accent'>mapeado antes que las pantallas.</span>">Every state, <span class="accent">mapped before the screens.</span></h2>
-        <div class="ed-lead"><p data-es="Un agente que mueve dinero no puede tener huecos. Antes de diseñar la UI armé el mapa completo: qué lo dispara, qué reglas chequea, qué hace según el nivel de confianza, qué decide la persona y qué pasa al vencer. Los colores siguen la regla del sistema: <mark class='hl'>agua es el agente, violeta es la persona</mark>.">An agent that moves money can’t have gaps. Before designing the UI, I mapped every state: what triggers it, which rules it checks, what it does at each trust level, what the person decides, and what happens at maturity. Colors follow the system rule: <mark class="hl">agua is the agent, violet is the person</mark>.</p></div>
+        <div class="ed-lead"><p data-es="Un agente que mueve dinero no puede tener huecos. Antes de diseñar la UI armé el mapa completo: qué lo dispara, qué reglas chequea, qué hace según el nivel de confianza, qué decide la persona y qué pasa al vencer. Los colores siguen la regla del sistema: <mark class='hl'>agua es el agente, violeta es la persona</mark>.">An agent that moves money can’t have gaps. Before designing the UI, I mapped every state: what triggers it, which rules it checks, what it does at each trust level, what the person decides, and what happens at maturity. Colors follow the system rule: <mark class="hl">aqua is the agent, violet is the person</mark>.</p></div>
 
         <div class="sm" role="img" aria-label="State map of the agentic term deposit" data-es-a-aria-label="Mapa de estados del plazo fijo con agente">
           <div class="sm__legend">
@@ -204,14 +205,35 @@
       </div>
     </section>
 
+    <section class="cs-section cs-section--tint ed-section" id="agent-decides">
+      <div class="cs-wrap reveal">
+        <p class="ed-label" data-es="Cómo decide el agente">How the agent decides</p>
+        <h2 class="ed-h2" data-es="El modelo habla, <span class='accent'>el banco pone los números.</span>">The model talks, <span class="accent">the bank owns the numbers.</span></h2>
+        <div class="ed-lead">
+          <p data-es="El agente trabaja con señales reales: saldos, patrones de ingreso y cuánto tiempo pasa el dinero quieto. Solo actúa dentro de reglas estrictas: nunca toca la reserva que define la persona, y cada sugerencia queda dentro de límites que controla el banco.">The agent works from real signals: balances, income patterns, and how long money sits idle. It only acts within strict rules: it never touches the reserve the person sets, and every suggestion stays inside limits the bank controls.</p>
+          <p data-es="El modelo se encarga del lenguaje: entender lo que pide la persona y explicar cada sugerencia en palabras simples. <mark class='hl'>Nunca escribe un número.</mark> Saldos, tasas, intereses y fechas siempre vienen de los sistemas del banco, no del modelo.">The model handles language: understanding what the person asks and explaining suggestions in plain words. <mark class="hl">It never writes a number.</mark> Balances, rates, interest and dates always come from the bank’s systems, not the model.</p>
+          <p data-es="Si después de la reserva no sobra dinero, el agente no dice nada: no aparece ninguna sugerencia. Si falta un monto o un pedido puede significar dos cosas, no adivina: hace una sola pregunta corta, con hasta tres respuestas rápidas. Y todo lo que sugiere o hace queda en la actividad, con la fecha y la regla aplicada.">When nothing is left after the reserve, the agent stays quiet: no suggestion shows up. When an amount is missing or a request could mean two things, it doesn’t guess: it asks one short question, with up to three quick answers. And everything it suggests or does is logged in the activity, with the date and the rule applied.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="tradeoffs">
+      <div class="cs-wrap reveal">
+        <p class="ed-label" data-es="Trade-offs">Trade-offs</p>
+        <div class="ed-lead">
+          <p data-es="La decisión más grande fue que “Proponeme” fuera el nivel por defecto de la escalera de confianza. Un banco nunca debería mover dinero sin un consentimiento explícito, pero un agente que solo avisa no suma valor: el nivel por defecto tenía que ganarse la confianza sin pedirla a ciegas. También le di al agente un color, no un personaje: es una herramienta para decisiones financieras serias, no un compañero, y una personalidad falsa erosionaría justo la confianza que el producto necesita. Por último, en WhatsApp todo lo que mueve dinero nuevo deriva a la app del banco para confirmar con Face ID, así la verificación queda donde el banco puede garantizarla.">The biggest call was making “Suggest” the default level of the trust ladder. A bank should never move money without explicit consent, but a notify-only agent adds no value, so the default had to earn trust without asking for it blindly. I also gave the agent a color, not a persona: this is a tool for serious financial decisions, not a companion, and a fake personality would erode exactly the trust the product needs. Finally, on WhatsApp anything that moves new money hands off to the bank’s app to confirm with Face ID, so verification stays where the bank can guarantee it.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="cs-section cs-section--tint ed-section" id="design-system">
       <div class="cs-wrap reveal">
         <p class="ed-label">Design system</p>
         <h2 class="ed-h2" data-es="Un módulo con identidad propia.">A module with its own identity.</h2>
-        <div class="ed-lead"><p data-es="Vive adentro de la app del banco, que conserva su navegación, pero el módulo se permite ser más wallet que banco tradicional: superficies claras apenas teñidas, un bloque oscuro con brillo para lo importante, un violeta para la acción y el agua para el agente. Antes de cerrar la paleta probé varias combinaciones sobre las mismas pantallas.">It lives inside the bank’s app, which keeps its navigation, but the module allows itself to feel more like a wallet than a traditional bank: lightly tinted surfaces, a dark glowing block for what matters, violet for action and agua for the agent. I tried several combinations on the same screens before settling the palette.</p></div>
+        <div class="ed-lead"><p data-es="Vive adentro de la app del banco, que conserva su navegación, pero el módulo se permite ser más wallet que banco tradicional: superficies claras apenas teñidas, un bloque oscuro con brillo para lo importante, un violeta para la acción y el agua para el agente. Antes de cerrar la paleta probé varias combinaciones sobre las mismas pantallas.">It lives inside the bank’s app, which keeps its navigation, but the module allows itself to feel more like a wallet than a traditional bank: lightly tinted surfaces, a dark glowing block for what matters, violet for action and aqua for the agent. I tried several combinations on the same screens before settling the palette.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="assets/plazo-fijo/ds-color.webp" alt="The palette and the money bar, where each segment has its label underneath" data-es-a-alt="La paleta y la barra de dinero, donde cada tramo tiene su label debajo" loading="lazy"></figure>
         <figure class="ed-shot ed-shot--bare"><img src="assets/plazo-fijo/ds-components.webp" alt="Components: buttons, chips, selection, amount stepper, list rows and notices" data-es-a-alt="Componentes: botones, chips, selección, selector de monto, filas de lista y avisos" loading="lazy"></figure>
-        <p class="cs-proto__open"><a href="assets/plazo-fijo/design-system.html?v=20261116" target="_blank" rel="noopener" data-es="Ver el mini design system ↗">See the mini design system ↗</a></p>
+        <p class="cs-proto__open"><a href="assets/plazo-fijo/design-system.html?v=20261201" target="_blank" rel="noopener" data-es="Ver el mini design system ↗">See the mini design system ↗</a></p>
       </div>
     </section>
 
@@ -232,7 +254,7 @@
         <figure class="ed-shot ed-shot--bare ed-shot--strip"><img src="assets/plazo-fijo/whatsapp-setup-v2.webp" alt="On WhatsApp: choosing how much help you want in a native list, the proposal with its image card, the review, and the confirmation with Face ID in the bank's app" data-es-a-alt="En WhatsApp: elegir cuánta ayuda querés en una lista nativa, la propuesta con su tarjeta, la revisión y la confirmación con Face ID en la app del banco" loading="lazy"></figure>
         <div class="ed-methods">
           <div><p class="ed-methods__n" data-es="WhatsApp propone, la app confirma">WhatsApp proposes, the app confirms</p><span class="ed-methods__big" data-es="El dinero nuevo necesita Face ID, así que el chat deriva a la app. Renovar un plazo fijo es un toque en el chat.">New money needs Face ID, so the chat hands off to the app. Renewing a deposit is one tap in the chat.</span></div>
-          <div><p class="ed-methods__n" data-es="Un símbolo, no un color">A symbol, not a color</p><span class="ed-methods__big" data-es="Sin el verde agua, cada mensaje del agente arranca con ✦.">Without the agua color, every agent message starts with ✦.</span></div>
+          <div><p class="ed-methods__n" data-es="Un símbolo, no un color">A symbol, not a color</p><span class="ed-methods__big" data-es="Sin el verde agua, cada mensaje del agente arranca con ✦.">Without the aqua color, every agent message starts with ✦.</span></div>
           <div><p class="ed-methods__n" data-es="La marca vive en la imagen">The brand lives in the image</p><span class="ed-methods__big" data-es="Las tarjetas las arma el banco con datos, nunca el modelo. El texto repite cada número.">Cards are rendered by the bank from data, never by the model. The text repeats every number.</span></div>
           <div><p class="ed-methods__n" data-es="Escribilo como lo decís">Type it the way you say it</p><span class="ed-methods__big" data-es="“400 lucas” funciona. El modelo entiende palabras; los números son del banco.">“400 lucas” works. The model reads words; the bank owns every number.</span></div>
         </div>
@@ -241,25 +263,22 @@
         <p class="ed-sub" style="margin-top:var(--ed-gap-xl)" data-es="El prototipo de WhatsApp: 25 pasos, cada uno con el componente nativo que usa y por qué. El chat está en español, como el producto.">The WhatsApp prototype: 25 steps, each with the native component it uses and why. The chat is in Spanish, like the product.</p>
         <div class="cs-proto cs-proto--wa"><iframe src="assets/plazo-fijo/whatsapp.html?v=20261116" title="Interactive WhatsApp prototype of the agentic term deposits" data-es-a-title="Prototipo interactivo de WhatsApp de los plazos fijos con agente" loading="lazy"></iframe></div>
         <p class="cs-proto__open"><a href="assets/plazo-fijo/whatsapp.html?v=20261116" target="_blank" rel="noopener" data-es="Abrir el prototipo de WhatsApp en pantalla completa ↗">Open the WhatsApp prototype full screen ↗</a></p>
-        <p class="cs-proto__open"><a href="assets/plazo-fijo/whatsapp-system.html?v=20261116" target="_blank" rel="noopener" data-es="Ver el sistema: componentes, specs y reglas del modelo ↗">See the system: components, specs and model rules ↗</a></p>
+        <p class="cs-proto__open"><a href="assets/plazo-fijo/whatsapp-system.html?v=20261201" target="_blank" rel="noopener" data-es="Ver el sistema: componentes, specs y reglas del modelo ↗">See the system: components, specs and model rules ↗</a></p>
       </div>
     </section>
 
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap reveal">
-        <p class="ed-label" data-es="Qué podría refutarlo">What could prove me wrong</p>
+        <p class="ed-label" data-es="Cómo lo validaría">How I’d validate it</p>
         <h2 class="ed-h2" data-es="Una prueba de concepto, <span class='accent'>lista para testear.</span>">A proof of concept, <span class="accent">ready to test.</span></h2>
-        <p class="ed-band__intro" data-es="No se construyó ni se midió nada todavía. Así lo validaría.">Nothing was built or measured yet. This is how I would validate it.</p>
-        <div class="ed-band__cols">
-          <ol class="ed-band__list ed-band__list--plain">
-            <li><b><span data-es="Flujo guiado contra agente">Guided flow versus agent</span></b><span data-es="¿Con cuál la gente decide más rápido y con más seguridad?">Which one helps people decide faster and with more confidence?</span></li>
-            <li><b><span data-es="¿Qué nivel eligen?">Which level do people pick?</span></b><span data-es="Si la mayoría se queda en “Avisame”, la confianza todavía no está.">If most stay on “Just notify me”, the trust isn’t there yet.</span></li>
-          </ol>
-          <ol class="ed-band__list ed-band__list--plain">
-            <li><b><span data-es="¿Se entiende la sugerencia?">Is the suggestion clear?</span></b><span data-es="Que puedan explicar cuándo cobran y diferenciar capital de intereses.">Can people explain when they get paid, and tell capital from interest?</span></li>
-            <li><b><span data-es="Control y salida">Control and exit</span></b><span data-es="Que puedan pausar, cambiar o decir que no sin sentir presión.">Can they pause, change or say no without feeling pressured?</span></li>
-          </ol>
-        </div>
+        <p class="ed-band__intro" data-es="No salió a producción ni se midió nada todavía. Así lo validaría.">Nothing was shipped or measured yet. This is how I would validate it.</p>
+        <ol class="ed-band__list ed-band__list--plain">
+          <li><b><span data-es="1. Test de concepto">1. Concept test</span></b><span data-es="¿Pueden explicar qué es el agente y qué no es? El éxito es que lo describan bien, sin ayuda.">Can users explain back what the agent is and isn’t? Success looks like users describing it accurately, unaided.</span></li>
+          <li><b><span data-es="2. Calibrar la confianza">2. Trust calibration</span></b><span data-es="¿Qué nivel de la escalera eligen para una primera sugerencia? Si la mayoría se queda en “Avisame”, la confianza todavía no está.">Which ladder level do users choose for a first suggestion? If most stay on “Just notify me”, the trust isn’t there yet.</span></li>
+          <li><b><span data-es="3. Cuando no hay sugerencia">3. Nothing-to-suggest test</span></b><span data-es="Cuando no sobra dinero o faltan datos, ¿el silencio del agente se lee como honesto o como roto? El éxito es que lo llamen transparente, no incompleto.">When there’s nothing left or data is missing, does the agent’s silence read as honest or broken? Success is users calling it transparent, not incomplete.</span></li>
+          <li><b><span data-es="4. Pase de WhatsApp a la app">4. WhatsApp handoff</span></b><span data-es="“WhatsApp propone, la app confirma”: ¿entienden por qué y lo completan sin ayuda?">“WhatsApp proposes, the app confirms”: do users understand why, and complete it without help?</span></li>
+        </ol>
+        <p class="ed-band__intro" style="margin-top:var(--ed-gap-l)" data-es="Limitaciones: todavía no hay usuarios reales ni datos en vivo; todas las tasas y cifras son ilustrativas.">Limitations: no real users or live data yet; all rates and figures are illustrative.</p>
       </div>
     </section>
 
