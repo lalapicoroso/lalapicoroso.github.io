@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* v20261208j: always start at the top on refresh; section hashes (#work etc.) are ignored on reload only */
+(function(){try{history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;
+if((t==='reload'||t==='back_forward')&&/^#(top|work|about|contacto)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}
+if(location.hash&&/^#(top|work|about|contacto)$/.test(location.hash))return;
+var u=false;['wheel','touchstart','keydown','mousedown','click','hashchange'].forEach(function(e){addEventListener(e,function(){u=true},{passive:true,once:true})});
+var s=Date.now();(function f(){if(u||Date.now()-s>2500)return;var r=document.getElementById('root');if(r&&r.scrollTop)r.scrollTop=0;if(window.scrollY)scrollTo(0,0);requestAnimationFrame(f)})();}catch(e){}})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
