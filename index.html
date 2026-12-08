@@ -7,6 +7,11 @@ if((t==='reload'||t==='back_forward')&&/^#(top|work|about|contacto)$/.test(locat
 if(location.hash&&/^#(top|work|about|contacto)$/.test(location.hash))return;
 var u=false;['wheel','touchstart','keydown','mousedown','click','hashchange'].forEach(function(e){addEventListener(e,function(){u=true},{passive:true,once:true})});
 var s=Date.now();(function f(){if(u||Date.now()-s>2500)return;var r=document.getElementById('root');if(r&&r.scrollTop)r.scrollTop=0;if(window.scrollY)scrollTo(0,0);requestAnimationFrame(f)})();}catch(e){}})();</script>
+<script>/* v20261208l: align braille variant to the baseline */
+(function(){var B=/[\u2800-\u28FF]/,cv=document.createElement('canvas').getContext('2d');function fix(el){var s=el.querySelector('.lh__sz'),w=el.querySelector('.lh__w');if(!s||!w)return;var t=s.textContent||'';if(B.test(t)){var cs=getComputedStyle(w);cv.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;cv.textBaseline='alphabetic';var d=cv.measureText(t).actualBoundingBoxDescent;el.style.setProperty('--brs',(d<0?-d:0).toFixed(1)+'px');el.setAttribute('data-br','1')}else{el.removeAttribute('data-br')}}
+function init(){var el=document.getElementById('lhword');if(!el){return setTimeout(init,100)}fix(el);new MutationObserver(function(){fix(el)}).observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']})}
+init()})();</script>
+
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +26,7 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
 <link rel="icon" type="image/png" sizes="64x64" href="1-favicon-circle.png">
 <link rel="icon" type="image/png" sizes="32x32" href="1-favicon-circle.png">
 <link rel="apple-touch-icon" href="2-apple-touch-circle.png">
-<link rel="stylesheet" href="1-main-spin-v10.css?v=20261208k">
+<link rel="stylesheet" href="1-main-spin-v11.css?v=20261208l">
 </head>
 <body>
 <div id="root"></div>
