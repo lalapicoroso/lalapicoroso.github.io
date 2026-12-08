@@ -14,14 +14,14 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
 <link rel="icon" type="image/png" sizes="64x64" href="1-favicon-circle.png">
 <link rel="icon" type="image/png" sizes="32x32" href="1-favicon-circle.png">
 <link rel="apple-touch-icon" href="2-apple-touch-circle.png">
-<link rel="stylesheet" href="352-main.css">
+<link rel="stylesheet" href="2-main-spotify.css">
 </head>
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-main-approved3s.js"></script>
+<script src="1-main-spotify.js"></script>
 <script>
 setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove();document.documentElement.classList.remove('intro-pending')},10000);
 </script>
