@@ -26,14 +26,30 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
 <link rel="icon" type="image/png" sizes="64x64" href="1-favicon-circle.png">
 <link rel="icon" type="image/png" sizes="32x32" href="1-favicon-circle.png">
 <link rel="apple-touch-icon" href="2-apple-touch-circle.png">
-<link rel="stylesheet" href="3-main-spin-v15.css?v=20261208r">
+<link rel="stylesheet" href="1-main-spin-v16.css?v=20261208s">
+<script>/* v20261208s: dialpad call pill demo, plays only while visible */
+(function(){var T=[[1,1800],[2,1700],['pick',900],[3,1700],[5,5200],['close',900]];
+function w(c,sel){var e=c.querySelector(sel);return e?Math.ceil(e.getBoundingClientRect().width)+2:0}
+function setW(c,st){var a=c.querySelector('.cp__action');if(!a)return;var m={1:'.cp__btn--gen',2:'.cp__btn--len',3:'.cp__btn--busy',5:'.cp__resolved'}[st];var extra=st===5?Math.ceil(parseFloat(getComputedStyle(c).fontSize)*0.3):0;var aw=w(c,m)+extra;a.style.width=aw+'px';c.style.setProperty('--aw',(aw+Math.ceil(parseFloat(getComputedStyle(c).fontSize)*0.9))+'px')}
+function init(c){if(c.__ctl)return;c.__ctl=1;var vis=false,i=0,timer=null;
+function step(){var t=T[i%T.length];i++;var k=t[0];
+if(k==='pick'){c.classList.add('is-picked')}
+else if(k==='close'){c.classList.add('is-closing');setTimeout(function(){if(c.classList.contains('is-closing'))c.setAttribute('data-state','0')},520)}
+else{c.classList.remove('is-closing');if(k===1)c.classList.remove('is-picked');c.setAttribute('data-state',k);setW(c,k)}
+timer=setTimeout(function(){if(vis)step();else timer=null},t[1])}
+setW(c,1);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!timer)step()},{threshold:.4}).observe(c)}else{vis=true;step()}
+window.addEventListener('resize',function(){setW(c,+c.getAttribute('data-state')||1)})}
+function scan(){var c=document.querySelectorAll('.cp');for(var j=0;j<c.length;j++)init(c[j])}
+setInterval(scan,600)})();
+</script>
 </head>
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-main-songs3.js?v=20261208n"></script>
+<script src="2-main-songs4.js?v=20261208s"></script>
 <script>
 setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove();document.documentElement.classList.remove('intro-pending')},10000);
 </script>
