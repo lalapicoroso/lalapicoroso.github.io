@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch(e){}
+</script>
+<style>#intro-gate{display:none}html.intro-pending #intro-gate{display:block;position:fixed;inset:0;background:#0a0a0b;z-index:9998}</style>
 <title>Lala Picoroso - Senior Product Designer</title>
 <meta name="description" content="Portfolio of Lala Picoroso, senior product designer with 12+ years across fintech, healthcare, marketplaces and AI. Agentic UX and design systems.">
 <meta property="og:title" content="Lala Picoroso - Senior Product Designer">
@@ -14,7 +18,12 @@
 </head>
 <body>
 <div id="root"></div>
+<div id="intro-gate"></div>
+<noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="353-main.js"></script>
+<script src="1-main-gated.js"></script>
+<script>
+setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove();document.documentElement.classList.remove('intro-pending')},10000);
+</script>
 </body>
 </html>
