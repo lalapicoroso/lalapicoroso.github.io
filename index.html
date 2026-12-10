@@ -82,13 +82,50 @@ main.pj .cs-eyebrow{margin-top:0!important}
   .pj .ed-after > h3.ed-h4{font-size:20px!important;line-height:1.2!important;letter-spacing:-0.01em!important;margin-bottom:14px!important}
 }
 </style>
+<style>/* v20261210n: one type scale, one spacing scale, one numbers card, across every case page */
+main.pj h2.ed-h2,main.pj h3.ed-h2{font-size:54.4px!important;line-height:1.06!important;letter-spacing:-.02em!important;font-weight:800!important;margin-bottom:0!important}
+main.pj h3.ed-h4,main.pj h3.ed-h4--big{font-size:25.6px!important;line-height:1.2!important;letter-spacing:-.01em!important;font-weight:800!important;margin-bottom:0!important}
+main.pj h3.ed-h4.ed-eyebrow{font-size:12.8px!important;line-height:1.4!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-weight:700!important;color:#4a4a5a!important;margin-bottom:0!important}
+main.pj .ed-lead{font-size:19.2px!important;line-height:1.6!important;font-weight:400!important;margin-top:0!important}
+main.pj .ed-sub{font-size:15px!important;line-height:1.5!important}
+main.pj h1 + .ed-lead,main.pj h2 + .ed-lead,main.pj h3 + .ed-lead{margin-top:14px!important}
+main.pj .ed-lead + *{margin-top:32px!important}
+main.pj .ed-sub-block{margin-top:32px!important}
+main.pj .ed-sub-block ~ .ed-sub-block{margin-top:56px!important}
+main.pj .cs-wrap > h3.ed-h4:not(:first-child){margin-top:56px!important}
+main.pj h2.ed-h2 + .ed-sub-block,main.pj h2.ed-h2 + .ed-list,main.pj h2.ed-h2 + .ed-learn,main.pj h2.ed-h2 + .ed-dive__grid,main.pj h2.ed-h2 + .ed-valid__grid,main.pj h2.ed-h2 + .ed-methods,main.pj h2.ed-h2 + .ed-journey,main.pj h2.ed-h2 + .stats,main.pj h2.ed-h2 + .ed-band__list{margin-top:32px!important}
+main.pj .ed-stats > div,main.pj .ed-result,main.pj .stats > .stat{background:#fff!important;border:2px solid #14141f!important;border-radius:12px!important;box-shadow:4px 4px 0 #14141f!important;padding:20px!important}
+main.pj .ed-stats b,main.pj .ed-stats .stat__num,main.pj .stats .stat__num,main.pj .ed-result .ed-result__num{display:block!important;font-size:56px!important;line-height:1!important;font-weight:900!important;letter-spacing:-.03em!important;color:#ff3d8b!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0 0 10px!important;white-space:nowrap!important;max-width:100%!important}
+main.pj .ed-result__what{font-size:17px!important;line-height:1.35!important;font-weight:700!important;color:#14141f!important;margin:0 0 8px!important}
+main.pj .ed-result__why,main.pj .ed-stats > div > span:not(.stat__num),main.pj .stat p{font-size:15px!important;line-height:1.5!important;color:#4a4a5a!important;margin:0!important;display:block!important}
+main.pj .ed-band__list li{padding:20px!important}
+main.pj .ed-band__list li b{display:block!important}
+main.pj .ed-band__list li b i{display:block!important;font-style:normal!important;font-size:12.8px!important;letter-spacing:.08em!important;color:#8b86a3!important;margin-bottom:8px!important}
+main.pj .ed-band__list li b span{display:block!important;font-size:25.6px!important;line-height:1.15!important;font-weight:800!important;overflow-wrap:break-word!important}
+main.pj .accent,main.pj mark.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (min-width:761px){
+  main.pj .cs-proto{height:auto!important;min-height:960px!important;max-height:none!important}
+  main.pj .cs-proto--wa{min-height:1150px!important}
+}
+@media (max-width:760px){
+  main.pj h2.ed-h2,main.pj h3.ed-h2{font-size:30.4px!important;line-height:1.08!important}
+  main.pj h3.ed-h4,main.pj h3.ed-h4--big{font-size:20px!important;line-height:1.2!important}
+  main.pj .ed-lead{font-size:16.32px!important;line-height:1.6!important}
+  main.pj .ed-sub-block{margin-top:20px!important}
+  main.pj .ed-sub-block ~ .ed-sub-block{margin-top:32px!important}
+  main.pj .cs-wrap > h3.ed-h4:not(:first-child){margin-top:32px!important}
+  main.pj .ed-stats b,main.pj .ed-stats .stat__num,main.pj .stats .stat__num,main.pj .ed-result .ed-result__num{font-size:40px!important}
+  main.pj .cs-proto,main.pj .cs-proto--wa{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  main.pj .ed-band__list li b span{font-size:20px!important}
+}
+</style>
 </head>
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-1-main-songs25.js?v=20261210u"></script>
+<script src="1-1-main-songs28.js?v=20261210x"></script>
 <script src="2-main-arrows1.js?v=20261210a"></script>
 <script>/* if the new Clip card shot is missing, fall back to the live one */
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/1-9-clip-card\.webp/.test(t.src)){t.src='./5-clip-card.webp';}},true);</script>
