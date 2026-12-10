@@ -43,13 +43,19 @@ window.addEventListener('resize',function(){setW(c,+c.getAttribute('data-state')
 function scan(){var c=document.querySelectorAll('.cp');for(var j=0;j<c.length;j++)init(c[j])}
 setInterval(scan,600)})();
 </script>
+<style>/* v20261210d: narrow-screen guards for the case-page state map */
+@media (max-width:760px){
+  .pj .sm__legend,.pj .sm__grid,.pj .sm__any{width:100%!important;max-width:100%!important}
+  .pj .sm__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+}
+</style>
 </head>
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="10-9-main-songs8.js?v=20261210c"></script>
+<script src="1-main-songs8.js?v=20261210d"></script>
 <script src="2-main-arrows1.js?v=20261210a"></script>
 <script>
 setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove();document.documentElement.classList.remove('intro-pending')},10000);
