@@ -49,14 +49,49 @@ setInterval(scan,600)})();
   .pj .sm__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
 }
 </style>
+<style>/* v20261210k: one block rhythm and one sub-heading scale across every case page */
+@media (min-width:761px){
+  .pj .ed-sub-block{margin-top:40px!important}
+  .pj .ed-sub-block ~ .ed-sub-block{margin-top:72px!important}
+  .pj h3.ed-h4--big{font-size:25.6px!important;line-height:1.2!important;letter-spacing:-0.01em!important;margin-bottom:14px!important}
+  .pj .ed-after > h3.ed-h4{font-size:25.6px!important;line-height:1.2!important;letter-spacing:-0.01em!important;margin-bottom:14px!important}
+}
+/* stat row under the four immersion findings */
+#immersion .ed-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+#immersion .ed-stats>div{border:2px solid #14141f;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #14141f;padding:18px 18px 16px}
+#immersion .ed-stats b{display:block;font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800;color:#14141f}
+#immersion .ed-stats span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:#4a4a5a}
+/* colour language from the home page "At a glance" cards: #ffd84d, #8fb0ff, #8fe3b0 on ink #14141f */
+#immersion .ed-stats>div:nth-child(1){--stc:#ffd84d}
+#immersion .ed-stats>div:nth-child(2){--stc:#8fb0ff}
+#immersion .ed-stats>div:nth-child(3){--stc:#8fe3b0}
+#immersion .ed-stats b{display:block;width:fit-content;padding:0;background:none;box-shadow:inset 0 -.22em 0 var(--stc,#fff);color:#14141f}
+/* back to portfolio: a plain link, so the eyebrow chips stay the only chip-shaped things */
+main.pj a.cs-back{display:block!important;width:fit-content;margin:0 0 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;color:var(--ink)!important;font-weight:700!important;font-size:14px!important;line-height:1.3!important;text-decoration:none!important;transform:none!important}
+main.pj a.cs-back:hover{transform:none!important;box-shadow:none!important;text-decoration:underline!important;text-decoration-thickness:2px;text-underline-offset:4px}
+main.pj a.cs-back:focus-visible{outline:2px solid var(--ink)!important;outline-offset:4px;border-radius:4px;text-decoration:underline!important;text-underline-offset:4px}
+main.pj .cs-eyebrow{margin-top:0!important}
+@media (max-width:760px){
+  #immersion .ed-stats{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  #immersion .ed-stats b{font-size:28px}
+}
+@media (max-width:760px){
+  .pj .ed-sub-block{margin-top:24px!important}
+  .pj .ed-sub-block ~ .ed-sub-block{margin-top:48px!important}
+  .pj h3.ed-h4--big{font-size:20px!important;line-height:1.2!important;letter-spacing:-0.01em!important;margin-bottom:14px!important}
+  .pj .ed-after > h3.ed-h4{font-size:20px!important;line-height:1.2!important;letter-spacing:-0.01em!important;margin-bottom:14px!important}
+}
+</style>
 </head>
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-main-songs8.js?v=20261210d"></script>
+<script src="3-1-main-songs21.js?v=20261210q"></script>
 <script src="2-main-arrows1.js?v=20261210a"></script>
+<script>/* if the new Clip card shot is missing, fall back to the live one */
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/1-9-clip-card\.webp/.test(t.src)){t.src='./5-clip-card.webp';}},true);</script>
 <script>
 setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove();document.documentElement.classList.remove('intro-pending')},10000);
 </script>
