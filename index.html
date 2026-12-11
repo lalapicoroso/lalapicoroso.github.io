@@ -262,16 +262,19 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 <script>
 /* Contact: mark it as the current section when the contact block is in view */
 (function(){
-  var nav=null, contacto=null, root=null, ticking=false, tries=0;
+  var nav=null, contacto=null, ticking=false, tries=0;
+  function scroller(){
+    var r=document.getElementById('root');
+    if(r && r.scrollHeight>r.clientHeight+4) return r;
+    return null;
+  }
   function init(){
     nav=document.querySelector('.hdr-nav');
     contacto=document.getElementById('contacto');
-    if(!nav||!contacto) return false;
-    root=document.getElementById('root');
-    if(!(root && root.scrollHeight>root.clientHeight)) root=null;
-    return true;
+    return !!(nav && contacto);
   }
   function isContact(){
+    var root=scroller();
     var st = root? root.scrollTop : (window.scrollY||document.documentElement.scrollTop||0);
     var vh = root? root.clientHeight : window.innerHeight;
     var sh = root? root.scrollHeight : document.documentElement.scrollHeight;
@@ -279,6 +282,7 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
     return (st+vh) >= (sh-8) || (top < vh*0.5 && top > -contacto.offsetHeight);
   }
   function assert(){
+    if(!nav||!contacto) return;
     if(!isContact()) return;
     var as=nav.querySelectorAll('a[href^="#"]'), target=null;
     for(var i=0;i<as.length;i++){ if(as[i].getAttribute('href')==='#contacto') target=as[i]; else as[i].removeAttribute('aria-current'); }
@@ -286,10 +290,11 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ticking=false; assert();}); } }
   function boot(){
-    if(!init()){ if(tries++<60) setTimeout(boot,150); return; }
-    if(root) root.addEventListener('scroll',onScroll,{passive:true});
-    window.addEventListener('scroll',onScroll,{passive:true});
-    window.addEventListener('hashchange',function(){[120,400,900,1600,2600].forEach(function(d){setTimeout(assert,d);});});
+    if(!init()){ if(tries++<80) setTimeout(boot,120); return; }
+    document.addEventListener('scroll', onScroll, true);
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('hashchange', function(){[80,240,600,1200,2000,3000,4200].forEach(function(d){setTimeout(assert,d);});});
+    window.addEventListener('load', function(){setTimeout(assert,600);});
     try{ new MutationObserver(assert).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']}); }catch(e){}
     assert();
   }
