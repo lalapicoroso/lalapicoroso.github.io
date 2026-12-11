@@ -225,9 +225,32 @@ main.pj .accent,main.pj mark.hl{-webkit-box-decoration-break:clone;box-decoratio
 <body>
 <div id="root"></div>
 <div id="intro-gate"></div>
+
+
+<style>/* v20261210r: built in code card (Filtro, Open Seat, REPS), portfolio language */
+  body.pl #work .tile.built-tile>div.built__media{aspect-ratio:4/3!important;padding:14px 14px 11px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;background:var(--stage,#f7f7f7)!important;border-radius:0!important;overflow:hidden!important;margin:0!important}
+  body.pl #work .tile.built-tile .built__art{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;border-radius:0!important;margin:0!important;flex:1 1 auto!important;min-height:0!important}
+  body.pl #work .tile.built-tile .built__caps{list-style:none!important;margin:0!important;padding:0!important;display:flex!important;width:100%!important;justify-content:space-around!important;gap:6px!important;flex:0 0 auto!important}
+  body.pl #work .tile.built-tile .built__caps li{margin:0!important;padding:0!important;font-family:"IBM Plex Mono",monospace!important;font-size:9px!important;line-height:1!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#14141f!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  body.pl #work .tile.built-tile .meta{font-size:12px!important;letter-spacing:.12em!important;padding-right:52px!important;text-wrap:balance!important}
+
+  /* v20261210s: built case page - hero column gap and decision figures */
+  main.pj .built-hero .ed-hero__grid{column-gap:48px!important;row-gap:32px!important}
+  main.pj .built-hero .ed-intro{max-width:536px!important}
+  main.pj .built-fig--phone{max-width:380px!important;margin-left:auto!important;margin-right:auto!important}
+  main.pj .built-fig--phone img{width:100%!important;height:auto!important}
+  @media (max-width:760px){main.pj .built-hero .ed-intro{max-width:100%!important}}
+</style>
+<style>/* v20261210s: built page, three phone cover */
+  .built-cover{display:flex;flex-direction:column;align-items:center;background:#f7f7f7;border:2px solid #14141f;border-radius:26px;padding:clamp(16px,2.4vw,36px)}
+  .built-cover__art{display:block;width:100%;max-width:860px;height:auto}
+  .built-cover__caps{list-style:none;margin:0;padding:0;display:flex;width:100%;max-width:860px;justify-content:space-around;gap:10px}
+  .built-cover__caps li{font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#14141f;white-space:nowrap}
+  @media (max-width:700px){.built-cover{border-radius:18px;padding:14px}.built-cover__caps li{font-size:8.5px;letter-spacing:.1em}}
+</style>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-1-1-main-songs30-f3632583.js?v=20261210z"></script>
+<script src="7-main-songs31-dbce9440.js?v=20261211a"></script>
 <script src="2-main-arrows1.js?v=20261210a"></script>
 <script>/* if the new Clip card shot is missing, fall back to the live one */
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/1-9-clip-card\.webp/.test(t.src)){t.src='./5-clip-card.webp';}},true);</script>
