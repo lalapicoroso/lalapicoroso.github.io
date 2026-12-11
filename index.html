@@ -3,7 +3,7 @@
 <head>
 <script>/* v20261208j: always start at the top on refresh; section hashes (#work etc.) are ignored on reload only */
 (function(){try{history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;
-if((t==='reload'||t==='back_forward')&&/^#(top|work|about|contacto)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}
+if((t==='reload'||t==='back_forward')&&/^#(top|work|about)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}
 if(location.hash&&/^#(top|work|about|contacto)$/.test(location.hash))return;
 var u=false;['wheel','touchstart','keydown','mousedown','click','hashchange'].forEach(function(e){addEventListener(e,function(){u=true},{passive:true,once:true})});
 var s=Date.now();(function f(){if(u||Date.now()-s>2500)return;var r=document.getElementById('root');if(r&&r.scrollTop)r.scrollTop=0;if(window.scrollY)scrollTo(0,0);requestAnimationFrame(f)})();}catch(e){}})();</script>
@@ -235,6 +235,67 @@ main.pj .ed-fig-hint{display:none;font-size:13px;line-height:1.4;color:#4a4a5a;t
 main.pj .built-next__name a,body.pl .built-next__name a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px;font:inherit!important}
 main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decoration-thickness:3px!important}
 </style>
+
+<style>
+.ed-outcome{margin:clamp(24px,3vw,40px) 0 0;padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 18px;align-items:baseline}
+.ed-outcome__k{margin:0;font-size:var(--ed-fs-caption);color:var(--muted)}
+.ed-outcome__v{margin:0;font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.35;max-width:56ch;color:var(--ink)}
+.ed-outcome__num{font-family:var(--font-display);font-weight:600;font-size:1.32em;line-height:1;letter-spacing:-.02em;color:var(--accent-ink);white-space:nowrap;margin-right:.14em}
+@media (max-width:720px){.ed-outcome{grid-template-columns:1fr;gap:6px}}
+</style>
+<script>
+/* Contact: a reloaded or shared #contacto link lands on the email, on phones too */
+(function(){
+  function go(){
+    if(location.hash!=='#contacto')return;
+    var el=document.querySelector('#contacto a[href^="mailto:"]');
+    if(!el)return;
+    var r=el.getBoundingClientRect();
+    if(r.top<24||r.bottom>window.innerHeight-24){try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}}
+  }
+  function queue(){[60,300,900,1600].forEach(function(d){setTimeout(go,d)})}
+  if(document.readyState==='complete')queue();else window.addEventListener('load',queue);
+  window.addEventListener('pageshow',function(e){if(e.persisted)queue()});
+})();
+</script>
+
+<script>
+/* Contact: mark it as the current section when the contact block is in view */
+(function(){
+  var nav=null, contacto=null, root=null, ticking=false, tries=0;
+  function init(){
+    nav=document.querySelector('.hdr-nav');
+    contacto=document.getElementById('contacto');
+    if(!nav||!contacto) return false;
+    root=document.getElementById('root');
+    if(!(root && root.scrollHeight>root.clientHeight)) root=null;
+    return true;
+  }
+  function isContact(){
+    var st = root? root.scrollTop : (window.scrollY||document.documentElement.scrollTop||0);
+    var vh = root? root.clientHeight : window.innerHeight;
+    var sh = root? root.scrollHeight : document.documentElement.scrollHeight;
+    var top = contacto.getBoundingClientRect().top;
+    return (st+vh) >= (sh-8) || (top < vh*0.5 && top > -contacto.offsetHeight);
+  }
+  function assert(){
+    if(!isContact()) return;
+    var as=nav.querySelectorAll('a[href^="#"]'), target=null;
+    for(var i=0;i<as.length;i++){ if(as[i].getAttribute('href')==='#contacto') target=as[i]; else as[i].removeAttribute('aria-current'); }
+    if(target && target.getAttribute('aria-current')!=='true') target.setAttribute('aria-current','true');
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ticking=false; assert();}); } }
+  function boot(){
+    if(!init()){ if(tries++<60) setTimeout(boot,150); return; }
+    if(root) root.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('hashchange',function(){[120,400,900,1600,2600].forEach(function(d){setTimeout(assert,d);});});
+    try{ new MutationObserver(assert).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']}); }catch(e){}
+    assert();
+  }
+  if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
+})();
+</script>
 </head>
 <body>
 <div id="root"></div>
@@ -264,7 +325,7 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 </style>
 <noscript><style>html.intro-pending #intro-gate{display:none}</style></noscript>
 <script>window.instinctFile={initialRoute:location.pathname+location.search+location.hash,route:function(){}};</script>
-<script src="1-next7.js?v=20261211q"></script>
+<script src="1-next8.js?v=20261211r"></script>
 <script src="2-main-arrows1.js?v=20261210a"></script>
 <script>/* if the new Clip card shot is missing, fall back to the live one */
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/1-9-clip-card\.webp/.test(t.src)){t.src='./5-clip-card.webp';}},true);</script>
