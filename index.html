@@ -24,10 +24,17 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
 <meta property="og:title" content="Lala Picoroso - Senior Product Designer">
 <meta property="og:description" content="Turning complex problems into products people use. Agentic UX, design systems, fintech, healthcare, marketplaces and AI.">
 <link rel="icon" href="7-favicon.svg" type="image/svg+xml">
-  <style id="grid-fix-20261212">@media (min-width:901px){body.pl #work .work-featured:has(>.feature:only-child)+.work-grid3>.tile:first-child{grid-column:span 3}}</styl
 <link rel="icon" type="image/png" sizes="32x32" href="8-favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="9-apple-touch-icon.png">
 <link rel="stylesheet" href="1-1-main-spin-v24.css?v=20261210b">
+<style id="grid-fix-20261212">
+/* Work grid: keep the first two cards matched while a featured case is hidden.
+   Self-cancelling: as soon as the featured wrapper holds more than one card
+   again, :only-child stops matching and this rule does nothing. */
+@media (min-width: 901px) {
+  body.pl #work .work-featured:has(> .feature:only-child) + .work-grid3 > .tile:first-child { grid-column: span 3; }
+}
+</style>
 <script>/* v20261208s: dialpad call pill demo, plays only while visible */
 (function(){var T=[[1,1800],[2,1700],['pick',900],[3,1700],[5,5200],['close',900]];
 function w(c,sel){var e=c.querySelector(sel);return e?Math.ceil(e.getBoundingClientRect().width)+2:0}
