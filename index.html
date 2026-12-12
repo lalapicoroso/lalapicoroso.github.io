@@ -33,6 +33,16 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
    again, :only-child stops matching and this rule does nothing. */
 @media (min-width: 901px) {
   body.pl #work .work-featured:has(> .feature:only-child) + .work-grid3 > .tile:first-child { grid-column: span 3; }
+  /* One media band and one device scale across the first row, so the text
+     blocks start on the same line and a phone reads the same size in both. */
+  body.pl #work .work-featured:has(> .feature:only-child) .feature__media,
+  body.pl #work .work-featured:has(> .feature:only-child) + .work-grid3 > .tile:first-child .tile__media {
+    aspect-ratio: 4 / 3 !important;
+  }
+  body.pl #work .work-featured:has(> .feature:only-child) .feature__media img,
+  body.pl #work .work-featured:has(> .feature:only-child) + .work-grid3 > .tile:first-child .tile__media img {
+    width: 100% !important; height: 100% !important; object-fit: cover !important;
+  }
 }
 </style>
 <script>/* v20261208s: dialpad call pill demo, plays only while visible */
