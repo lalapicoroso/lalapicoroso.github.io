@@ -45,6 +45,28 @@ try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced
   }
 }
 </style>
+<style id="nav-fix-20261212">
+/* Mobile pill nav: pinned to the bottom edge and always visible, clear of the
+   safe area. Same mechanism the desktop header already uses (it is fixed to
+   the bottom there); the site's own mobile rule forces the header back to
+   static, so this overrides it at matching specificity. Homepage only.
+   Short phones: the space above the hero drops back to her own 20px so the
+   Download CV button always clears the pill. */
+@media (max-width: 767px) {
+  body.pl.hm header.site-header { position: fixed !important; top: auto !important; bottom: 0 !important;
+    left: 0 !important; right: 0 !important; z-index: 9000 !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    backdrop-filter: none !important; pointer-events: none !important; height: auto !important;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.pl.hm header.site-header .wrap { padding-bottom: 0 !important; }
+  body.pl.hm header.site-header .hdr-nav { pointer-events: auto !important; }
+  body.pl.hm #root { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.pl.hm #top.lh { padding-top: 98px !important; }
+}
+@media (max-width: 767px) and (max-height: 759px) {
+  body.pl.hm #top.lh { padding-top: 20px !important; }
+}
+</style>
 <script>/* v20261208s: dialpad call pill demo, plays only while visible */
 (function(){var T=[[1,1800],[2,1700],['pick',900],[3,1700],[5,5200],['close',900]];
 function w(c,sel){var e=c.querySelector(sel);return e?Math.ceil(e.getBoundingClientRect().width)+2:0}
