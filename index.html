@@ -693,3 +693,48 @@ body.pl #work .tile.built-tile:hover .built__media img{transform:none!important}
   window.addEventListener('hashchange',function(){setTimeout(place,300);});
 })();
 </script>
+
+<style id="batch-20261212d">
+@keyframes lp-vinyl{to{transform:rotate(360deg)}}
+.mix7__deck.is-playing .mix7__disc{animation:lp-vinyl 1.9s linear infinite!important}
+.mix7__deck:not(.is-playing):not(:hover) .mix7__disc{animation:none!important}
+</style>
+<script id="batch-20261212d">
+(function(){
+  function place(){
+    var cards=[].slice.call(document.querySelectorAll('.mv-card'));
+    var rows=[];
+    cards.forEach(function(c){
+      var l=c.querySelector('.mv-line'); if(!l) return;
+      var m=c.querySelector('.cover-media')||c.querySelector('.built__media'); if(!m) return;
+      var op=l.offsetParent, or_=op?op.getBoundingClientRect():c.getBoundingClientRect();
+      var mr=m.getBoundingClientRect(), cr=c.getBoundingClientRect();
+      var key=Math.round(or_.top)+'|'+Math.round(or_.left)+'|'+Math.round(or_.width)+'|'+(op?op.className:'');
+      var row=null;
+      for(var i=0;i<rows.length;i++){ if(rows[i].key===key){row=rows[i];break;} }
+      if(!row){ row={key:key,maxBottom:0,items:[]}; rows.push(row); }
+      var item={c:c,l:l,op:or_,mediaBottom:mr.bottom-or_.top};
+      row.maxBottom=Math.max(row.maxBottom,item.mediaBottom);
+      row.items.push(item);
+    });
+    rows.forEach(function(row){
+      row.items.forEach(function(it){
+        var top=Math.round(row.maxBottom+10);
+        var meta=it.c.querySelector('.meta'), arw=it.c.querySelector('.case__arrow');
+        var left=Math.round((meta?meta.getBoundingClientRect().left:it.op.left)-it.op.left);
+        if(!(left>=4)) left=18;
+        var right=it.op.width-18;
+        if(arw) right=Math.round(arw.getBoundingClientRect().left-it.op.left-12);
+        it.c.style.setProperty('--mvlt', top+'px');
+        it.c.style.setProperty('--mvll', left+'px');
+        it.c.style.setProperty('--mvlw', Math.max(40,right-left)+'px');
+      });
+    });
+  }
+  function boot(){place(); setTimeout(place,300); setTimeout(place,1200);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(place,200); setTimeout(place,1500);});
+  window.addEventListener('resize',function(){setTimeout(place,150);});
+  window.addEventListener('hashchange',function(){setTimeout(place,300);});
+})();
+</script>
