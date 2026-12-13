@@ -549,3 +549,108 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
 </script>
 </body>
 </html>
+
+<style id="batch-20261212">
+/* batch-20261212 — ten changes, one pass */
+.lh__h{line-height:1.0612!important}
+.mf7__h{line-height:1.0577!important}
+.mix7__arm{display:none!important}
+dialog.lightbox::backdrop{background:rgba(20,20,31,.82)!important}
+dialog.lightbox[open]{animation:lp-lb-fade 180ms ease both}
+@keyframes lp-lb-fade{from{opacity:0}to{opacity:1}}
+dialog.lightbox[open] .lightbox__img{animation:lp-lb-settle 180ms cubic-bezier(.22,1,.36,1) both}
+@keyframes lp-lb-settle{from{transform:scale(.985)}to{transform:scale(1)}}
+a.xp__case{text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .18s ease,text-decoration-thickness .18s ease}
+a.xp__case .arr{display:inline-flex;transition:transform .18s ease}
+a.xp__case .arr svg{display:block}
+a.xp__case:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+a.xp__case:hover .arr{transform:translateX(2px)}
+.mf7__btn{border-radius:999px!important;padding:13px 24px!important;display:inline-flex!important;align-items:center!important;gap:10px!important;font-family:Inter,"Inter Tight",Helvetica,Arial,sans-serif!important;font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1!important}
+.mf7__btn::after{content:"";display:block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);margin-top:-3px}
+body.pl #work .tile.built-tile > div.built__media{aspect-ratio:auto!important;height:280px!important;min-height:280px!important}
+body.pl #work .tile.built-tile:hover .built__media img{transform:scale(1.03)!important;transition:transform .5s cubic-bezier(.22,1,.36,1)!important}
+@property --lp-p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.aip__step{position:relative}
+.aip__step::after,.tools8__tile::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;transition:opacity .12s ease}
+.aip__step::after{background:conic-gradient(from -90deg,var(--pl2,#e7b2d6) var(--lp-p),rgba(231,178,214,0) 0)}
+.tools8__tile::after{background:conic-gradient(from -90deg,var(--accent-line,rgba(63,214,196,.55)) var(--lp-p),rgba(63,214,196,0) 0)}
+.aip__step:hover::after,.tools8__tile:hover::after{opacity:1;animation:lp-draw .62s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes lp-draw{from{--lp-p:0%}to{--lp-p:100%}}
+.tools8__tile{position:relative}
+.tools8__tile:hover{border-color:rgba(236,235,228,.14)!important;transform:none!important}
+.splash96__pic{border-radius:32px!important;object-fit:cover!important;object-position:50% 42.2%!important}
+body.pl #about .ab-fig img{border-radius:32px!important;object-fit:cover!important;object-position:50% 38%!important}
+/* About: the arc, the portrait, the AI example — v20261212
+   Paste inside a <style> block at the end of index.html (after the other
+   #grid-fix / nav-fix blocks) or at the end of 1-1-main-spin-v24.css.
+   Colours are set for the dark About section (body.pl #about, #101013 ground)
+   with var() fallbacks so the block still works if the theme changes. */
+
+/* The arc paragraph replaces the block's old first paragraph, which a rule in
+   the stylesheet hides (body.pl .ab-bio p:first-child{display:none}). This
+   override is what keeps the arc visible. */
+body.pl #about .ab-bio p.ab-arc{display:block!important}
+
+/* Portrait */
+.ab-fig{margin:0 0 6px;max-width:286px}
+.ab-fig img{display:block;width:100%;height:auto;border:2px solid var(--text,#f4f4f0);
+  box-shadow:8px 8px 0 var(--pl,#e0126b)}
+body.pl #about .ab-fig img{border-color:#f4f4f0}
+
+/* AI example: Context / Prompt / Result */
+.ab-ai{margin-top:44px;padding-top:26px;border-top:1px solid var(--line,rgba(244,244,240,.18));max-width:58ch}
+.ab-ai__label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted,rgba(244,244,240,.55));margin:0 0 16px}
+.ab-ai__row{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:16px 0;
+  border-top:1px solid var(--line,rgba(244,244,240,.12))}
+.ab-ai__row:first-of-type{border-top:0;padding-top:0}
+.ab-ai__k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted,rgba(244,244,240,.55));padding-top:5px}
+.ab-ai__row p{margin:0;font-size:1.02rem;line-height:1.55}
+.ab-ai__q{font-style:italic}
+
+body.pl #about .ab-ai,
+body.pl #about .ab-ai__row{border-color:rgba(244,244,240,.14)}
+body.pl #about .ab-ai__label,
+body.pl #about .ab-ai__k{color:rgba(244,244,240,.55)}
+body.pl #about .ab-ai__row p{color:rgba(244,244,240,.9)}
+body.pl #about .ab-ai__q{color:#f4f4f0}
+
+@media (max-width:960px){
+  .ab-fig{max-width:240px}
+  .ab-ai__row{grid-template-columns:1fr;gap:6px}
+  .ab-ai__k{padding-top:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  a.xp__case,a.xp__case .arr{transition:none}
+  dialog.lightbox[open],dialog.lightbox[open] .lightbox__img{animation:none!important}
+  .aip__step:hover::after,.tools8__tile:hover::after{animation:none!important;--lp-p:100%!important}
+}
+</style>
+<script id="batch-20261212">
+(function(){
+  var SRC='./1-avatar-lala.jpg';
+  var ABOUT="<section class=\"section section--raised\" id=\"about\">\n  <div class=\"wrap\">\n    <div class=\"ab-grid\">\n      <div class=\"ab-main\">\n        <h2 class=\"display display--l\">The best products feel&nbsp;obvious.<br> Getting there <span class=\"accent\">rarely&nbsp;is.</span></h2>\n        <div class=\"ab-bio reveal\">\n          <p class=\"ab-arc\">I started in UX at Globant and Accenture, then went in-house at i\u00fanigo, where I designed the rent-insurance product that opened a new business line. PedidosYa took me into payments and vendor tools, ShiftMed and Kavak into healthcare and fintech, and Dialpad into AI, where the transcription and summaries I designed reached 100K+ people. Since then it\u2019s been itti\u2019s home-services marketplace and now healthcare consulting at Swiss Medical, and underneath all of it the same problem: something tangled that people need to use without thinking twice.</p>\n          <p>My work starts before the screens: research, strategy and a lot of conversations with users, PMs and engineers. Then I simplify, prototype and test until the obvious answer shows up.</p>\n          <p>Outside of product, I\u2019m usually behind a camera \u2014 it trains the same muscle: noticing what matters and cutting the rest.</p>\n        </div>\n        <p class=\"ab-statement reveal\">I use AI every day to <mark class=\"hl\">research, explore and prototype faster</mark> \u2014 so I can spend more time where design really happens: with people, and on the decisions.</p>\n        <div class=\"ab-ai reveal\">\n          <p class=\"ab-ai__label\">AI, one real example</p>\n          <div class=\"ab-ai__row\">\n            <span class=\"ab-ai__k\">Context</span>\n            <p>REPS, a training log I use five days a week. No engineer on the other side of the file, and the set you are on has to be open before you get to the rack.</p>\n          </div>\n          <div class=\"ab-ai__row\">\n            <span class=\"ab-ai__k\">Prompt</span>\n            <p class=\"ab-ai__q\">\u201can app to track my gym routine\u201d</p>\n          </div>\n          <div class=\"ab-ai__row\">\n            <span class=\"ab-ai__k\">Result</span>\n            <p>A working app, live. Log a set, the next one opens, the rest timer starts on its own, and email sign-in keeps the log across phones.</p>\n          </div>\n        </div>\n      </div>\n      <aside class=\"ab-side reveal\">\n        <figure class=\"ab-fig\">\n          <img src=\"./1-avatar-lala.jpg\" alt=\"Lala Picoroso\" width=\"1170\" height=\"1280\">\n        </figure>\n        <div class=\"ab-block\">\n          <p class=\"ab-label\">Design &amp; AI tools</p>\n          <ul class=\"chips ab-chips\"><li>Figma</li><li>Figma Make</li><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Cursor</li></ul>\n        </div>\n        <div class=\"ab-block\">\n          <p class=\"ab-label\">Product tools</p>\n          <ul class=\"chips ab-chips\"><li>Jira</li><li>Notion</li><li>Miro</li><li>Amplitude</li><li>Braze</li></ul>\n        </div>\n        <div class=\"ab-block\">\n          <p class=\"ab-label\">Languages</p>\n          <p class=\"ab-text\">Spanish (native) \u00b7 English (C2) \u00b7 Italian (B2)</p>\n        </div>\n        <div class=\"ab-block\">\n          <p class=\"ab-label\">Education</p>\n          <p class=\"ab-text\">Graphic Design, Universidad de Buenos Aires</p>\n        </div>\n        <div class=\"ab-links\">\n          <a class=\"ab-link\" href=\"https://www.linkedin.com/in/lalapicorosoux/\" target=\"_blank\" rel=\"noopener\">LinkedIn <span aria-hidden=\"true\">\u2197</span></a>\n          <a class=\"ab-link\" href=\"./assets/272-IPVJYRYA.pdf\" target=\"_blank\" rel=\"noopener\" download=\"Laura Picoroso CV.pdf\">Download CV <span aria-hidden=\"true\">\u2193</span></a>\n        </div>\n      </aside>\n    </div>\n  </div>\n</section>\n";
+  function av(){
+    var p=document.querySelector('.splash96__pic');
+    if(p&&p.getAttribute('src')!==SRC)p.setAttribute('src',SRC);
+    var a=document.querySelector('#about .ab-fig img');
+    if(a&&a.getAttribute('src')!==SRC)a.setAttribute('src',SRC);
+  }
+  function ab(){
+    var old=document.querySelector('#about');
+    if(!old||old.getAttribute('data-ab')==='20261212')return;
+    var t=document.createElement('div');t.innerHTML=ABOUT;
+    var fresh=t.firstElementChild;
+    if(!fresh)return;
+    fresh.setAttribute('data-ab','20261212');
+    old.parentNode.replaceChild(fresh,old);
+  }
+  var n=0;
+  function tick(){try{ab();av();}catch(e){} if(++n<60)setTimeout(tick,500);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
+  window.addEventListener('hashchange',function(){n=0;setTimeout(tick,80)});
+  window.addEventListener('load',function(){n=0;setTimeout(tick,40)});
+})();
+</script>
