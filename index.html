@@ -947,3 +947,37 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
   window.addEventListener('hashchange',function(){setTimeout(place,300);});
 })();
 </script>
+
+<style id="batch-20261212i">
+#about .reveal{opacity:1!important;transform:none!important;visibility:visible!important}
+#about .ab-bio,#about .ab-statement,#about .ab-ai,#about .ab-side,#about .ab-fig,#about .ab-grid,#about .ab-main{opacity:1!important;visibility:visible!important}
+#about{color:#f4f4f0!important}
+#about p,#about li,#about h2,#about h3,#about h4{color:#f4f4f0!important}
+#about .hl{color:#14141f!important}
+</style>
+<script id="batch-20261212i">
+(function(){
+  function reveal(){
+    var ab=document.querySelector('#about'); if(!ab) return;
+    var els=ab.querySelectorAll('.reveal,[style*="opacity"]');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      e.classList.add('is-visible');
+      if(e.style && e.style.opacity) e.style.opacity='1';
+      if(e.style && e.style.transform) e.style.transform='none';
+    }
+    var light=ab.querySelectorAll('*');
+    for(var j=0;j<light.length;j++){
+      var el=light[j], s=getComputedStyle(el), bg=s.backgroundColor;
+      if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent') continue;
+      var m=bg.match(/[\d.]+/g); if(!m) continue;
+      var lum=(0.2126*+m[0]+0.7152*+m[1]+0.0722*+m[2])/255;
+      if(lum>0.6){ el.style.setProperty('color','#14141f','important'); }
+    }
+  }
+  function boot(){reveal(); setTimeout(reveal,400); setTimeout(reveal,1200); setTimeout(reveal,2500);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(reveal,300);setTimeout(reveal,1500);setTimeout(reveal,3000);});
+  window.addEventListener('hashchange',function(){setTimeout(reveal,200);setTimeout(reveal,900);});
+})();
+</script>
