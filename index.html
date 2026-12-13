@@ -1236,3 +1236,41 @@ body.pl #work .work-grid3 a[href="#/work/yuda"] img{object-fit:contain!important
   window.addEventListener('hashchange',function(){ setTimeout(fix,400); });
 })();
 </script>
+
+<script id="batch-20261212z">
+(function(){
+  var pending=false;
+  function fix(){
+    pending=false;
+    var pz=document.querySelector('#work a[href="#/work/plazo-fijo"]');
+    if(pz){
+      var m=pz.querySelector('.feature__media');
+      if(m){
+        m.style.setProperty('aspect-ratio','4/3.1','important');
+        m.style.setProperty('background-color','rgb(236,233,255)','important');
+      }
+      var im=pz.querySelector('img');
+      if(im){ im.style.setProperty('object-fit','contain','important'); }
+    }
+    var yd=document.querySelector('#work a[href="#/work/yuda"]');
+    if(yd){
+      var m2=yd.querySelector('.tile__media');
+      if(m2){ m2.style.setProperty('aspect-ratio','4/3.1','important'); }
+    }
+    var bt=document.querySelector('#work a[href="#/work/built"]');
+    if(bt){
+      var m3=bt.querySelector('.built__media');
+      if(m3){
+        m3.style.setProperty('aspect-ratio','4/3.1','important');
+        m3.style.setProperty('border-radius','0','important');
+      }
+    }
+  }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(fix); } }
+  fix();
+  var w=document.getElementById('work');
+  if(w){ new MutationObserver(schedule).observe(w,{childList:true,subtree:true}); }
+  window.addEventListener('hashchange',function(){ setTimeout(fix,500); });
+  setTimeout(fix,1200);
+})();
+</script>
