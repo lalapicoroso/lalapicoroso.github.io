@@ -659,3 +659,37 @@ body.pl #about .ab-ai__q{color:#f4f4f0}
 /* the built card's image band follows the same aspect as its neighbours at every width */
 body.pl #work .tile.built-tile > div.built__media{height:auto!important;min-height:0!important;aspect-ratio:4 / 3.1!important}
 </style>
+
+<style id="batch-20261212c">
+.mf7__stat{background-image:linear-gradient(var(--pl2,#e7b2d6),var(--pl2,#e7b2d6))!important;background-repeat:no-repeat!important;background-size:100% calc(100% - .24em)!important;background-position:0 100%!important}
+.mv-card .mv-line{top:var(--mvlt,auto)!important;left:var(--mvll,auto)!important;width:var(--mvlw,auto)!important}
+@keyframes lp-mv-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mv-card:hover .mv-line,.mv-card.mv-hover .mv-line{animation:lp-mv-draw .4s cubic-bezier(.4,0,.2,1) both!important;transform-origin:left center!important;opacity:1!important}
+body.pl #work .tile.built-tile:hover .built__media img{transform:none!important}
+</style>
+<script id="batch-20261212c">
+(function(){
+  function place(){
+    var cards=[].slice.call(document.querySelectorAll('.mv-card'));
+    cards.forEach(function(c){
+      var l=c.querySelector('.mv-line'); if(!l) return;
+      var m=c.querySelector('.cover-media')||c.querySelector('.built__media');
+      var meta=c.querySelector('.meta'), arw=c.querySelector('.case__arrow');
+      if(!m) return;
+      var cr=c.getBoundingClientRect(), mr=m.getBoundingClientRect();
+      var op=l.offsetParent, or_=op?op.getBoundingClientRect():cr;
+      var top=Math.round(mr.bottom-or_.top+10), left=Math.round(mr.left-or_.left+18), right=or_.width-18;
+      if(meta){var tr=meta.getBoundingClientRect(); top=Math.round(Math.min(top, tr.top-or_.top-10)); var tl=Math.round(tr.left-or_.left); if(tl>=4) left=tl;}
+      if(arw){var ar=arw.getBoundingClientRect(); right=Math.round(ar.left-or_.left-12);}
+      c.style.setProperty('--mvlt', top+'px');
+      c.style.setProperty('--mvll', left+'px');
+      c.style.setProperty('--mvlw', Math.max(40,right-left)+'px');
+    });
+  }
+  function boot(){place(); setTimeout(place,300); setTimeout(place,1200);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(place,200); setTimeout(place,1500);});
+  window.addEventListener('resize',function(){setTimeout(place,150);});
+  window.addEventListener('hashchange',function(){setTimeout(place,300);});
+})();
+</script>
