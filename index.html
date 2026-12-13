@@ -1166,3 +1166,19 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
 <style id="batch-20261212s">
 body.pl #work .work-grid3 a[href="#/work/yuda"] img{object-fit:contain!important;width:100%!important;height:100%!important}
 </style>
+
+<script id="batch-20261212t">
+(function(){
+  var pending=false;
+  function fix(){
+    pending=false;
+    var n=document.querySelectorAll('.work-grid3 a[href="#/work/yuda"] img');
+    for(var i=0;i<n.length;i++){n[i].style.setProperty('object-fit','contain','important');}
+  }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(fix); } }
+  fix();
+  var grid=document.querySelector('.work-grid3');
+  if(grid){ new MutationObserver(schedule).observe(grid,{childList:true,subtree:true}); }
+  window.addEventListener('hashchange',function(){ setTimeout(fix,400); });
+})();
+</script>
