@@ -1307,3 +1307,37 @@ body.pl #work .display .accent,
 <style id="batch-20261213b">
 main .section--gallery{border-top-color:transparent!important}
 </style>
+
+<style id="batch-20261213c">
+.mf7__stat{border-radius:0!important}
+</style>
+<script id="batch-20261213c">
+(function(){
+  var pending=false, mo=null, lastEl=null;
+  function fix(){
+    pending=false;
+    var w=document.getElementById('lhword');
+    if(!w) return;
+    var els=[w].concat([].slice.call(w.querySelectorAll('*')));
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.style && e.style.getPropertyValue('border-radius')!=='0px'){
+        e.style.setProperty('border-radius','0px','important');
+      }
+    }
+  }
+  function sched(){ if(!pending){ pending=true; requestAnimationFrame(fix); } }
+  function hook(){
+    var w=document.getElementById('lhword');
+    if(!w){ setTimeout(hook,700); return; }
+    if(w!==lastEl){
+      lastEl=w;
+      try{ if(mo) mo.disconnect(); mo=new MutationObserver(sched); mo.observe(w,{subtree:true,attributes:true,attributeFilter:['style'],childList:true}); }catch(e){}
+    }
+    fix(); sched();
+  }
+  hook();
+  window.addEventListener('hashchange',function(){ setTimeout(function(){ hook(); fix(); },600); });
+  setTimeout(fix,1200); setTimeout(fix,3000);
+})();
+</script>
