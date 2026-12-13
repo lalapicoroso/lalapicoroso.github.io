@@ -1106,3 +1106,26 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
   window.addEventListener('hashchange',function(){setTimeout(all,300);});
 })();
 </script>
+
+<style id="batch-20261212m">
+#about .hl,#about .hl *{color:#f4f4f0!important}
+</style>
+<script id="batch-20261212m">
+(function(){
+  function ink(){
+    var ab=document.querySelector('#about'); if(!ab) return;
+    var els=ab.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      var e=els[i], s=getComputedStyle(e), bg=s.backgroundColor;
+      if(!bg||bg==='transparent') continue;
+      var m=bg.match(/[\d.]+/g); if(!m) continue;
+      var alpha=m.length>3?+m[3]:1;
+      var lum=(0.2126*+m[0]+0.7152*+m[1]+0.0722*+m[2])/255;
+      if(alpha>0.9 && lum>0.55){ e.style.setProperty('color','#14141f','important'); }
+    }
+  }
+  function boot(){ink(); setTimeout(ink,400); setTimeout(ink,1200); setTimeout(ink,2600);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(ink,300);setTimeout(ink,1500);});
+})();
+</script>
