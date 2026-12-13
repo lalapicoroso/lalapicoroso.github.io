@@ -981,3 +981,30 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
   window.addEventListener('hashchange',function(){setTimeout(reveal,200);setTimeout(reveal,900);});
 })();
 </script>
+
+<style id="batch-20261212j">
+#about .ab-ai,#about .ab-ai *{color:#f4f4f0!important}
+#about .ab-ai .hl,#about .ab-ai .hl *{color:#14141f!important}
+.mv-card.meta-tight .meta{padding-right:60px!important;white-space:normal!important}
+</style>
+<script id="batch-20261212j">
+(function(){
+  function tight(){
+    var cards=[].slice.call(document.querySelectorAll('.mv-card'));
+    cards.forEach(function(c){
+      if(c.classList.contains('meta-tight')) return;
+      var meta=c.querySelector('.meta'), arw=c.querySelector('.case__arrow');
+      if(!meta||!arw) return;
+      var ar=arw.getBoundingClientRect();
+      var rg=document.createRange(); rg.selectNodeContents(meta);
+      var rects=rg.getClientRects(), right=0;
+      for(var i=0;i<rects.length;i++){ if(rects[i].right>right) right=rects[i].right; }
+      if(right > ar.left-4){ c.classList.add('meta-tight'); }
+    });
+  }
+  function boot(){tight(); setTimeout(tight,400); setTimeout(tight,1200); setTimeout(tight,2400);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(tight,300);setTimeout(tight,1500);});
+  window.addEventListener('resize',function(){setTimeout(tight,200);});
+})();
+</script>
