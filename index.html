@@ -1047,3 +1047,62 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
   window.addEventListener('hashchange',function(){setTimeout(all,300);});
 })();
 </script>
+
+<script id="batch-20261212l">
+(function(){
+  var DATA=[['Design & AI tools',['Figma','Figma Make','Claude','Claude Code','ChatGPT','Cursor','v0','Lovable','Adobe Suite']],
+            ['Product & research tools',['Jira','Notion','Miro','Amplitude','Braze','Useberry']],
+            ['Code',['HTML','CSS','JavaScript']]];
+  function lists(){
+    var side=document.querySelector('#about .ab-side'); if(!side) return;
+    var blocks=[].slice.call(side.querySelectorAll('.ab-block'));
+    function find(label){for(var i=0;i<blocks.length;i++){var l=blocks[i].querySelector('.ab-label');if(l&&l.textContent.trim()===label)return blocks[i];}return null;}
+    DATA.forEach(function(pair){
+      var label=pair[0], items=pair[1];
+      var b=find(label);
+      if(!b && label==='Product & research tools') b=find('Product tools');
+      if(!b && label==='Code'){
+        var prod=find('Product & research tools')||find('Product tools');
+        if(prod){ b=prod.cloneNode(true); prod.parentNode.insertBefore(b, prod.nextSibling); blocks.push(b); }
+      }
+      if(!b) return;
+      var lab=b.querySelector('.ab-label'); if(lab) lab.textContent=label;
+      var ul=b.querySelector('ul'); if(!ul) return;
+      var sig=items.join('|');
+      if(ul.getAttribute('data-lp')===sig) return;
+      ul.innerHTML='';
+      items.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; li.style.setProperty('color','#14141f','important'); ul.appendChild(li); });
+      ul.setAttribute('data-lp',sig);
+    });
+    var lang=find('Languages');
+    if(lang){ var p=lang.querySelector('.ab-text'); if(p && p.textContent.indexOf('German')<0) p.textContent='Spanish (native) · English (C2) · Italian (B2) · German (A1)'; }
+  }
+  function ink(){
+    var ab=document.querySelector('#about'); if(!ab) return;
+    var els=ab.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      var e=els[i], s=getComputedStyle(e), bg=s.backgroundColor;
+      if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent') continue;
+      var m=bg.match(/[\d.]+/g); if(!m) continue;
+      var lum=(0.2126*+m[0]+0.7152*+m[1]+0.0722*+m[2])/255;
+      if(lum>0.55){ e.style.setProperty('color','#14141f','important'); }
+    }
+  }
+  function copy(){
+    var hs=document.querySelectorAll('h1,h2,h3');
+    for(var i=0;i<hs.length;i++){
+      var h=hs[i], t=(h.textContent||'').trim();
+      if(t==="Where I've done it."){ h.textContent="Where I've worked"; }
+      else if(t==='Everyday tools.'){
+        var sec=h.closest('section');
+        if(sec) sec.style.setProperty('display','none','important');
+      }
+    }
+  }
+  function all(){ copy(); lists(); ink(); }
+  function boot(){all(); setTimeout(all,400); setTimeout(all,1200); setTimeout(all,2600);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(all,300);setTimeout(all,1500);});
+  window.addEventListener('hashchange',function(){setTimeout(all,300);});
+})();
+</script>
