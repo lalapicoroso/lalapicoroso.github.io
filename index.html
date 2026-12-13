@@ -1274,3 +1274,26 @@ body.pl #work .work-grid3 a[href="#/work/yuda"] img{object-fit:contain!important
   setTimeout(fix,1200);
 })();
 </script>
+
+<script id="batch-20261212aa">
+(function(){
+  var pending=false;
+  function fix(){
+    pending=false;
+    var yd=document.querySelector('#work a[href="#/work/yuda"]');
+    if(!yd) return;
+    var im=yd.querySelector('img');
+    if(im){
+      im.style.setProperty('width','calc(100% - 28px)','important');
+      im.style.setProperty('height','calc(100% - 28px)','important');
+      im.style.setProperty('object-fit','contain','important');
+    }
+  }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(fix); } }
+  fix();
+  var w=document.getElementById('work');
+  if(w){ new MutationObserver(schedule).observe(w,{childList:true,subtree:true}); }
+  window.addEventListener('hashchange',function(){ setTimeout(fix,500); });
+  setTimeout(fix,1200);
+})();
+</script>
