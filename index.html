@@ -1008,3 +1008,42 @@ body.pl #work .tile.built-tile > div.built__media img{width:100%!important;heigh
   window.addEventListener('resize',function(){setTimeout(tight,200);});
 })();
 </script>
+
+<style id="batch-20261212k">
+#about,#about *{color:#f4f4f0!important}
+#about .hl,#about .hl *{color:#14141f!important}
+#about .ab-ai__label,#about .ab-ai__k{color:rgba(244,244,240,.55)!important}
+#about .ab-fig img{border-color:#f4f4f0!important}
+</style>
+<script id="batch-20261212k">
+(function(){
+  function ink(){
+    var ab=document.querySelector('#about'); if(!ab) return;
+    var els=ab.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){
+      var e=els[i], s=getComputedStyle(e), bg=s.backgroundColor;
+      if(!bg||bg==='rgba(0, 0, 0, 0)'||bg==='transparent') continue;
+      var m=bg.match(/[\d.]+/g); if(!m) continue;
+      var lum=(0.2126*+m[0]+0.7152*+m[1]+0.0722*+m[2])/255;
+      if(lum>0.55){ e.style.setProperty('color','#14141f','important'); }
+    }
+  }
+  function copy(){
+    var hs=document.querySelectorAll('h1,h2,h3');
+    for(var i=0;i<hs.length;i++){
+      var h=hs[i], t=(h.textContent||'').trim();
+      if(t==="Where I've done it."){ h.textContent="Where I've worked"; }
+      else if(t==='Everyday tools.'){
+        var sec=h.closest('section');
+        if(sec) sec.style.setProperty('display','none','important');
+        else { var p=h.parentElement; if(p) p.style.setProperty('display','none','important'); }
+      }
+    }
+  }
+  function all(){ copy(); ink(); }
+  function boot(){all(); setTimeout(all,400); setTimeout(all,1200); setTimeout(all,2600);}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.addEventListener('load',function(){setTimeout(all,300);setTimeout(all,1500);});
+  window.addEventListener('hashchange',function(){setTimeout(all,300);});
+})();
+</script>
