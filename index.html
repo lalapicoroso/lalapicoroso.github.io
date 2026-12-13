@@ -490,14 +490,14 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
   .mv-card{position:relative}
   .mv-line{position:absolute;left:18px;right:auto;top:50%;height:${CFG.lineH}px;background:${CFG.lineColor};
     transform:translateX(-101%);pointer-events:none;z-index:6;opacity:0;width:0}
-  .mv-card.mv-go .mv-line{animation:mv-sweep ${CFG.lineMs}ms cubic-bezier(.4,0,.2,1) forwards}
+  .mv-card:hover .mv-line,.mv-card.mv-hover .mv-line{animation:mv-sweep ${CFG.lineMs}ms cubic-bezier(.4,0,.2,1) forwards}
   @keyframes mv-sweep{0%{transform:translateX(-101%);opacity:1}100%{transform:translateX(101%);opacity:1}}
   .mv-card:hover,.mv-card.mv-hover{box-shadow:6px 6px 0 0 #14141f !important;transform:none !important;border-color:#14141f !important}
   .mv-card:hover .cover-media img,.mv-card.mv-hover .cover-media img{transform:scale(${CFG.scale}) !important;transition:transform .5s cubic-bezier(.22,1,.36,1) !important}
   @media (prefers-reduced-motion: reduce){
     .mv-card:hover,.mv-card.mv-hover{transform:none !important}
     .mv-card:hover .cover-media img,.mv-card.mv-hover .cover-media img{transform:none !important;transition:none !important}
-    .mv-card.mv-go .mv-line{animation:none !important;opacity:0 !important}
+    .mv-card:hover .mv-line,.mv-card.mv-hover .mv-line{animation:none !important;opacity:0 !important}
   }`;
   var styleEl=null, rows=[];
   function ensureStyle(){
@@ -530,13 +530,9 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     });
     rows=Object.keys(groups).map(function(k){return groups[k]});
     rows.forEach(function(row){
-      row.forEach(function(c,i){ var l=c.querySelector('.mv-line'); if(l) l.style.animationDelay=(i*CFG.staggerMs)+'ms'; });
       row.forEach(function(c){
+        var l=c.querySelector('.mv-line'); if(l) l.style.animationDelay='0ms';
         if(c.__mvWired) return; c.__mvWired=1;
-        function on(){ row.forEach(function(k){k.classList.add('mv-go')}); }
-        function off(){ row.forEach(function(k){k.classList.remove('mv-go')}); }
-        c.addEventListener('mouseenter',on); c.addEventListener('mouseleave',off);
-        c.addEventListener('focus',function(){ c.classList.remove('mv-go'); });
       });
     });
     return cards.length;
