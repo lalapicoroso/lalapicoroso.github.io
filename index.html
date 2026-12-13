@@ -478,5 +478,78 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
+<script id="card-motion-20261212">
+/* Card motion: illustration scale on hover, hard offset shadow held, and a 2px ink
+   rule drawing across each card's text block, staggered 0 / 1.2 / 2.4s across a row.
+   Positions are re-measured on resize and when the grid re-renders, so the rule
+   stays on the card. Off entirely under reduced motion. */
+(function(){
+  var CFG={ scale:1.03, lineMs:620, staggerMs:1200, lineColor:'#14141f', lineH:2 };
+  window.CM=CFG;
+  var CSS=`
+  .mv-card{position:relative}
+  .mv-line{position:absolute;left:18px;right:auto;top:50%;height:${CFG.lineH}px;background:${CFG.lineColor};
+    transform:translateX(-101%);pointer-events:none;z-index:6;opacity:0;width:0}
+  .mv-card.mv-go .mv-line{animation:mv-sweep ${CFG.lineMs}ms cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes mv-sweep{0%{transform:translateX(-101%);opacity:1}100%{transform:translateX(101%);opacity:1}}
+  .mv-card:hover,.mv-card.mv-hover{box-shadow:6px 6px 0 0 #14141f !important;transform:none !important;border-color:#14141f !important}
+  .mv-card:hover .cover-media img,.mv-card.mv-hover .cover-media img{transform:scale(${CFG.scale}) !important;transition:transform .5s cubic-bezier(.22,1,.36,1) !important}
+  @media (prefers-reduced-motion: reduce){
+    .mv-card:hover,.mv-card.mv-hover{transform:none !important}
+    .mv-card:hover .cover-media img,.mv-card.mv-hover .cover-media img{transform:none !important;transition:none !important}
+    .mv-card.mv-go .mv-line{animation:none !important;opacity:0 !important}
+  }`;
+  var styleEl=null, rows=[];
+  function ensureStyle(){
+    if(styleEl&&document.head.contains(styleEl)) return;
+    styleEl=document.getElementById('card-motion-preview')||document.createElement('style');
+    styleEl.id='card-motion-preview'; styleEl.textContent=CSS; document.head.appendChild(styleEl);
+  }
+  function layout(){
+    ensureStyle();
+    var cards=[].slice.call(document.querySelectorAll('.feature, .tile'));
+    if(!cards.length) return 0;
+    var groups={};
+    cards.forEach(function(c){
+      c.classList.add('mv-card');
+      var l=c.querySelector('.mv-line');
+      if(!l){ l=document.createElement('span'); l.className='mv-line'; c.appendChild(l); }
+      var m=c.querySelector('.cover-media'), meta=c.querySelector('.meta'), arw=c.querySelector('.case__arrow');
+      if(m){
+        var cr=c.getBoundingClientRect(), mr=m.getBoundingClientRect();
+        var top=Math.round(mr.bottom-cr.top+10), left=mr.left-cr.left+18, right=cr.width-18;
+        if(meta){ var tr=meta.getBoundingClientRect();
+          top=Math.round(Math.min(top, tr.top-cr.top-10));
+          var tl=Math.round(tr.left-cr.left); if(tl>=4) left=tl; }
+        if(arw){ var ar=arw.getBoundingClientRect(); right=Math.round(ar.left-cr.left-12); }
+        l.style.top=top+'px'; l.style.left=left+'px';
+        l.style.width=Math.max(40,Math.round(right-left))+'px';
+      }
+      var bucket=Math.round(c.getBoundingClientRect().top/8)*8;
+      (groups[bucket]=groups[bucket]||[]).push(c);
+    });
+    rows=Object.keys(groups).map(function(k){return groups[k]});
+    rows.forEach(function(row){
+      row.forEach(function(c,i){ var l=c.querySelector('.mv-line'); if(l) l.style.animationDelay=(i*CFG.staggerMs)+'ms'; });
+      row.forEach(function(c){
+        if(c.__mvWired) return; c.__mvWired=1;
+        function on(){ row.forEach(function(k){k.classList.add('mv-go')}); }
+        function off(){ row.forEach(function(k){k.classList.remove('mv-go')}); }
+        c.addEventListener('mouseenter',on); c.addEventListener('mouseleave',off);
+        c.addEventListener('focus',function(){ c.classList.remove('mv-go'); });
+      });
+    });
+    return cards.length;
+  }
+  function boot(){ if(!layout()) setTimeout(boot,150); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(layout,150); });
+  window.addEventListener('orientationchange',function(){ setTimeout(layout,250); });
+  var mt; if(window.MutationObserver){
+    new MutationObserver(function(){ clearTimeout(mt); mt=setTimeout(layout,200); })
+      .observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
 </body>
 </html>
