@@ -1203,3 +1203,36 @@ body.pl #work .work-grid3 a[href="#/work/yuda"] img{object-fit:contain!important
 @media (min-width:640px) and (max-width:909px){#work a[href="#/work/plazo-fijo"],#work a[href="#/work/yuda"]{grid-column:span 3!important}}
 @media (min-width:910px){#work a[href="#/work/plazo-fijo"],#work a[href="#/work/yuda"]{grid-column:span 2!important}}
 </style>
+
+<style id="batch-20261212x">
+#work .work-grid3 a[href="#/work/panda"]{display:none!important}
+#work .work-grid3 .built__media{border-radius:0!important}
+</style>
+<script id="batch-20261212y">
+(function(){
+  var pending=false;
+  function fix(){
+    pending=false;
+    var pz=document.querySelector('.work-grid3 a[href="#/work/plazo-fijo"]');
+    if(pz){
+      var m=pz.querySelector('.feature__media');
+      if(m){
+        m.style.setProperty('aspect-ratio','4/3.1','important');
+        m.style.setProperty('background-color','rgb(236,233,255)','important');
+      }
+      var im=pz.querySelector('img');
+      if(im){ im.style.setProperty('object-fit','contain','important'); }
+    }
+    var yd=document.querySelector('.work-grid3 a[href="#/work/yuda"]');
+    if(yd){
+      var m2=yd.querySelector('.tile__media');
+      if(m2){ m2.style.setProperty('aspect-ratio','4/3.1','important'); }
+    }
+  }
+  function schedule(){ if(!pending){ pending=true; requestAnimationFrame(fix); } }
+  fix();
+  var grid=document.querySelector('.work-grid3');
+  if(grid){ new MutationObserver(schedule).observe(grid,{childList:true,subtree:true}); }
+  window.addEventListener('hashchange',function(){ setTimeout(fix,400); });
+})();
+</script>
