@@ -14658,7 +14658,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         </div>
 
         <div class="work-featured">
-          <a class="feature reveal" id="plazo-fijo" href="plazo-fijo.html">
+          <a class="feature reveal" id="plazo-fijo" href="#/work/plazo-fijo">
             <div class="feature__media cover-media" style="--stage: #ece7ff">
               <img src="${cover_home_default2}" alt="" loading="lazy">
             </div>
@@ -14675,7 +14675,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
         <!-- Grilla de 3 por fila. Para sumar un proyecto, copi\xE1 un bloque .tile (como <a href="#">) -->
         <div class="work-grid3">
-          <a class="tile reveal" id="yuda" href="yuda.html">
+          <a class="tile reveal" id="yuda" href="#/work/yuda">
             <div class="tile__media cover-media cover-media--pad" style="--stage: #bccdee"><img src="${hero_phones_default2}" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2025</p>
@@ -14686,7 +14686,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
-          <a class="tile reveal" id="kavak" href="kavak.html">
+          <a class="tile reveal" id="kavak" href="#/work/kavak">
             <div class="tile__media cover-media" style="--stage: #618dd8"><img src="${hero_phones_default}" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2022</p>
@@ -14697,7 +14697,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
-          <a class="tile reveal" id="dialpad" href="dialpad.html">
+          <a class="tile reveal" id="dialpad" href="#/work/dialpad">
             <div class="tile__media cover-media" style="--stage: #ece8f6"><img src="./assets/299-QXHLWE3J.webp" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2023</p>
@@ -14708,7 +14708,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
-          <a class="tile reveal" id="plei" href="plei.html">
+          <a class="tile reveal" id="plei" href="#/work/plei">
             <div class="tile__media cover-media" style="--stage: #d7e7e3"><img src="${hero_tablet_default}" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2024</p>
@@ -14719,7 +14719,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
-          <a class="tile reveal" id="panda" href="panda.html">
+          <a class="tile reveal" id="panda" href="#/work/panda">
             <div class="tile__media cover-media" style="--stage: #e1eadf"><img src="${cover_home_default}" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2026 \xB7 Work in progress</p>
@@ -14730,7 +14730,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
-          <a class="tile reveal" id="shiftmed" href="shiftmed.html">
+          <a class="tile reveal" id="shiftmed" href="#/work/shiftmed">
             <div class="tile__media cover-media" style="--stage: #f0e9f0"><img src="${hero_v2_default}" alt="" loading="lazy"></div>
             <div class="tile__info">
               <p class="meta">2021</p>
@@ -14986,7 +14986,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <h3 class="xp__role">Senior Product Designer</h3>
               <p class="xp__desc">Led Yuda, a two-sided home services marketplace, from concept to MVP \u2014 including its design system and field research in Asunci\xF3n.</p>
               <ul class="chips xp__tags"><li>Marketplace</li><li>Design system</li><li>AI-assisted design</li></ul>
-              <a class="xp__case" href="yuda.html">See the Yuda case \u2192</a>
+              <a class="xp__case" href="#/work/yuda">See the Yuda case \u2192</a>
             </div>
           </li>
           <li class="xp__row reveal">
@@ -14999,7 +14999,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <h3 class="xp__role">Senior Product Designer</h3>
               <p class="xp__desc">Redesigned core journeys of a sports marketplace and designed a new dashboard for facility managers. Ran a gamification workshop that surfaced 30+ opportunities.</p>
               <ul class="chips xp__tags"><li>Sports-tech</li><li>B2B</li><li>Gamification</li></ul>
-              <a class="xp__case" href="plei.html">See the Plei case \u2192</a>
+              <a class="xp__case" href="#/work/plei">See the Plei case \u2192</a>
             </div>
           </li>
           <li class="xp__row reveal">
@@ -15025,7 +15025,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <h3 class="xp__role">Senior Product Designer</h3>
               <p class="xp__desc">AI-powered features for mobile and desktop, the iPad app, and mobile design system foundations.</p>
               <ul class="chips xp__tags"><li>AI</li><li>Conversational UX</li><li>Design tokens</li></ul>
-              <a class="xp__case" href="dialpad.html">See the Dialpad case \u2192</a>
+              <a class="xp__case" href="#/work/dialpad">See the Dialpad case \u2192</a>
             </div>
           </li>
           <li class="xp__row reveal">
@@ -15038,7 +15038,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <h3 class="xp__role">Senior Product Designer</h3>
               <p class="xp__desc">Self-service experience for Kavak Capital, validated with 16 interviews and usability tests in Mexico City.</p>
               <ul class="chips xp__tags"><li>Fintech</li><li>Research</li><li>Workshops</li></ul>
-              <a class="xp__case" href="kavak.html">See the Kavak Capital case \u2192</a>
+              <a class="xp__case" href="#/work/kavak">See the Kavak Capital case \u2192</a>
             </div>
           </li>
           <li class="xp__row reveal">
@@ -15051,7 +15051,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <h3 class="xp__role">Lead Product Designer</h3>
               <p class="xp__desc">Redesign of the mobile app for healthcare workers: a simpler credentialing flow and Instant Pay, for same-day pay.</p>
               <ul class="chips xp__tags"><li>Healthcare</li><li>Mobile</li><li>Payments</li></ul>
-              <a class="xp__case" href="shiftmed.html">See the ShiftMed case \u2192</a>
+              <a class="xp__case" href="#/work/shiftmed">See the ShiftMed case \u2192</a>
             </div>
           </li>
           <li class="xp__row reveal">
@@ -15669,7 +15669,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="dialpad.html">Dialpad <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/dialpad">Dialpad <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">AI-powered communication at scale</p>
         </div>
       </div>
@@ -15898,7 +15898,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="yuda.html">Yuda <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/yuda">Yuda <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">A mobile platform connecting users with verified home service professionals</p>
         </div>
       </div>
@@ -16262,7 +16262,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="plei.html">Plei <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/plei">Plei <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">B2B dashboard to help facilities manage games, check-ins, and daily operations</p>
         </div>
       </div>
@@ -16431,7 +16431,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="kavak.html">Kavak Capital <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/kavak">Kavak Capital <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">New self-management section for a fintech unicorn</p>
         </div>
       </div>
@@ -16573,7 +16573,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="panda.html">Panda <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/panda">Panda <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">Redesigning a veterinary clinic\u2019s app, in progress</p>
         </div>
       </div>
@@ -16739,7 +16739,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="shiftmed.html">ShiftMed <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/shiftmed">ShiftMed <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">Getting healthcare workers from download to their first shift, and paid the same day</p>
         </div>
       </div>
@@ -16914,7 +16914,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="plazo-fijo.html">Agentic term deposits <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/plazo-fijo">Agentic term deposits <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">An agent that suggests how much money to set aside, for a bank</p>
         </div>
       </div>
@@ -17026,7 +17026,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="panda.html">Panda <i aria-hidden="true">\u2192</i></a>
+          <a class="cs-next__link" href="#/work/panda">Panda <i aria-hidden="true">\u2192</i></a>
           <p class="cs-next__desc">Redesigning a veterinary clinic\u2019s app: a new look and feel, a design system and every flow for pet owners</p>
         </div>
       </div>
