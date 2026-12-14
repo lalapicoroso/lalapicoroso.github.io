@@ -1,0 +1,25 @@
+name: offline-preview
+on:
+  push:
+    paths:
+      - '.github/workflows/offline-preview.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make the parked copy render
+        run: |
+          echo 'CmltcG9ydCBnbG9iLCByZQpTTFVHUyA9ICJkaWFscGFkfGthdmFrfHBsYXpvLWZpam98c2hpZnRtZWR8eXVkYXxwbGVpfHBhbmRhfG90aGVyIgpuPTAKZm9yIGYgaW4gc29ydGVkKGdsb2IuZ2xvYigib2ZmbGluZS8qLmh0bWwiKSk6CiAgICB0PW9wZW4oZixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCk7IG89dAogICAgaWYgJzxiYXNlIGhyZWY9Ii8iPicgbm90IGluIHQ6CiAgICAgICAgdD10LnJlcGxhY2UoIjxoZWFkPiIsICc8aGVhZD5cbiAgPGJhc2UgaHJlZj0iLyI+JywgMSkKICAgICMgcGFnZS10by1wYWdlIGxpbmtzIG11c3Qgc3RheSBpbnNpZGUgL29mZmxpbmUvCiAgICB0PXJlLnN1YihyJ2hyZWY9IihpbmRleFwuaHRtbFteIl0qKSInLCByJ2hyZWY9Ii9vZmZsaW5lL1wxIicsIHQpCiAgICB0PXJlLnN1YihyJ2hyZWY9IignICsgU0xVR1MgKyByJ1wuaHRtbCkiJywgcidocmVmPSIvb2ZmbGluZS9cMSInLCB0KQogICAgIyByb3V0ZSBndWFyZCBtdXN0IGxhbmQgb24gdGhlIHBhcmtlZCBwYWdlLCBub3QgdGhlIGVtcHR5IHJvb3QKICAgIHQ9dC5yZXBsYWNlKCdsb2NhdGlvbi5yZXBsYWNlKHMrIi5odG1sIiknLCAnbG9jYXRpb24ucmVwbGFjZSgiL29mZmxpbmUvIitzKyIuaHRtbCIpJykKICAgIGlmIHQhPW86CiAgICAgICAgb3BlbihmLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZSh0KTsgbis9MTsgcHJpbnQoInVwZGF0ZWQiLCBmKQpwcmludCgiZmlsZXMiLCBuKQojIHByZXZpZXcgc2hpbTogdGhlIHNoYXJlZCBidW5kbGUgc3RpbGwgZW1pdHMgcmVsYXRpdmUgY2FyZCBocmVmcwpwPSJvZmZsaW5lL2luZGV4Lmh0bWwiCnQ9b3BlbihwLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpTSElNID0gIiIiPHNjcmlwdCBpZD0ib2ZmbGluZS1saW5rcyI+CmRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoIkRPTUNvbnRlbnRMb2FkZWQiLGZ1bmN0aW9uKCl7CiAgZnVuY3Rpb24gZml4KCl7CiAgICB2YXIgYXM9ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnYVtocmVmJD0iLmh0bWwiXScpOwogICAgZm9yKHZhciBpPTA7aTxhcy5sZW5ndGg7aSsrKXsKICAgICAgdmFyIGg9YXNbaV0uZ2V0QXR0cmlidXRlKCJocmVmIik7CiAgICAgIGlmKGggJiYgaC5pbmRleE9mKCIvb2ZmbGluZS8iKSE9PTApeyBhc1tpXS5zZXRBdHRyaWJ1dGUoImhyZWYiLCIvb2ZmbGluZS8iK2gucmVwbGFjZSgvXlwuP1wvLywiIikpOyB9CiAgICB9CiAgfQogIGZpeCgpOyBzZXRUaW1lb3V0KGZpeCw4MDApOyBzZXRUaW1lb3V0KGZpeCwyMDAwKTsKfSk7Cjwvc2NyaXB0PgoiIiIKaWYgJ2lkPSJvZmZsaW5lLWxpbmtzIicgbm90IGluIHQ6CiAgICB0PXQucmVwbGFjZSgiPC9oZWFkPiIsIFNISU0rIjwvaGVhZD4iLCAxKQogICAgb3BlbihwLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZSh0KTsgcHJpbnQoInNoaW0gYWRkZWQiKQo=' | base64 -d > /tmp/op.py
+          python3 /tmp/op.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "offline preview: base href, parked links, preview shim"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
