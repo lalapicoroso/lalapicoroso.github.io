@@ -1,0 +1,25 @@
+name: offline-fixes
+on:
+  push:
+    paths:
+      - '.github/workflows/offline-fixes.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: panda, yuda, markers, ground
+        run: |
+          echo 'CiMgMS4gcGFuZGEgaGlkZSwga2V5ZWQgdG8gdGhlIHNsdWcgc28gYW4gaHJlZiBjaGFuZ2UgY2Fubm90IGJyZWFrIGl0Cmg9b3Blbigib2ZmbGluZS9pbmRleC5odG1sIixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKUlVMRSA9ICcjd29yayBhW2hyZWYqPSJwYW5kYSJde2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9XG4nCmlmICdhW2hyZWYqPSJwYW5kYSJde2Rpc3BsYXk6bm9uZScgbm90IGluIGg6CiAgICBpZiAiPC9zdHlsZT4iIGluIGg6CiAgICAgICAgaD1oLnJlcGxhY2UoIjwvc3R5bGU+IiwgUlVMRSsiPC9zdHlsZT4iLCAxKQogICAgICAgIG9wZW4oIm9mZmxpbmUvaW5kZXguaHRtbCIsInciLGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGgpCiAgICAgICAgcHJpbnQoInBhbmRhIHJ1bGUgYWRkZWQiKQogICAgZWxzZToKICAgICAgICBwcmludCgiTk8gU1RZTEUgQkxPQ0siKQojIDIgYW5kIDQ6IHl1ZGEgZml0IGFuZCBzcXVhcmUgbWFya2VycyBvbiB0aGUgaG9tZSBzdHlsZXNoZWV0CnM9b3BlbigiMS0xLW1haW4tc3Bpbi12MjQuY3NzIixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKQUREID0gIiIiCi8qIHl1ZGEgZmVhdHVyZSBpbWFnZTogc2hvdyB0aGUgd2hvbGUgZnJhbWUgbGlrZSB0aGUgdGlsZXMgKi8KI3dvcmsgYVtocmVmKj0ieXVkYSJdIGltZ3tvYmplY3QtZml0OmNvbnRhaW4haW1wb3J0YW50fQovKiBtYXJrZXIgaGlnaGxpZ2h0cyBhcmUgc3F1YXJlIGZyb20gdGhlIGZpcnN0IHBhaW50ICovCi5saF9faGwsbWFyay5obHtib3JkZXItcmFkaXVzOjAhaW1wb3J0YW50fQoiIiIKaWYgJ3l1ZGEgZmVhdHVyZSBpbWFnZScgbm90IGluIHM6CiAgICBvcGVuKCIxLTEtbWFpbi1zcGluLXYyNC5jc3MiLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZShzLnJzdHJpcCgiXG4iKSsiXG4iK0FERCkKICAgIHByaW50KCJzcGluIGNzcyB1cGRhdGVkIikKIyA1OiBjYXNlIHBhZ2VzIHNoYXJlIHRoZSBob21lIGdyb3VuZCBhbmQgaW5rCmM9b3BlbigiY3NzL3N0eWxlcy5jc3MiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpDQVNFID0gIiIiCi8qIGNhc2UgcGFnZXM6IHRoZSBzYW1lIHdhcm0gZ3JvdW5kIGFuZCBpbmsgYXMgdGhlIGhvbWUgaGVybyAqLwpodG1sW2RhdGEtdGhlbWU9ImxpZ2h0Il0sIGh0bWw6bm90KFtkYXRhLXRoZW1lXSl7LS1iZzojZmJmM2UxOy0tbGluZTpyZ2JhKDIwLDIwLDMxLC4xMyl9Cmh0bWxbZGF0YS10aGVtZT0ibGlnaHQiXSBib2R5LCBib2R5e2JhY2tncm91bmQtY29sb3I6I2ZiZjNlMSFpbXBvcnRhbnQ7Y29sb3I6IzE0MTQxZiFpbXBvcnRhbnR9CiIiIgppZiAnc2FtZSB3YXJtIGdyb3VuZCBhbmQgaW5rJyBub3QgaW4gYzoKICAgIG9wZW4oImNzcy9zdHlsZXMuY3NzIiwidyIsZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoYy5yc3RyaXAoIlxuIikrIlxuIitDQVNFKQogICAgcHJpbnQoImNhc2UgY3NzIHVwZGF0ZWQiKQo=' | base64 -d > /tmp/of.py
+          python3 /tmp/of.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "parked copy: panda hidden by slug, yuda uncropped, square markers, case ground matches home"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
