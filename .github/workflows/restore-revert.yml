@@ -1,0 +1,27 @@
+name: restore-and-revert-routing
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-revert.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: restore root pages and revert the routing change
+        run: |
+          echo 'aW1wb3J0IHJlLHN1YnByb2Nlc3Msc3lzClBBR0VTPVsiaW5kZXgiLCI0MDQiLCJkaWFscGFkIiwia2F2YWsiLCJvdGhlciIsInBhbmRhIiwicGxhem8tZmlqbyIsInBsZWkiLCJzaGlmdG1lZCIsInl1ZGEiXQpTUkM9ImJkNWY1MGQiCmRlZiBzaG93KHBhdGgpOgogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKFsiZ2l0Iiwic2hvdyIsIiVzOiVzIiUoU1JDLHBhdGgpXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSxjaGVjaz1UcnVlKS5zdGRvdXQKZm9yIHAgaW4gUEFHRVM6CiAgICBoPXNob3coIm9mZmxpbmUvJXMuaHRtbCIlcCkKICAgIG9wZW4oIiVzLmh0bWwiJXAsInciLGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGgpCiAgICBwcmludCgicmVzdG9yZWQgJXMuaHRtbCAoJWQgYnl0ZXMpIiUocCxsZW4oaCkpKQojIHJlbW92ZSB0aGUgcm91dGUgZ3VhcmQgZnJvbSB0aGUgcmVzdG9yZWQgaW5kZXguaHRtbApoPW9wZW4oImluZGV4Lmh0bWwiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpiZWZvcmU9bGVuKGgpCmgyPXJlLnN1YihyJ1xuP1sgXHRdKjxzY3JpcHQgaWQ9InJvdXRlLWd1YXJkIj4uKj88L3NjcmlwdD4nLCcnLGgsZmxhZ3M9cmUuUykKcHJpbnQoInJvdXRlLWd1YXJkIHJlbW92ZWQ6IiwgYmVmb3JlIT1sZW4oaDIpLCAiY2hhcnMgcmVtb3ZlZDoiLCBiZWZvcmUtbGVuKGgyKSkKb3BlbigiaW5kZXguaHRtbCIsInciLGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGgyKQojIHJldmVydCB0aGUgYnVuZGxlIGhyZWZzIHRvIHRoZSBpbi1hcHAgcm91dGVzCmpzPW9wZW4oIjEtbmV4dDkuanMiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQp0b3RhbD0wCmZvciBzbHVnIGluIFsicGxhem8tZmlqbyIsInl1ZGEiLCJrYXZhayIsImRpYWxwYWQiLCJwbGVpIiwicGFuZGEiLCJzaGlmdG1lZCJdOgogICAgZm9yIHByZSBpbiBbIiIsIi4vIl06CiAgICAgICAgcGF0PSdocmVmPSIlcyVzLmh0bWwiJyUocHJlLHNsdWcpCiAgICAgICAgbj1qcy5jb3VudChwYXQpCiAgICAgICAgaWYgbjoKICAgICAgICAgICAganM9anMucmVwbGFjZShwYXQsJ2hyZWY9IiMvd29yay8lcyInJXNsdWcpCiAgICAgICAgICAgIHRvdGFsKz1uCiAgICAgICAgICAgIHByaW50KCIgICVzIC0+ICMvd29yay8lcyA6ICVkIiUocGF0LHNsdWcsbikpCm9wZW4oIjEtbmV4dDkuanMiLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZShqcykKcHJpbnQoImJ1bmRsZSBocmVmcyByZXZlcnRlZDoiLHRvdGFsKQojIGNoZWNrcwppZHg9b3BlbigiaW5kZXguaHRtbCIsZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCnByaW50KCJjaGVja3M6IikKcHJpbnQoIiAgcm91dGUtZ3VhcmQgZ29uZToiLCAnaWQ9InJvdXRlLWd1YXJkIicgbm90IGluIGlkeCkKcHJpbnQoIiAgYnVpbGQtY2hlY2sga2VwdDoiLCAnaWQ9ImJ1aWxkLWNoZWNrIicgaW4gaWR4KQpwcmludCgiICBiYXNlIGhyZWYgaW4gcmVzdG9yZWQgcGFnZXM6Iiwgc3VtKDEgZm9yIHAgaW4gUEFHRVMgaWYgJzxiYXNlIGhyZWYnIGluIG9wZW4oIiVzLmh0bWwiJXAsZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpKSkKcHJpbnQoIiAgL29mZmxpbmUvIHJlZnMgaW4gcmVzdG9yZWQgcGFnZXM6Iiwgc3VtKG9wZW4oIiVzLmh0bWwiJXAsZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpLmNvdW50KCIvb2ZmbGluZS8iKSBmb3IgcCBpbiBQQUdFUykpCnByaW50KCIgIG9mZmxpbmUtbGlua3Mgc2hpbToiLCBzdW0oMSBmb3IgcCBpbiBQQUdFUyBpZiAnb2ZmbGluZS1saW5rcycgaW4gb3BlbigiJXMuaHRtbCIlcCxlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkpKQpwcmludCgiICByZW1haW5pbmcgLmh0bWwgY2FyZCBocmVmcyBpbiBidW5kbGU6IiwgbGVuKHJlLmZpbmRhbGwocidocmVmPSIoPzpcLi8pPyg/OnBsYXpvLWZpam98eXVkYXxrYXZha3xkaWFscGFkfHBsZWl8cGFuZGF8c2hpZnRtZWQpXC5odG1sIicsanMpKSkKcHJpbnQoIiAgdmVyc2lvbi5qc29uIGV4aXN0czoiLCBfX2ltcG9ydF9fKCJvcyIpLnBhdGguZXhpc3RzKCJ2ZXJzaW9uLmpzb24iKSkK' | base64 -d > /tmp/rr.py
+          python3 /tmp/rr.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "restore: site back at the root, work cards back to the in-app case pages (reverts 1aa3d35be)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
