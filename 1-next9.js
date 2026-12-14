@@ -15417,7 +15417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">POC \xB7 Fintech \xB7 Agent for term deposits</p>
+        <p class="cs-eyebrow">Fintech</p>
         <h1 class="ed-title">Term deposits, <span class="accent">with an agent that does the math.</span></h1>
         <div class="ed-hero__grid">
           <div>
@@ -15681,7 +15681,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">AI \xB7 Assistant for business communication</p>
+        <p class="cs-eyebrow">AI</p>
         <h1 class="ed-title">Dialpad: designing <span class="accent">trustworthy AI</span> experiences.</h1>
         <div class="ed-hero__grid">
           <div>
@@ -15910,7 +15910,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">Marketplace \xB7 Home services in Paraguay</p>
+        <p class="cs-eyebrow">Marketplace</p>
         <h1 class="ed-title">Yuda: <span class="accent">building trust</span> in home services.</h1>
         <div class="ed-hero__grid">
           <div>
@@ -16274,7 +16274,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">B2B SaaS \xB7 Match-day ops for soccer facilities</p>
+        <p class="cs-eyebrow">B2B SaaS</p>
         <h1 class="ed-title">Plei: running match day <span class="accent">from one screen.</span></h1>
         <div class="ed-hero__grid">
           <div>
@@ -16443,7 +16443,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">Fintech \xB7 Car loan self-service in Mexico</p>
+        <p class="cs-eyebrow">Fintech</p>
         <h1 class="ed-title">Kavak Capital: manage your car loan <span class="accent">without calling.</span></h1>
         <div class="ed-hero__grid">
           <div>
@@ -16750,7 +16750,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-hero ed-hero">
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
-        <p class="cs-eyebrow">Healthcare \xB7 On-demand staffing</p>
+        <p class="cs-eyebrow">Healthcare</p>
         <h1 class="ed-title">ShiftMed: from download <span class="accent">to first shift.</span></h1>
         <div class="ed-hero__grid">
           <div>

@@ -15833,3 +15833,9 @@ body .lh .lh__h{font-size:min(12vw,72px) !important}
 .site-footer.ft-min{display:none !important}
 .arr{display:inline-block;width:1em;height:1em;vertical-align:-0.14em;line-height:1;flex:none}
 .arr svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* hash-route case header: industry-only chip as a quiet pill, more air */
+body .cs-eyebrow{background:rgba(255,255,255,.55)!important;border:1px solid #14141f!important;border-radius:999px!important;padding:4px 12px!important;font-weight:600!important;letter-spacing:.72px!important;color:#14141f!important;white-space:nowrap!important;line-height:1.4!important;display:inline-block!important;margin:0 0 28px!important}
+body .cs-back{margin-bottom:24px!important}
+body .sm__node--main{outline:0!important;border-color:var(--ink)!important}
+@media (max-width:640px){body .cs-eyebrow{margin-bottom:36px!important}body .cs-back{margin-bottom:20px!important}}
