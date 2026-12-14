@@ -1,0 +1,25 @@
+name: accent-square
+on:
+  push:
+    paths:
+      - '.github/workflows/accent-square.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: square the case-page highlight
+        run: |
+          echo 'cD0iY3NzL3N0eWxlcy5jc3MiCnM9b3BlbihwLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpBREQgPSAiIiIKLyogY2FzZSBwYWdlczogc3F1YXJlIHRoZSBoaWdobGlnaHQgYmFuZCwgbWF0Y2hpbmcgdGhlIGJ1aWx0IHBhZ2UgKi8KLmFjY2VudHtib3JkZXItcmFkaXVzOjAhaW1wb3J0YW50fQoiIiIKaWYgInNxdWFyZSB0aGUgaGlnaGxpZ2h0IGJhbmQiIGluIHM6CiAgICBwcmludCgiYWxyZWFkeSBhcHBsaWVkIikKZWxzZToKICAgIG9wZW4ocCwidyIsZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUocy5yc3RyaXAoIlxuIikrIlxuIitBREQpCiAgICBwcmludCgiYWNjZW50IHNxdWFyZWQiKQp0PW9wZW4ocCxlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKcHJpbnQoIi0tLSB0YWlsIC0tLSIpCnByaW50KCJcbiIuam9pbih0LnJzdHJpcCgiXG4iKS5zcGxpdCgiXG4iKVstNTpdKSkKcHJpbnQoIi0tLSBjaGVja3MgLS0tIikKcHJpbnQoInJ1bGUgcHJlc2VudDoiLCAiLmFjY2VudHtib3JkZXItcmFkaXVzOjAhaW1wb3J0YW50fSIgaW4gdCkKcHJpbnQoIm9yaWdpbmFsIC4xNGVtIHJ1bGUgc3RpbGwgdGhlcmU6IiwgImJvcmRlci1yYWRpdXM6IDAuMTRlbSIgaW4gdCkK' | base64 -d > /tmp/as.py
+          python3 /tmp/as.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "case pages: square the highlight band to match Design, then code"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
