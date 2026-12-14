@@ -1,0 +1,25 @@
+name: hash-chips
+on:
+  push:
+    paths:
+      - '.github/workflows/hash-chips.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bundle chips and header spacing
+        run: |
+          echo 'CkNTUyA9ICIiIgovKiBoYXNoLXJvdXRlIGNhc2UgaGVhZGVyOiBpbmR1c3RyeS1vbmx5IGNoaXAgYXMgYSBxdWlldCBwaWxsLCBtb3JlIGFpciAqLwpib2R5IC5jcy1leWVicm93e2JhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwuNTUpIWltcG9ydGFudDtib3JkZXI6MXB4IHNvbGlkICMxNDE0MWYhaW1wb3J0YW50O2JvcmRlci1yYWRpdXM6OTk5cHghaW1wb3J0YW50O3BhZGRpbmc6NHB4IDEycHghaW1wb3J0YW50O2ZvbnQtd2VpZ2h0OjYwMCFpbXBvcnRhbnQ7bGV0dGVyLXNwYWNpbmc6LjcycHghaW1wb3J0YW50O2NvbG9yOiMxNDE0MWYhaW1wb3J0YW50O3doaXRlLXNwYWNlOm5vd3JhcCFpbXBvcnRhbnQ7bGluZS1oZWlnaHQ6MS40IWltcG9ydGFudDtkaXNwbGF5OmlubGluZS1ibG9jayFpbXBvcnRhbnQ7bWFyZ2luOjAgMCAyOHB4IWltcG9ydGFudH0KYm9keSAuY3MtYmFja3ttYXJnaW4tYm90dG9tOjI0cHghaW1wb3J0YW50fQpib2R5IC5zbV9fbm9kZS0tbWFpbntvdXRsaW5lOjAhaW1wb3J0YW50O2JvcmRlci1jb2xvcjp2YXIoLS1pbmspIWltcG9ydGFudH0KQG1lZGlhIChtYXgtd2lkdGg6NjQwcHgpe2JvZHkgLmNzLWV5ZWJyb3d7bWFyZ2luLWJvdHRvbTozNnB4IWltcG9ydGFudH1ib2R5IC5jcy1iYWNre21hcmdpbi1ib3R0b206MjBweCFpbXBvcnRhbnR9fQoiIiIKcD0iMS0xLW1haW4tc3Bpbi12MjQuY3NzIgpjPW9wZW4ocCxlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKaWYgImluZHVzdHJ5LW9ubHkgY2hpcCBhcyBhIHF1aWV0IHBpbGwiIG5vdCBpbiBjOgogICAgb3BlbihwLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZShjLnJzdHJpcCgiXG4iKSsiXG4iK0NTUykKICAgIHByaW50KCJjc3MgYXBwZW5kZWQiKQpMQUJFTFMgPSBbCiAoJzxwIGNsYXNzPSJjcy1leWVicm93Ij5BSSBcXHhCNyBBc3Npc3RhbnQgZm9yIGJ1c2luZXNzIGNvbW11bmljYXRpb248L3A+JywnPHAgY2xhc3M9ImNzLWV5ZWJyb3ciPkFJPC9wPicpLAogKCc8cCBjbGFzcz0iY3MtZXllYnJvdyI+RmludGVjaCBcXHhCNyBDYXIgbG9hbiBzZWxmLXNlcnZpY2UgaW4gTWV4aWNvPC9wPicsJzxwIGNsYXNzPSJjcy1leWVicm93Ij5GaW50ZWNoPC9wPicpLAogKCc8cCBjbGFzcz0iY3MtZXllYnJvdyI+UE9DIFxceEI3IEZpbnRlY2ggXFx4QjcgQWdlbnQgZm9yIHRlcm0gZGVwb3NpdHM8L3A+JywnPHAgY2xhc3M9ImNzLWV5ZWJyb3ciPkZpbnRlY2g8L3A+JyksCiAoJzxwIGNsYXNzPSJjcy1leWVicm93Ij5IZWFsdGhjYXJlIFxceEI3IE9uLWRlbWFuZCBzdGFmZmluZzwvcD4nLCc8cCBjbGFzcz0iY3MtZXllYnJvdyI+SGVhbHRoY2FyZTwvcD4nKSwKICgnPHAgY2xhc3M9ImNzLWV5ZWJyb3ciPk1hcmtldHBsYWNlIFxceEI3IEhvbWUgc2VydmljZXMgaW4gUGFyYWd1YXk8L3A+JywnPHAgY2xhc3M9ImNzLWV5ZWJyb3ciPk1hcmtldHBsYWNlPC9wPicpLAogKCc8cCBjbGFzcz0iY3MtZXllYnJvdyI+QjJCIFNhYVMgXFx4QjcgTWF0Y2gtZGF5IG9wcyBmb3Igc29jY2VyIGZhY2lsaXRpZXM8L3A+JywnPHAgY2xhc3M9ImNzLWV5ZWJyb3ciPkIyQiBTYWFTPC9wPicpLApdCmI9IjEtbmV4dDkuanMiCnQ9b3BlbihiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpuPTAKZm9yIG9sZCxuZXcgaW4gTEFCRUxTOgogICAgaWYgb2xkIGluIHQ6CiAgICAgICAgdD10LnJlcGxhY2Uob2xkLG5ldyk7IG4rPTEKICAgIGVsc2U6CiAgICAgICAgcHJpbnQoIk1JU1MiLCBvbGRbOjQwXSkKb3BlbihiLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZSh0KQpwcmludCgibGFiZWxzIHJlcGxhY2VkIiwgbikK' | base64 -d > /tmp/hc.py
+          python3 /tmp/hc.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "hash routes: industry-only chips, quiet pill, header air"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
