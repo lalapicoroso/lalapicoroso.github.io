@@ -4249,6 +4249,5 @@ a.tile:hover {
 /* phone: keep the header air the pill gained at desktop */
 @media (max-width: 640px){ .cs-eyebrow{ margin-bottom: 36px!important; } }
 
-/* case pages: the same warm ground and ink as the home hero */
-html[data-theme="light"], html:not([data-theme]){--bg:#fbf3e1;--line:rgba(20,20,31,.13)}
-html[data-theme="light"] body, body{background-color:#fbf3e1!important;color:#14141f!important}
+/* case pages: the same warm ground and ink as the home hero (light theme only) */
+html[data-theme="light"]{--bg:#fbf3e1;--text:#14141f;--line:rgba(20,20,31,.13);--header-bg:rgba(251,243,225,.88)}
