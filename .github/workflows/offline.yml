@@ -1,0 +1,26 @@
+name: offline
+on:
+  push:
+    paths:
+      - '.github/workflows/offline.yml'
+permissions:
+  contents: write
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: move every root html into offline/
+        run: |
+          mkdir -p offline
+          shopt -s nullglob
+          for f in *.html; do git mv "$f" "offline/$f"; echo "moved $f"; done
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "SITE OFFLINE: every root html moved to offline/ (revert: git revert this commit)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
