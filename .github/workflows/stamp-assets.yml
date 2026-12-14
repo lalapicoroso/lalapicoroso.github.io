@@ -55,12 +55,10 @@ jobs:
           echo "build stamp $S"
           for html in *.html; do
             [ "$html" = "index.html" ] && continue
-            if grep -qE 'href="index\.html(\?v=[^"]*)?#work"' "$html"; then
-              if ! grep -q "href=\"index.html?v=$S#work\"" "$html"; then
-                sed -i -E "s#href=\"index\.html(\?v=[^\"]*)?\#work\"#href=\"index.html?v=$S\#work\"#g" "$html"
-                echo "back link $html -> v=$S"
-                changed=1
-              fi
+            if grep -qE 'href="index\.html\?v=[^"]*#work"' "$html"; then
+              sed -i -E 's|href="index\.html\?v=[^"]*|href="index.html|g' "$html"
+              echo "plain back link $html"
+              changed=1
             fi
           done
           if [ "$changed" = "1" ]; then echo "STAMPED=1" >> $GITHUB_ENV; fi
