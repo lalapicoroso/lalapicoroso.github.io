@@ -4233,3 +4233,16 @@ a.tile:hover {
 }
 /* chip: single line, never wraps */
 .cs-eyebrow{white-space:nowrap!important}
+
+/* case header chip: a real pill, the quiet sibling of the work-card discipline pill */
+.cs-eyebrow{
+  background:rgba(255,255,255,.55)!important;
+  border:1px solid #14141f!important;
+  border-radius:999px!important;
+  padding:4px 12px!important;
+  font-weight:600!important;
+  letter-spacing:.72px!important;
+  color:#14141f!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+}
