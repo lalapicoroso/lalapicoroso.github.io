@@ -4,13 +4,23 @@ name: stamp-assets
 # back link carries ?v=<content hash of index.html>. A changed file can never keep
 # an old URL, and a cached home page cannot answer a back link, because the URL
 # changes whenever the build does.
+#
+# A push made with the built-in Actions token does not start new workflow runs, so
+# a change pushed BY a workflow would otherwise never be stamped. The half-hourly
+# schedule covers that gap, and workflow_dispatch allows a forced run by hand.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: stamp-assets
+  cancel-in-progress: false
 
 jobs:
   stamp:
@@ -55,4 +65,90 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A '*.html'
           git commit -m "Stamp asset versions and case-page back links [skip-stamp]"
-          git push
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "attempt $i rejected, retrying"
+            sleep 6
+          done
+          echo "push failed after retries"
+          exit 1
+name: stamp-assets
+
+# Every asset URL carries ?v=<content hash of that file>, and every case page's
+# back link carries ?v=<content hash of index.html>. A changed file can never keep
+# an old URL, and a cached home page cannot answer a back link, because the URL
+# changes whenever the build does.
+#
+# A push made with the built-in Actions token does not start new workflow runs, so
+# a change pushed BY a workflow would otherwise never be stamped. The half-hourly
+# schedule covers that gap, and workflow_dispatch allows a forced run by hand.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp-assets
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    if: "!contains(github.event.head_commit.message, '[skip-stamp]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stamp asset versions and back links
+        run: |
+          set -e
+          changed=0
+          for html in *.html; do
+            [ -f "$html" ] || continue
+            for f in $(grep -oE '(src|href)="[^"?]+\.(js|css)\?v=[^"]*"' "$html" | sed -E 's/.*="([^"?]+).*/\1/' | sort -u); do
+              if [ -f "$f" ]; then
+                h=$(sha1sum "$f" | cut -c1-10)
+                if ! grep -q "\"$f?v=$h\"" "$html"; then
+                  sed -i -E "s#(\"$f\?v=)[^\"]*#\1$h#g" "$html"
+                  echo "asset $html: $f -> $h"
+                  changed=1
+                fi
+              fi
+            done
+          done
+          S=$(sha1sum index.html | cut -c1-10)
+          echo "build stamp $S"
+          for html in *.html; do
+            [ "$html" = "index.html" ] && continue
+            if grep -qE 'href="index\.html(\?v=[^"]*)?#work"' "$html"; then
+              sed -i -E "s#href=\"index\.html(\?v=[^\"]*)?\#work\"#href=\"index.html?v=$S\#work\"#g" "$html"
+              echo "back link $html -> v=$S"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "1" ]; then echo "STAMPED=1" >> $GITHUB_ENV; fi
+
+      - name: Commit stamped versions
+        if: env.STAMPED == '1'
+        run: |
+          git config user.name "asset-stamper"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A '*.html'
+          git commit -m "Stamp asset versions and case-page back links [skip-stamp]"
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "attempt $i rejected, retrying"
+            sleep 6
+          done
+          echo "push failed after retries"
+          exit 1
