@@ -1,0 +1,25 @@
+name: chips-panda
+on:
+  push:
+    paths:
+      - '.github/workflows/chips-panda.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: chip pill and panda hide
+        run: |
+          echo 'Yz1vcGVuKCdjc3Mvc3R5bGVzLmNzcycsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmJsb2NrID0gIiIiCi8qIGNhc2UgaGVhZGVyIGNoaXA6IGEgcmVhbCBwaWxsLCB0aGUgcXVpZXQgc2libGluZyBvZiB0aGUgd29yay1jYXJkIGRpc2NpcGxpbmUgcGlsbCAqLwouY3MtZXllYnJvd3sKICBiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsLjU1KSFpbXBvcnRhbnQ7CiAgYm9yZGVyOjFweCBzb2xpZCAjMTQxNDFmIWltcG9ydGFudDsKICBib3JkZXItcmFkaXVzOjk5OXB4IWltcG9ydGFudDsKICBwYWRkaW5nOjRweCAxMnB4IWltcG9ydGFudDsKICBmb250LXdlaWdodDo2MDAhaW1wb3J0YW50OwogIGxldHRlci1zcGFjaW5nOi43MnB4IWltcG9ydGFudDsKICBjb2xvcjojMTQxNDFmIWltcG9ydGFudDsKICBsaW5lLWhlaWdodDoxLjQhaW1wb3J0YW50OwogIHdoaXRlLXNwYWNlOm5vd3JhcCFpbXBvcnRhbnQ7Cn0KIiIiCmlmICdxdWlldCBzaWJsaW5nIG9mIHRoZSB3b3JrLWNhcmQnIG5vdCBpbiBjOgogICAgYz1jLnJzdHJpcCgnXG4nKSsnXG4nK2Jsb2NrCiAgICBvcGVuKCdjc3Mvc3R5bGVzLmNzcycsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKGMpCiAgICBwcmludCgiQ1NTIGFwcGVuZGVkIikKZWxzZToKICAgIHByaW50KCJDU1MgYWxyZWFkeSB0aGVyZSIpCgppbXBvcnQgcmUsc3lzCms9b3Blbigna2F2YWsuaHRtbCcsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmE9JzxhIGNsYXNzPSJjcy1uZXh0X19saW5rIiBocmVmPSJwYW5kYS5odG1sIj5QYW5kYSA8aSBhcmlhLWhpZGRlbj0idHJ1ZSI+4oaSPC9pPjwvYT4nCmI9JzxhIGNsYXNzPSJjcy1uZXh0X19saW5rIiBocmVmPSJzaGlmdG1lZC5odG1sIj5TaGlmdE1lZCA8aSBhcmlhLWhpZGRlbj0idHJ1ZSI+4oaSPC9pPjwvYT4nCmlmIGEgbm90IGluIGs6CiAgICBwcmludCgiTUlTUyBrYXZhayBsaW5rIik7IHN5cy5leGl0KDEpCms9ay5yZXBsYWNlKGEsYiwxKQpkPXJlLnNlYXJjaChyJzxwIGNsYXNzPSJjcy1uZXh0X19kZXNjIiBkYXRhLWVzPSJFbCByZWRpc2VcdTAwZjFvW14iXSoiPltePF0qPC9wPicsaykKaWYgbm90IGQ6CiAgICBwcmludCgiTUlTUyBrYXZhayBkZXNjIik7IHN5cy5leGl0KDEpCms9ay5yZXBsYWNlKGQuZ3JvdXAoMCksJzxwIGNsYXNzPSJjcy1uZXh0X19kZXNjIiBkYXRhLWVzPSJRdWUgbG9zIHByb2Zlc2lvbmFsZXMgZGUgbGEgc2FsdWQgbGxlZ3VlbiBkZSBsYSBkZXNjYXJnYSBhIHN1IHByaW1lciB0dXJubywgeSBjb2JyZW4gZW4gZWwgZFx1MDBlZGEiPkdldHRpbmcgaGVhbHRoY2FyZSB3b3JrZXJzIGZyb20gZG93bmxvYWQgdG8gdGhlaXIgZmlyc3Qgc2hpZnQsIGFuZCBwYWlkIHRoZSBzYW1lIGRheTwvcD4nLDEpCm9wZW4oJ2thdmFrLmh0bWwnLCd3JyxlbmNvZGluZz0ndXRmLTgnKS53cml0ZShrKQppPW9wZW4oJ2luZGV4Lmh0bWwnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpydWxlPScjd29yayAud29yay1ncmlkMyBhW2hyZWY9IiMvd29yay9wYW5kYSJde2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9JwppZiBydWxlIG5vdCBpbiBpOgogICAgcHJpbnQoIk1JU1MgaW5kZXggcnVsZSIpOyBzeXMuZXhpdCgxKQpub3RlPSgnLyogUEFOREEgSElEREVOIDE0IERlYyAyMDI2OiBzaGUgYXNrZWQgdG8ga2VlcCBpdCBvZmYgdGhlIHNpdGUgd2hpbGUgdW5zaGlwcGVkLiAnCiAgICAgICdwYW5kYS5odG1sIGFuZCBpdHMgYXNzZXRzIHN0YXkgaW4gdGhlIHJlcG8gdW50b3VjaGVkLiBEZWxldGUgdGhpcyBvbmUgcnVsZSB0byBwdXQgdGhlIGNhcmQgYmFjayBpbiB0aGUgd29yayBncmlkLiAqL1xuJwogICAgICArIHJ1bGUpCmk9aS5yZXBsYWNlKHJ1bGUsbm90ZSwxKQpvcGVuKCdpbmRleC5odG1sJywndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoaSkKcHJpbnQoIk9LIGthdmFrICsgaW5kZXgiKQo=' | base64 -d > /tmp/combo.py
+          python3 /tmp/combo.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "chip reads as a pill; panda hidden with one commented rule"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
