@@ -1,0 +1,26 @@
+name: backlink-work3
+on:
+  push:
+    paths:
+      - '.github/workflows/backlink-work3.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: back link anchor literal
+        run: |
+          echo 'CmltcG9ydCBnbG9iCmxpdD0nY2xhc3M9ImNzLWJhY2siIGhyZWY9ImluZGV4Lmh0bWwiJwpyZXA9J2NsYXNzPSJjcy1iYWNrIiBocmVmPSJpbmRleC5odG1sI3dvcmsiJwpuPTAKZm9yIGYgaW4gc29ydGVkKGdsb2IuZ2xvYignKi5odG1sJykpOgogICAgdD1vcGVuKGYsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBpZiBsaXQgaW4gdDoKICAgICAgICB0PXQucmVwbGFjZShsaXQscmVwKQogICAgICAgIG9wZW4oZiwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUodCk7IG4rPTEKICAgICAgICBwcmludCgnZml4ZWQnLGYpCnByaW50KCdwYWdlcycsbikK' | base64 -d > /tmp/bl3.py
+          python3 /tmp/bl3.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git commit -m "back links: work anchor on the last two pages"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
