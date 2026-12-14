@@ -1,0 +1,25 @@
+name: backlink-work2
+on:
+  push:
+    paths:
+      - '.github/workflows/backlink-work2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: back link anchor
+        run: |
+          echo 'CmltcG9ydCBnbG9iLCByZQpuPTAKZm9yIGYgaW4gc29ydGVkKGdsb2IuZ2xvYignKi5odG1sJykpOgogICAgdD1vcGVuKGYsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBpZiAnY2xhc3M9ImNzLWJhY2siJyBub3QgaW4gdDogY29udGludWUKICAgIG5ldz1yZS5zdWIocicoPGEgY2xhc3M9ImNzLWJhY2siIGhyZWY9ImluZGV4XC5odG1sKSg/IVwjd29yaykiJywgcidcMSN3b3JrIicsIHQpCiAgICBpZiBuZXchPXQ6CiAgICAgICAgb3BlbihmLCd3JyxlbmNvZGluZz0ndXRmLTgnKS53cml0ZShuZXcpOyBuKz0xOyBwcmludCgnZml4ZWQnLGYpCnByaW50KCdwYWdlcycsbikK' | base64 -d > /tmp/bl2.py
+          python3 /tmp/bl2.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "back links: keep the work anchor on every case page"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
