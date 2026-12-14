@@ -381,101 +381,136 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
 /* Hero: "Turning complex" / "problems into" / the word cycling in a reserved slot,
    with the blue highlight and a blinking caret tracking the letters.
    The slot is sized to the longest word plus its caret, in em, so nothing above it
-   can reflow. Words, timings and mode are config at the top of the builder. */
+   can reflow. Words, timings and mode are config at the top of the builder.
+
+   The app rebuilds the home heading every time you come back from a case page, which
+   puts the old "products people use" heading back in the page. The builder is therefore
+   re-run whenever the heading appears without its marker, so the same hero is on screen
+   every time rather than only on the first load. */
 (function(){
-  var tries=0;
+  var tries=0, retrying=false, stop=null, pending=false;
+
+  function build(mode){
+    var h1=document.querySelector('.lh__h');
+    if(!h1) return function(){};
+    var CFG={
+      words:['strategy','design','research','systems'],
+      mode:mode||'A',
+      stretch:'125%',
+      typeMs:60, holdMs:1200, eraseMs:20, gapMs:60
+    };
+    window.LH=CFG;
+    h1.style.fontStretch=CFG.stretch;
+
+    /* the slot is the container and stays put; the highlight inside it tracks the letters */
+    h1.innerHTML=(CFG.mode==='B')
+      ? 'Turning complex<br>problems into <span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>'
+      : 'Turning complex<br>problems into<br><span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>';
+    var slot=document.getElementById('lhword');
+    if(!slot) return function(){};
+    var hl=slot.querySelector('.hw-hl');
+    var txt=slot.querySelector('.hw-t');
+
+    slot.style.setProperty('display','inline-block','important');
+    slot.style.setProperty('background','transparent','important');
+    slot.style.setProperty('border','0','important');
+    slot.style.setProperty('padding','0','important');
+    slot.style.setProperty('margin-left',(CFG.mode==='B'?'0.06em':'0'),'important');
+    slot.style.setProperty('white-space','nowrap','important');
+    slot.style.setProperty('text-align','left','important');
+    slot.style.setProperty('vertical-align','baseline','important');
+    slot.style.setProperty('transition','none','important');
+    slot.setAttribute('aria-label',CFG.words.join(', '));
+
+    hl.style.setProperty('display','inline-block','important');
+    hl.style.setProperty('background','#3f6fe8','important');
+    hl.style.setProperty('border','0','important');
+    hl.style.setProperty('color','#fff','important');
+    hl.style.setProperty('border-radius','.2em','important');
+    hl.style.setProperty('padding','.02em .16em .08em','important');
+    hl.style.setProperty('line-height','1.08','important');
+    hl.style.setProperty('white-space','nowrap','important');
+    hl.style.setProperty('transition','none','important');
+
+    var cur=slot.querySelector('.hw-cur');
+    cur.style.setProperty('display','inline-block','important');
+    cur.style.setProperty('width','0.035em','important');
+    cur.style.setProperty('height','0.72em','important');
+    cur.style.setProperty('margin-left','0.05em','important');
+    cur.style.setProperty('background','#fff','important');
+    cur.style.setProperty('vertical-align','baseline','important');
+    cur.style.setProperty('transform','translateY(0.04em)','important');
+
+    /* reserve the slot at the width of the longest of the four, measured in this font */
+    var maxW=0,i;
+    for(i=0;i<CFG.words.length;i++){ txt.textContent=CFG.words[i]; maxW=Math.max(maxW, hl.getBoundingClientRect().width); }
+    var fsPx=parseFloat(getComputedStyle(h1).fontSize)||100;
+    slot.style.setProperty('width',(maxW/fsPx).toFixed(4)+'em','important');
+    window.__slotEm=(maxW/fsPx).toFixed(4);
+    txt.textContent='';
+
+    function seq(){var out=[],total=0,j,x,d;for(j=0;j<CFG.words.length;j++){x=CFG.words[j];
+      d=x.length*CFG.typeMs+CFG.holdMs+x.length*CFG.eraseMs+CFG.gapMs;out.push(d);total+=d;}return {out:out,total:total};}
+    function stateAt(ms){var S=seq(),t=ms%S.total,j,x;
+      for(j=0;j<S.out.length;j++){if(t<S.out[j])break;t-=S.out[j];}
+      x=CFG.words[j];var typeDur=x.length*CFG.typeMs;
+      if(t<typeDur) return {word:x,n:Math.ceil(t/CFG.typeMs),phase:'type'};
+      t-=typeDur;
+      if(t<CFG.holdMs) return {word:x,n:x.length,phase:'hold'};
+      t-=CFG.holdMs;
+      var eraseDur=x.length*CFG.eraseMs;
+      if(t<eraseDur) return {word:x,n:Math.max(0,x.length-Math.floor(t/CFG.eraseMs)),phase:'erase'};
+      return {word:x,n:0,phase:'gap'};
+    }
+    function render(st,t){txt.textContent=st.word.slice(0,st.n)+'\u2060';
+      if(cur) cur.style.setProperty('opacity',(CFG.reduce||(((t||0)%1060)<530))?'1':'0','important');
+      return st;}
+
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var live=true, t0=performance.now();
+    function loop(){ if(!live)return; var el=performance.now()-t0; render(stateAt(el),el); requestAnimationFrame(loop); }
+
+    if(reduce){ CFG.reduce=true; render({word:CFG.words[0],n:CFG.words[0].length,phase:'hold'},0); }
+    else{ loop(); }
+    window.__hw=function(t){ live=false; return render(stateAt(t),t); };
+    window.__hwGo=function(){ t0=performance.now(); if(!live){live=true;loop();} return 1; };
+    window.__slot=Math.round(maxW);
+    return function(){ live=false; };
+  }
+
   function boot(){
     var h=document.querySelector('.lh__h');
-    if(!h){ if(++tries<80) return setTimeout(boot,100); return; }
+    if(!h){ if(!retrying){ retrying=true; setTimeout(tick,100); } return; }
+    retrying=false; tries=0;
     if(h.getAttribute('data-hw')==='1') return;
     h.setAttribute('data-hw','1');
-    ((function(mode){
-  var CFG={
-    words:['strategy','design','research','systems'],
-    mode:mode||'A',
-    stretch:'125%',
-    typeMs:60, holdMs:1200, eraseMs:20, gapMs:60
-  };
-  window.LH=CFG;
-  var h1=document.querySelector('.lh__h');
-  if(!h1) return 'no h1';
-  h1.style.fontStretch=CFG.stretch;
-
-  /* the slot is the container and stays put; the highlight inside it tracks the letters */
-  h1.innerHTML=(CFG.mode==='B')
-    ? 'Turning complex<br>problems into <span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>'
-    : 'Turning complex<br>problems into<br><span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>';
-  var slot=document.getElementById('lhword');
-  var hl=slot.querySelector('.hw-hl');
-  var txt=slot.querySelector('.hw-t');
-
-  slot.style.setProperty('display','inline-block','important');
-  slot.style.setProperty('background','transparent','important');
-  slot.style.setProperty('border','0','important');
-  slot.style.setProperty('padding','0','important');
-  slot.style.setProperty('margin-left',(CFG.mode==='B'?'0.06em':'0'),'important');
-  slot.style.setProperty('white-space','nowrap','important');
-  slot.style.setProperty('text-align','left','important');
-  slot.style.setProperty('vertical-align','baseline','important');
-  slot.style.setProperty('transition','none','important');
-  slot.setAttribute('aria-label',CFG.words.join(', '));
-
-  hl.style.setProperty('display','inline-block','important');
-  hl.style.setProperty('background','#3f6fe8','important');
-  hl.style.setProperty('border','0','important');
-  hl.style.setProperty('color','#fff','important');
-  hl.style.setProperty('border-radius','.2em','important');
-  hl.style.setProperty('padding','.02em .16em .08em','important');
-  hl.style.setProperty('line-height','1.08','important');
-  hl.style.setProperty('white-space','nowrap','important');
-  hl.style.setProperty('transition','none','important');
-
-  var cur=slot.querySelector('.hw-cur');
-  cur.style.setProperty('display','inline-block','important');
-  cur.style.setProperty('width','0.035em','important');
-  cur.style.setProperty('height','0.72em','important');
-  cur.style.setProperty('margin-left','0.05em','important');
-  cur.style.setProperty('background','#fff','important');
-  cur.style.setProperty('vertical-align','baseline','important');
-  cur.style.setProperty('transform','translateY(0.04em)','important');
-
-  /* reserve the slot at the width of the longest of the four, measured in this font */
-  var maxW=0,i;
-  for(i=0;i<CFG.words.length;i++){ txt.textContent=CFG.words[i]; maxW=Math.max(maxW, hl.getBoundingClientRect().width); }
-  var fsPx=parseFloat(getComputedStyle(h1).fontSize)||100;
-  slot.style.setProperty('width',(maxW/fsPx).toFixed(4)+'em','important');
-  window.__slotEm=(maxW/fsPx).toFixed(4);
-  txt.textContent='';
-
-  function seq(){var out=[],total=0,j,x,d;for(j=0;j<CFG.words.length;j++){x=CFG.words[j];
-    d=x.length*CFG.typeMs+CFG.holdMs+x.length*CFG.eraseMs+CFG.gapMs;out.push(d);total+=d;}return {out:out,total:total};}
-  function stateAt(ms){var S=seq(),t=ms%S.total,j,x;
-    for(j=0;j<S.out.length;j++){if(t<S.out[j])break;t-=S.out[j];}
-    x=CFG.words[j];var typeDur=x.length*CFG.typeMs;
-    if(t<typeDur) return {word:x,n:Math.ceil(t/CFG.typeMs),phase:'type'};
-    t-=typeDur;
-    if(t<CFG.holdMs) return {word:x,n:x.length,phase:'hold'};
-    t-=CFG.holdMs;
-    var eraseDur=x.length*CFG.eraseMs;
-    if(t<eraseDur) return {word:x,n:Math.max(0,x.length-Math.floor(t/CFG.eraseMs)),phase:'erase'};
-    return {word:x,n:0,phase:'gap'};
+    if(stop) stop();
+    stop=build('A');
   }
-  function render(st,t){txt.textContent=st.word.slice(0,st.n)+'\u2060';
-    if(cur) cur.style.setProperty('opacity',(CFG.reduce||(((t||0)%1060)<530))?'1':'0','important');
-    return st;}
 
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ CFG.reduce=true; render({word:CFG.words[0],n:CFG.words[0].length,phase:'hold'},0); }
-  else{ var t0=performance.now(), live=true;
-    (function loop(){ if(!live)return; var el=performance.now()-t0; render(stateAt(el),el); requestAnimationFrame(loop); })();
-    window.__hw=function(t){ live=false; return render(stateAt(t),t); };
-    window.__hwGo=function(){ t0=performance.now(); if(!live){live=true;(function loop(){ if(!live)return; var el=performance.now()-t0; render(stateAt(el),el); requestAnimationFrame(loop); })();} return 1; };
+  function tick(){
+    if(document.querySelector('.lh__h')){ retrying=false; boot(); return; }
+    if(++tries<80){ setTimeout(tick,100); } else { retrying=false; }
   }
-  window.__slot=Math.round(maxW);
-  return 'built '+CFG.mode+' slot '+Math.round(maxW);
-}))('A');
-  }
+
+  function sched(){ if(!pending){ pending=true; requestAnimationFrame(function(){ pending=false; boot(); }); } }
+
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+
+  /* Coming back from a case page re-mounts the heading: re-apply on every route change,
+     and whenever the app swaps the heading back in without a route change. */
+  window.addEventListener('hashchange',function(){
+    tries=0;
+    [80,240,600,1200,2000,3000,4200].forEach(function(d){ setTimeout(boot,d); });
+    sched();
+  });
+  try{
+    var rootEl=document.getElementById('root')||document.body;
+    new MutationObserver(function(){
+      var h=document.querySelector('.lh__h');
+      if(h && h.getAttribute('data-hw')!=='1') sched();
+    }).observe(rootEl,{childList:true,subtree:true});
+  }catch(e){}
 })();
 </script>
 <script id="card-motion-20261212">
