@@ -577,6 +577,10 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(layout,150); });
   window.addEventListener('orientationchange',function(){ setTimeout(layout,250); });
+  /* Route changes recreate every card: restore the hover rule after each return home. */
+  window.addEventListener('hashchange',function(){
+    [80,240,600,1200,2000,3000,4200].forEach(function(d){ setTimeout(layout,d); });
+  });
   var mt; if(window.MutationObserver){
     new MutationObserver(function(){ clearTimeout(mt); mt=setTimeout(layout,200); })
       .observe(document.body,{childList:true,subtree:true});
