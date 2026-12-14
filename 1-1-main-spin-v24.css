@@ -15839,3 +15839,8 @@ body .cs-eyebrow{background:rgba(255,255,255,.55)!important;border:1px solid #14
 body .cs-back{margin-bottom:24px!important}
 body .sm__node--main{outline:0!important;border-color:var(--ink)!important}
 @media (max-width:640px){body .cs-eyebrow{margin-bottom:36px!important}body .cs-back{margin-bottom:20px!important}}
+
+/* yuda feature image: show the whole frame like the tiles */
+#work a[href*="yuda"] img{object-fit:contain!important}
+/* marker highlights are square from the first paint */
+.lh__hl,mark.hl{border-radius:0!important}
