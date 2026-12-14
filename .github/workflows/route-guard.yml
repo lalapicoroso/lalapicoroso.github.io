@@ -1,0 +1,25 @@
+name: route-guard
+on:
+  push:
+    paths:
+      - '.github/workflows/route-guard.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: point work routes at the static case pages
+        run: |
+          echo 'ClNMVUdTPVsiZGlhbHBhZCIsImthdmFrIiwicGxhem8tZmlqbyIsInNoaWZ0bWVkIiwieXVkYSIsInBsZWkiLCJwYW5kYSJdCmI9IjEtbmV4dDkuanMiCnQ9b3BlbihiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpuPTAKZm9yIHMgaW4gU0xVR1M6CiAgICBvbGQ9J2hyZWY9IiMvd29yay8lcyInJXMKICAgIG5ldz0naHJlZj0iJXMuaHRtbCInJXMKICAgIGlmIG9sZCBpbiB0OgogICAgICAgIG4rPXQuY291bnQob2xkKTsgdD10LnJlcGxhY2Uob2xkLG5ldykKb3BlbihiLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZSh0KQpwcmludCgiaHJlZnMgcmV3cml0dGVuIiwgbikKcD0iaW5kZXguaHRtbCIKaD1vcGVuKHAsZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpClNDUklQVCA9ICIiIjxzY3JpcHQgaWQ9InJvdXRlLWd1YXJkIj4KKGZ1bmN0aW9uKCl7CiAgdmFyIE1BUD17ZGlhbHBhZDoxLGthdmFrOjEsInBsYXpvLWZpam8iOjEsc2hpZnRtZWQ6MSx5dWRhOjEscGxlaToxLHBhbmRhOjF9OwogIGZ1bmN0aW9uIGdvKCl7CiAgICB2YXIgbT0vXiNcXC93b3JrXFwvKFthLXowLTktXSspL2kuZXhlYyhsb2NhdGlvbi5oYXNofHwiIik7CiAgICBpZighbSkgcmV0dXJuOwogICAgdmFyIHM9bVsxXS50b0xvd2VyQ2FzZSgpOwogICAgaWYoIU1BUFtzXSkgcmV0dXJuOwogICAgaWYobG9jYXRpb24ucGF0aG5hbWUucmVwbGFjZSgvXlxcLy8sIiIpPT09cysiLmh0bWwiKSByZXR1cm47CiAgICBsb2NhdGlvbi5yZXBsYWNlKHMrIi5odG1sIik7CiAgfQogIGdvKCk7CiAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoImhhc2hjaGFuZ2UiLGdvKTsKfSkoKTsKPC9zY3JpcHQ+CiIiIgppZiAnaWQ9InJvdXRlLWd1YXJkIicgbm90IGluIGg6CiAgICBoPWgucmVwbGFjZSgiPGhlYWQ+IiwiPGhlYWQ+XG4gICIrU0NSSVBULDEpCiAgICBvcGVuKHAsInciLGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGgpCiAgICBwcmludCgiZ3VhcmQgaW5zZXJ0ZWQiKQplbHNlOgogICAgcHJpbnQoImd1YXJkIGFscmVhZHkgdGhlcmUiKQo=' | base64 -d > /tmp/rg.py
+          python3 /tmp/rg.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "routes: work cards and hash routes go to the static case pages"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
