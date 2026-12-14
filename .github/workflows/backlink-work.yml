@@ -1,0 +1,25 @@
+name: backlink-work
+on:
+  push:
+    paths:
+      - '.github/workflows/backlink-work.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: back links land on the work section
+        run: |
+          echo 'CmltcG9ydCBnbG9iCm49MApmb3IgZiBpbiBzb3J0ZWQoZ2xvYi5nbG9iKCcqLmh0bWwnKSk6CiAgICB0PW9wZW4oZixlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGlmICdjbGFzcz0iY3MtYmFjayInIG5vdCBpbiB0OiBjb250aW51ZQogICAgaWYgJ2hyZWY9ImluZGV4Lmh0bWwjd29yayInIGluIHQ6IGNvbnRpbnVlCiAgICB0PXQucmVwbGFjZSgnaHJlZj0iaW5kZXguaHRtbCIgZGF0YS1lcycsICdocmVmPSJpbmRleC5odG1sI3dvcmsiIGRhdGEtZXMnKQogICAgb3BlbihmLCd3JyxlbmNvZGluZz0ndXRmLTgnKS53cml0ZSh0KTsgbis9MQogICAgcHJpbnQoJ2ZpeGVkJywgZikKcHJpbnQoJ3BhZ2VzJywgbikK' | base64 -d > /tmp/bl.py
+          python3 /tmp/bl.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "back links: land on the work section"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
