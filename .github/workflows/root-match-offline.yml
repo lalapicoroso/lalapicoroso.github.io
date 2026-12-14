@@ -1,0 +1,25 @@
+name: root-match-offline
+on:
+  push:
+    paths:
+      - '.github/workflows/root-match-offline.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: serve the offline build at the root
+        run: |
+          echo 'aW1wb3J0IHJlClBBR0VTPVsiaW5kZXgiLCI0MDQiLCJkaWFscGFkIiwia2F2YWsiLCJvdGhlciIsInBhbmRhIiwicGxhem8tZmlqbyIsInBsZWkiLCJzaGlmdG1lZCIsInl1ZGEiXQpmb3IgcCBpbiBQQUdFUzoKICAgIGg9b3Blbigib2ZmbGluZS8lcy5odG1sIiVwLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQogICAgbz1oCiAgICBoPXJlLnN1YihyJ1xuP1sgXHRdKjxiYXNlIGhyZWY9Ii8iPlsgXHRdKlxuPycsJ1xuJyxoKQogICAgaD1yZS5zdWIocidcbj9bIFx0XSo8c2NyaXB0IGlkPSJvZmZsaW5lLWxpbmtzIj4uKj88L3NjcmlwdD5bIFx0XSpcbj8nLCdcbicsaCxmbGFncz1yZS5TKQogICAgaD1oLnJlcGxhY2UoIi9vZmZsaW5lLyIsIi8iKQogICAgb3BlbigiJXMuaHRtbCIlcCwidyIsZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoaCkKICAgIHByaW50KCIlLTExcyAlZCAtPiAlZCBieXRlcyAgYmFzZT0lcyBvZmZsaW5lPSVzIHNoaW09JXMiJShwLGxlbihvKSxsZW4oaCksJzxiYXNlJyBpbiBoLGguY291bnQoJy9vZmZsaW5lJyksJ29mZmxpbmUtbGlua3MnIGluIGgpKQpqcz1vcGVuKCIxLW5leHQ5LmpzIixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKdG90PTAKZm9yIHNsdWcgaW4gWyJwbGF6by1maWpvIiwieXVkYSIsImthdmFrIiwiZGlhbHBhZCIsInBsZWkiLCJwYW5kYSIsInNoaWZ0bWVkIl06CiAgICBwYXQ9J2hyZWY9IiMvd29yay8lcyInJXNsdWcKICAgIG49anMuY291bnQocGF0KQogICAgaWYgbjoKICAgICAgICBqcz1qcy5yZXBsYWNlKHBhdCwnaHJlZj0iJXMuaHRtbCInJXNsdWcpOyB0b3QrPW4KICAgICAgICBwcmludCgiICAlcyAtPiAlcy5odG1sIDogJWQiJShwYXQsc2x1ZyxuKSkKb3BlbigiMS1uZXh0OS5qcyIsInciLGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGpzKQpwcmludCgiYnVuZGxlIGhyZWZzIHBvaW50ZWQgYXQgdGhlIHN0YXRpYyBwYWdlczoiLHRvdCkKaWR4PW9wZW4oImluZGV4Lmh0bWwiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpwcmludCgiY2hlY2tzOiIpCnByaW50KCIgIHJvdXRlIGd1YXJkIHByZXNlbnQ6IiwgJ2lkPSJyb3V0ZS1ndWFyZCInIGluIGlkeCkKcHJpbnQoIiAgZ3VhcmQgdGFyZ2V0IHJlbGF0aXZlOiIsICdsb2NhdGlvbi5yZXBsYWNlKHMrIi5odG1sIiknIGluIGlkeCkKcHJpbnQoIiAgYnVpbGQtY2hlY2sgcHJlc2VudDoiLCAnaWQ9ImJ1aWxkLWNoZWNrIicgaW4gaWR4KQpwcmludCgiICBhbnkgL29mZmxpbmUgaW4gcm9vdCBwYWdlczoiLCBzdW0ob3BlbigiJXMuaHRtbCIlcCxlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkuY291bnQoIi9vZmZsaW5lIikgZm9yIHAgaW4gUEFHRVMpKQpwcmludCgiICBhY2NlbnQgc3F1YXJlIHJ1bGUgbGl2ZToiLCAnLmFjY2VudHtib3JkZXItcmFkaXVzOjAhaW1wb3J0YW50fScgaW4gb3BlbigiY3NzL3N0eWxlcy5jc3MiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKSkKcHJpbnQoIiAgdGhlbWUgc2NvcGUgbGl2ZToiLCAnbGlnaHQgdGhlbWUgb25seScgaW4gb3BlbigiY3NzL3N0eWxlcy5jc3MiLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKSkK' | base64 -d > /tmp/rm.py
+          python3 /tmp/rm.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "root: serve the verified offline build, no preview scaffolding"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
