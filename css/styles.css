@@ -4231,3 +4231,5 @@ a.tile:hover {
   .cs-back{ margin-bottom: 30px; }
   .cs-eyebrow{ font-size: 0.64rem; padding: 6px 11px; margin-bottom: 20px; }
 }
+/* chip: single line, never wraps */
+.cs-eyebrow{white-space:nowrap!important}
