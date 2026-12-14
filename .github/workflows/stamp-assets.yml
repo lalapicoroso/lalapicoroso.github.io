@@ -1,0 +1,45 @@
+name: stamp-assets
+
+# Every asset URL in index.html carries ?v=<content hash>. This workflow
+# recomputes those hashes from the files themselves, so a changed file can
+# never keep an old URL and a cached copy can never be served in its place.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    if: "!contains(github.event.head_commit.message, '[skip-stamp]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recompute asset versions
+        run: |
+          changed=0
+          for f in $(grep -oE '(src|href)="[^"?]+\.(js|css)\?v=[^"]*"' index.html \
+                     | sed -E 's/.*="([^"?]+).*/\1/' | sort -u); do
+            if [ -f "$f" ]; then
+              h=$(sha1sum "$f" | cut -c1-10)
+              before=$(grep -c "$f?v=$h" index.html || true)
+              if [ "$before" = "0" ]; then
+                sed -i -E "s#(\"$f\?v=)[^\"]*#\1$h#g" index.html
+                echo "$f -> $h"
+                changed=1
+              fi
+            fi
+          done
+          if [ "$changed" = "1" ]; then echo "STAMPED=1" >> $GITHUB_ENV; fi
+
+      - name: Commit stamped versions
+        if: env.STAMPED == '1'
+        run: |
+          git config user.name "asset-stamper"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "Stamp asset versions [skip-stamp]"
+          git push
