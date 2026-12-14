@@ -547,6 +547,33 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
   }
 })();
 </script>
+<script id="batch-20261214a">
+(function(){
+  var KEY='lp-build-guard', last=0, busy=false;
+  function ids(){var o=[],e=document.querySelectorAll('style[id^="batch-"],script[id^="batch-"]');for(var i=0;i<e.length;i++)o.push(e[i].id);return o}
+  function hard(){ var u='/?v='+Date.now()+(location.hash||''); location.replace(u); }
+  function check(){
+    if(busy) return;
+    if(Date.now()-last<2000) return;
+    last=Date.now(); busy=true;
+    fetch('/index.html?probe='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.text()})
+      .then(function(t){
+        var live=(t.match(/id="(batch-[0-9a-z]+)"/g)||[]).map(function(s){return s.slice(4,-1)});
+        var mine=ids();
+        var missing=live.filter(function(id){return mine.indexOf(id)<0});
+        busy=false;
+        if(missing.length) hard();
+      })
+      .catch(function(){busy=false});
+  }
+  window.__lpBuildCheck=check;
+  window.addEventListener('hashchange',function(){check()});
+  window.addEventListener('pageshow',function(e){ if(e.persisted) check(); });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+  if(document.readyState==='complete') setTimeout(check,1200); else window.addEventListener('load',function(){setTimeout(check,1200)});
+})();
+</script>
 </body>
 </html>
 
