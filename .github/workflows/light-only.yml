@@ -1,0 +1,25 @@
+name: light-only
+on:
+  push:
+    paths:
+      - '.github/workflows/light-only.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove dark mode from the site
+        run: |
+          echo 'aW1wb3J0IHJlClBBR0VTPVsiaW5kZXgiLCI0MDQiLCJkaWFscGFkIiwia2F2YWsiLCJvdGhlciIsInBhbmRhIiwicGxhem8tZmlqbyIsInBsZWkiLCJzaGlmdG1lZCIsInl1ZGEiXQpHVUFSRCA9ICIiIjxzY3JpcHQgaWQ9ImxpZ2h0LW9ubHkiPgovKiB0aGUgcG9ydGZvbGlvIGlzIGxpZ2h0IG9ubHk6IG5vIHRvZ2dsZSwgbm8gc3RvcmVkIHByZWZlcmVuY2UsIG5vIGRhcmsgc3RhdGUgKi8KKGZ1bmN0aW9uKCl7dmFyIEs9ImxhbGEtdGhlbWUiOwogdHJ5e2xvY2FsU3RvcmFnZS5yZW1vdmVJdGVtKEspOwogICB2YXIgcz1sb2NhbFN0b3JhZ2Uuc2V0SXRlbS5iaW5kKGxvY2FsU3RvcmFnZSk7CiAgIGxvY2FsU3RvcmFnZS5zZXRJdGVtPWZ1bmN0aW9uKGssdil7aWYoaz09PUspcmV0dXJuO3JldHVybiBzKGssdil9OwogfWNhdGNoKGUpe30KIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zZXRBdHRyaWJ1dGUoImRhdGEtdGhlbWUiLCJsaWdodCIpO30pKCk7Cjwvc2NyaXB0PgoiIiIKZm9yIHAgaW4gUEFHRVM6CiAgICBmPSIlcy5odG1sIiVwCiAgICBoPW9wZW4oZixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCk7IG89aAogICAgaD1yZS5zdWIocic8aHRtbCg/IVtePl0qZGF0YS10aGVtZSkoW14+XSopPicsIHInPGh0bWxcMSBkYXRhLXRoZW1lPSJsaWdodCI+JywgaCwgY291bnQ9MSkKICAgIGgsbl9idG49cmUuc3VibihyJ1xuP1sgXHRdKjxidXR0b24gY2xhc3M9InRoZW1lLXRvZ2dsZVteIl0qIltePl0qPi4qPzwvYnV0dG9uPicsJycsaCxmbGFncz1yZS5TKQogICAgaCxuX2pzPXJlLnN1Ym4ocidcbj9bIFx0XSo8c2NyaXB0IHNyYz0ianMvdGhlbWVcLmpzW14iXSoiPjwvc2NyaXB0PicsJycsaCkKICAgIGlmICdpZD0ibGlnaHQtb25seSInIG5vdCBpbiBoOgogICAgICAgIGg9aC5yZXBsYWNlKCI8aGVhZD4iLCI8aGVhZD5cbiIrR1VBUkQsMSkKICAgIG9wZW4oZiwidyIsZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUoaCkKICAgIGh0PXJlLnNlYXJjaChyJzxodG1sW14+XSo+JyxoKS5ncm91cCgwKQogICAgcHJpbnQoIiUtMTVzIGJ5dGVzICVkLT4lZCB0b2dnbGVfcmVtb3ZlZD0lZCB0aGVtZV9qc19yZW1vdmVkPSVkIGh0bWxfYXR0cj0lcyBndWFyZD0lcyIlKAogICAgICAgIGYsbGVuKG8pLGxlbihoKSxuX2J0bixuX2pzLCdkYXRhLXRoZW1lPSJsaWdodCInIGluIGh0LCdpZD0ibGlnaHQtb25seSInIGluIGgpKQpwcmludCgpCnByaW50KCJjaGVja3M6IikKZm9yIHAgaW4gUEFHRVM6CiAgICBoPW9wZW4oIiVzLmh0bWwiJXAsZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCiAgICBwcmludCgiICAlLTE1cyB0aGVtZS10b2dnbGU9JWQgdGhlbWUuanM9JWQgbGFsYS10aGVtZT0lZCIlKHAsaC5jb3VudCgidGhlbWUtdG9nZ2xlIiksaC5jb3VudCgianMvdGhlbWUuanMiKSxoLmNvdW50KCJsYWxhLXRoZW1lIikpKQo=' | base64 -d > /tmp/lo.py
+          python3 /tmp/lo.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "light only: remove the dark-mode toggle, its script and its stored preference"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
