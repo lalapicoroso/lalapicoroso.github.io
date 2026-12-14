@@ -1381,3 +1381,28 @@ body.pl .cs-wrap{width:min(100% - var(--gutter)*2,var(--max))!important;max-widt
 /* marker highlights never carry a border or outline */
 body.pl .accent,body.pl mark,body.pl .hl,body.pl .lh__hl,body.pl .mf7__stat{border:0!important;outline:0!important;box-shadow:none!important}
 </style>
+
+<script id="batch-20261213i">
+/* a back navigation can restore a document cached from an older build.
+   Compare this document's build blocks with the live HTML and refresh once if they differ. */
+(function(){
+  var KEY='lp-build-guard';
+  function ids(root){var out=[],els=root.querySelectorAll('style[id^="batch-"],script[id^="batch-"]');for(var i=0;i<els.length;i++)out.push(els[i].id);return out;}
+  function check(){
+    try{
+      var last=parseInt(sessionStorage.getItem(KEY)||'0',10);
+      if(Date.now()-last<60000) return;
+      sessionStorage.setItem(KEY,String(Date.now()));
+      fetch('/index.html?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){
+        var live=(txt.match(/id="(batch-[0-9a-z]+)"/g)||[]).map(function(s){return s.slice(4,-1)});
+        var mine=ids(document);
+        var missing=live.filter(function(id){return mine.indexOf(id)<0});
+        if(missing.length) location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  window.__lpBuildCheck=check;
+  window.addEventListener('pageshow',function(e){ if(e.persisted) check(); });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+})();
+</script>
