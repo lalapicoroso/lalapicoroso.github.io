@@ -1,0 +1,25 @@
+name: chip-margin2
+on:
+  push:
+    paths:
+      - '.github/workflows/chip-margin2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: phone chip margin 36
+        run: |
+          echo 'CmM9b3BlbignY3NzL3N0eWxlcy5jc3MnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpjPWMucmVwbGFjZSgnQG1lZGlhIChtYXgtd2lkdGg6IDY0MHB4KXsgLmNzLWV5ZWJyb3d7IG1hcmdpbi1ib3R0b206IDI4cHghaW1wb3J0YW50OyB9IH0nLCdAbWVkaWEgKG1heC13aWR0aDogNjQwcHgpeyAuY3MtZXllYnJvd3sgbWFyZ2luLWJvdHRvbTogMzZweCFpbXBvcnRhbnQ7IH0gfScpCmlmICdtYXJnaW4tYm90dG9tOiAzNnB4IWltcG9ydGFudCcgbm90IGluIGM6CiAgICBwcmludCgnTUlTUycpOyByYWlzZSBTeXN0ZW1FeGl0KDEpCm9wZW4oJ2Nzcy9zdHlsZXMuY3NzJywndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoYykKcHJpbnQoJ0NTUyBzZXQgdG8gMzYnKQo=' | base64 -d > /tmp/m2.py
+          python3 /tmp/m2.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "chip: phone header air to 36px"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
