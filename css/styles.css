@@ -4251,3 +4251,6 @@ a.tile:hover {
 
 /* case pages: the same warm ground and ink as the home hero (light theme only) */
 html[data-theme="light"]{--bg:#fbf3e1;--text:#14141f;--line:rgba(20,20,31,.13);--header-bg:rgba(251,243,225,.88)}
+
+/* case pages: square the highlight band, matching the built page */
+.accent{border-radius:0!important}
