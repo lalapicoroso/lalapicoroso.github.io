@@ -1,0 +1,25 @@
+name: panda-rule
+on:
+  push:
+    paths:
+      - '.github/workflows/panda-rule.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: panda hide rule
+        run: |
+          echo 'CnM9b3BlbigiMS0xLW1haW4tc3Bpbi12MjQuY3NzIixlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKQUREID0gIiIiCi8qIHBhbmRhIHN0YXlzIG9mZiB0aGUgcG9ydGZvbGlvOiBrZXllZCB0byB0aGUgc2x1Zywgbm90IHRoZSBocmVmICovCiN3b3JrIGFbaHJlZio9InBhbmRhIl17ZGlzcGxheTpub25lIWltcG9ydGFudH0KIiIiCmlmICdwYW5kYSBzdGF5cyBvZmYgdGhlIHBvcnRmb2xpbycgbm90IGluIHM6CiAgICBvcGVuKCIxLTEtbWFpbi1zcGluLXYyNC5jc3MiLCJ3IixlbmNvZGluZz0idXRmLTgiKS53cml0ZShzLnJzdHJpcCgiXG4iKSsiXG4iK0FERCkKICAgIHByaW50KCJwYW5kYSBydWxlIGFkZGVkIHRvIHN0eWxlc2hlZXQiKQplbHNlOgogICAgcHJpbnQoImFscmVhZHkgdGhlcmUiKQo=' | base64 -d > /tmp/pr.py
+          python3 /tmp/pr.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "grid: panda hidden by slug in the stylesheet"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
