@@ -1,0 +1,25 @@
+name: theme-scope
+on:
+  push:
+    paths:
+      - '.github/workflows/theme-scope.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: scope case-page ground to the light theme
+        run: |
+          echo 'cD0iY3NzL3N0eWxlcy5jc3MiCnM9b3BlbihwLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpPTEQ9IiIiLyogY2FzZSBwYWdlczogdGhlIHNhbWUgd2FybSBncm91bmQgYW5kIGluayBhcyB0aGUgaG9tZSBoZXJvICovCmh0bWxbZGF0YS10aGVtZT0ibGlnaHQiXSwgaHRtbDpub3QoW2RhdGEtdGhlbWVdKXstLWJnOiNmYmYzZTE7LS1saW5lOnJnYmEoMjAsMjAsMzEsLjEzKX0KaHRtbFtkYXRhLXRoZW1lPSJsaWdodCJdIGJvZHksIGJvZHl7YmFja2dyb3VuZC1jb2xvcjojZmJmM2UxIWltcG9ydGFudDtjb2xvcjojMTQxNDFmIWltcG9ydGFudH0iIiIKTkVXPSIiIi8qIGNhc2UgcGFnZXM6IHRoZSBzYW1lIHdhcm0gZ3JvdW5kIGFuZCBpbmsgYXMgdGhlIGhvbWUgaGVybyAobGlnaHQgdGhlbWUgb25seSkgKi8KaHRtbFtkYXRhLXRoZW1lPSJsaWdodCJdey0tYmc6I2ZiZjNlMTstLXRleHQ6IzE0MTQxZjstLWxpbmU6cmdiYSgyMCwyMCwzMSwuMTMpOy0taGVhZGVyLWJnOnJnYmEoMjUxLDI0MywyMjUsLjg4KX0iIiIKaWYgTkVXIGluIHM6CiAgICBwcmludCgiYWxyZWFkeSBhcHBsaWVkIikKZWxpZiBPTEQgaW4gczoKICAgIG9wZW4ocCwidyIsZW5jb2Rpbmc9InV0Zi04Iikud3JpdGUocy5yZXBsYWNlKE9MRCxORVcpKQogICAgcHJpbnQoInNjb3BlZCB0byB0aGUgbGlnaHQgdGhlbWUgb25seSIpCmVsc2U6CiAgICByYWlzZSBTeXN0ZW1FeGl0KCJwYXR0ZXJuIG5vdCBmb3VuZCAtLSBhYm9ydGluZyIpCnQ9b3BlbihwLGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpwcmludCgiLS0tIHRhaWwgLS0tIikKcHJpbnQoIlxuIi5qb2luKHQucnN0cmlwKCJcbiIpLnNwbGl0KCJcbiIpWy00Ol0pKQpwcmludCgiLS0tIGNoZWNrcyAtLS0iKQpwcmludCgiYmFyZSBib2R5IHJ1bGUgcHJlc2VudDoiLCAiLCBib2R5e2JhY2tncm91bmQtY29sb3I6I2ZiZjNlMSIgaW4gdCkKcHJpbnQoIm5vdC1kYXRhLXRoZW1lIGJnIHJ1bGUgcHJlc2VudDoiLCAiaHRtbDpub3QoW2RhdGEtdGhlbWVdKXstLWJnIiBpbiB0KQpwcmludCgibGlnaHQtb25seSBydWxlIHByZXNlbnQ6IiwgJ2h0bWxbZGF0YS10aGVtZT0ibGlnaHQiXXstLWJnOiNmYmYzZTEnIGluIHQpCg==' | base64 -d > /tmp/ts.py
+          python3 /tmp/ts.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "case pages: warm ground scoped to the light theme so dark mode still works"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
