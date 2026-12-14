@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/">
   <script id="route-guard">
 (function(){
   var MAP={dialpad:1,kavak:1,"plazo-fijo":1,shiftmed:1,yuda:1,plei:1,panda:1};
@@ -10,7 +11,7 @@
     var s=m[1].toLowerCase();
     if(!MAP[s]) return;
     if(location.pathname.replace(/^\//,"")===s+".html") return;
-    location.replace(s+".html");
+    location.replace("/offline/"+s+".html");
   }
   go();
   window.addEventListener("hashchange",go);
@@ -358,6 +359,18 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 })();
 </script>
   <script id="build-check" src="js/build-check.js?v=7dbd3c51ac" data-build="d765066f32b2" defer></script>
+<script id="offline-links">
+document.addEventListener("DOMContentLoaded",function(){
+  function fix(){
+    var as=document.querySelectorAll('a[href$=".html"]');
+    for(var i=0;i<as.length;i++){
+      var h=as[i].getAttribute("href");
+      if(h && h.indexOf("/offline/")!==0){ as[i].setAttribute("href","/offline/"+h.replace(/^\.?\//,"")); }
+    }
+  }
+  fix(); setTimeout(fix,800); setTimeout(fix,2000);
+});
+</script>
 </head>
 <body>
 <div id="root"></div>
