@@ -15844,3 +15844,6 @@ body .sm__node--main{outline:0!important;border-color:var(--ink)!important}
 #work a[href*="yuda"] img{object-fit:contain!important}
 /* marker highlights are square from the first paint */
 .lh__hl,mark.hl{border-radius:0!important}
+
+/* panda stays off the portfolio: keyed to the slug, not the href */
+#work a[href*="panda"]{display:none!important}
