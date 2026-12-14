@@ -51,9 +51,11 @@ jobs:
           for html in *.html; do
             [ "$html" = "index.html" ] && continue
             if grep -qE 'href="index\.html(\?v=[^"]*)?#work"' "$html"; then
-              sed -i -E "s#href=\"index\.html(\?v=[^\"]*)?\#work\"#href=\"index.html?v=$S\#work\"#g" "$html"
-              echo "back link $html -> v=$S"
-              changed=1
+              if ! grep -q "href=\"index.html?v=$S#work\"" "$html"; then
+                sed -i -E "s#href=\"index\.html(\?v=[^\"]*)?\#work\"#href=\"index.html?v=$S\#work\"#g" "$html"
+                echo "back link $html -> v=$S"
+                changed=1
+              fi
             fi
           done
           if [ "$changed" = "1" ]; then echo "STAMPED=1" >> $GITHUB_ENV; fi
@@ -64,6 +66,10 @@ jobs:
           git config user.name "asset-stamper"
           git config user.email "actions@users.noreply.github.com"
           git add -A '*.html'
+          if git diff --cached --quiet; then
+            echo "nothing staged, nothing to stamp"
+            exit 0
+          fi
           git commit -m "Stamp asset versions and case-page back links [skip-stamp]"
           for i in 1 2 3 4; do
             if git pull --rebase --autostash origin main && git push; then
