@@ -1,0 +1,27 @@
+name: root-to-yesterday
+on:
+  push:
+    paths:
+      - '.github/workflows/root-to-yesterday.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: point the root at the 13 December tree
+        run: |
+          echo 'aW1wb3J0IHN1YnByb2Nlc3MsIG9zClQ9IjMwMmQwOTZiMiIKZGVmIHJ1bihjKToKICAgIHJldHVybiBzdWJwcm9jZXNzLnJ1bihjLHNoZWxsPVRydWUsY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUpCmZpbGVzPXNldChydW4oImdpdCBscy10cmVlIC1yIC0tbmFtZS1vbmx5ICVzIiVUKS5zdGRvdXQuc3BsaXQoKSkKaGVhZD1ydW4oImdpdCBscy10cmVlIC1yIC0tbmFtZS1vbmx5IEhFQUQiKS5zdGRvdXQuc3BsaXQoKQpLRUVQPSgiLmdpdGh1Yi8iLCIubm9qZWt5bGwiLCJ2ZXJzaW9uLmpzb24iLCJqcy9idWlsZC1jaGVjay5qcyIpCnI9cnVuKCJnaXQgY2hlY2tvdXQgJXMgLS0gLiIlVCkKcHJpbnQoImNoZWNrb3V0OiIsci5yZXR1cm5jb2RlLHIuc3RkZXJyWzoyMDBdKQpyZW1vdmVkPVtdCmZvciBmIGluIGhlYWQ6CiAgICBpZiBmIGluIGZpbGVzOiBjb250aW51ZQogICAgaWYgYW55KGY9PWsgb3IgZi5zdGFydHN3aXRoKGspIGZvciBrIGluIEtFRVApOiBjb250aW51ZQogICAgaWYgb3MucGF0aC5leGlzdHMoZik6CiAgICAgICAgb3MucmVtb3ZlKGYpOyByZW1vdmVkLmFwcGVuZChmKQpwcmludCgicmVtb3ZlZCAlZCBmaWxlcyBub3QgaW4gdGhlIHRhcmdldCB0cmVlLCBlLmcuOiAlcyIlKGxlbihyZW1vdmVkKSxyZW1vdmVkWzoxMl0pKQpwcmludCgia2VwdCBpbmZyYToiLCBbcCBmb3IgcCBpbiBbJy5ub2pla3lsbCcsJ3ZlcnNpb24uanNvbicsJ2pzL2J1aWxkLWNoZWNrLmpzJ10gaWYgb3MucGF0aC5leGlzdHMocCldLCAid29ya2Zsb3dzOiIsIGxlbihvcy5saXN0ZGlyKCcuZ2l0aHViL3dvcmtmbG93cycpKSBpZiBvcy5wYXRoLmlzZGlyKCcuZ2l0aHViL3dvcmtmbG93cycpIGVsc2UgMCkKaWR4PW9wZW4oJ2luZGV4Lmh0bWwnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpwcmludCgiY2hlY2tzOiBpbmRleCBieXRlcyIsbGVuKGlkeCksInwgcm91dGUtZ3VhcmQiLCdpZD0icm91dGUtZ3VhcmQiJyBpbiBpZHgsInwgYnVpbGQtY2hlY2siLCdpZD0iYnVpbGQtY2hlY2siJyBpbiBpZHgsInwgdGhlbWUtdG9nZ2xlIiwndGhlbWUtdG9nZ2xlJyBpbiBpZHgpCmpzPW9wZW4oJzEtbmV4dDkuanMnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpwcmludCgiYnVuZGxlIGhhc2ggcm91dGVzOiIsIGpzLmNvdW50KCdocmVmPSIjL3dvcmsvJyksICJ8IC5odG1sIGNhcmQgaHJlZnM6IiwganMuY291bnQoJ2hyZWY9Inl1ZGEuaHRtbCInKSkKcHJpbnQoInJvb3QgcGFnZXMgcHJlc2VudDoiLCBzb3J0ZWQoW2YgZm9yIGYgaW4gb3MubGlzdGRpcignLicpIGlmIGYuZW5kc3dpdGgoJy5odG1sJyldKSkK' | base64 -d > /tmp/ry.py
+          python3 /tmp/ry.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "root: point the site at the 13 December tree exactly"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 1
