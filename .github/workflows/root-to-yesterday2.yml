@@ -1,0 +1,29 @@
+name: root-to-yesterday2
+on:
+  push:
+    paths:
+      - '.github/workflows/root-to-yesterday2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: point the root at the 13 December tree
+        run: |
+          echo 'aW1wb3J0IHN1YnByb2Nlc3MsIG9zClQ9IjMwMmQwOTZiMiIKZGVmIHJ1bihjKToKICAgIHJldHVybiBzdWJwcm9jZXNzLnJ1bihjLHNoZWxsPVRydWUsY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUpCmZpbGVzPXNldChydW4oImdpdCBscy10cmVlIC1yIC0tbmFtZS1vbmx5ICVzIiVUKS5zdGRvdXQuc3BsaXQoKSkKaGVhZD1ydW4oImdpdCBscy10cmVlIC1yIC0tbmFtZS1vbmx5IEhFQUQiKS5zdGRvdXQuc3BsaXQoKQpLRUVQPSgiLmdpdGh1Yi8iLCIubm9qZWt5bGwiLCJ2ZXJzaW9uLmpzb24iLCJqcy9idWlsZC1jaGVjay5qcyIpCnI9cnVuKCJnaXQgY2hlY2tvdXQgJXMgLS0gLiIlVCkKcHJpbnQoImNoZWNrb3V0IHJjOiIsci5yZXR1cm5jb2RlLHIuc3RkZXJyWzoyMDBdKQppZiByLnJldHVybmNvZGUhPTA6IHJhaXNlIFN5c3RlbUV4aXQoImNoZWNrb3V0IGZhaWxlZCIpCnJlbW92ZWQ9W10KZm9yIGYgaW4gaGVhZDoKICAgIGlmIGYgaW4gZmlsZXM6IGNvbnRpbnVlCiAgICBpZiBhbnkoZj09ayBvciBmLnN0YXJ0c3dpdGgoaykgZm9yIGsgaW4gS0VFUCk6IGNvbnRpbnVlCiAgICBpZiBvcy5wYXRoLmV4aXN0cyhmKToKICAgICAgICBvcy5yZW1vdmUoZik7IHJlbW92ZWQuYXBwZW5kKGYpCnByaW50KCJyZW1vdmVkIixsZW4ocmVtb3ZlZCksImZpbGVzIikKaWR4PW9wZW4oJ2luZGV4Lmh0bWwnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpqcz1vcGVuKCcxLW5leHQ5LmpzJyxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKcHJpbnQoImluZGV4IGJ5dGVzIixsZW4oaWR4KSwiZ3VhcmQiLCdpZD0icm91dGUtZ3VhcmQiJyBpbiBpZHgsInRvZ2dsZSIsJ3RoZW1lLXRvZ2dsZScgaW4gaWR4LCJoYXNocm91dGVzIixqcy5jb3VudCgnaHJlZj0iIy93b3JrLycpKQo=' | base64 -d > /tmp/ry.py
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 /tmp/ry.py
+            git add -A
+            git commit -m "root: point the site at the 13 December tree exactly" || true
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            sleep 6
+          done
+          exit 1
