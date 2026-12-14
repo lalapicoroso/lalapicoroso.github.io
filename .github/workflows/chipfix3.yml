@@ -1,0 +1,22 @@
+name: chipfix3
+on:
+  push:
+    paths:
+      - '.github/workflows/chipfix3.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: chip labels to industry word, single line
+        run: |
+          echo 'aW1wb3J0IHJlLHN5cyxpbwpQQUdFUz17CiAnZGlhbHBhZC5odG1sJzooJ0FJJywnSUEnKSwKICdzaGlmdG1lZC5odG1sJzooJ0hlYWx0aGNhcmUnLCdTYWx1ZCcpLAogJ2thdmFrLmh0bWwnOignRmludGVjaCcsJ0ZpbnRlY2gnKSwKICdwbGF6by1maWpvLmh0bWwnOignRmludGVjaCcsJ0ZpbnRlY2gnKSwKICd5dWRhLmh0bWwnOignTWFya2V0cGxhY2UnLCdNYXJrZXRwbGFjZScpLAogJ3BsZWkuaHRtbCc6KCdCMkIgU2FhUycsJ0IyQiBTYWFTJyksCn0KZm9yIGYsKGVuLGVzKSBpbiBQQUdFUy5pdGVtcygpOgogICAgdD1vcGVuKGYsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBtPXJlLnNlYXJjaChyJzxwIGNsYXNzPSJjcy1leWVicm93IiBkYXRhLWVzPSJbXiJdKiI+W148XSo8L3A+Jyx0KQogICAgaWYgbm90IG06CiAgICAgICAgcHJpbnQoIk1JU1MiLGYpOyBzeXMuZXhpdCgxKQogICAgbmV3PSc8cCBjbGFzcz0iY3MtZXllYnJvdyIgZGF0YS1lcz0iJXMiPiVzPC9wPiclKGVzLGVuKQogICAgdD10LnJlcGxhY2UobS5ncm91cCgwKSxuZXcsMSkKICAgIG9wZW4oZiwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUodCkKICAgIHByaW50KCJPSyIsZixuZXcpCmM9b3BlbignY3NzL3N0eWxlcy5jc3MnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQppZiAnY3MtZXllYnJvd3t3aGl0ZS1zcGFjZScgbm90IGluIGM6CiAgICBjPWMucnN0cmlwKCdcbicpKydcbi8qIGNoaXA6IHNpbmdsZSBsaW5lLCBuZXZlciB3cmFwcyAqL1xuLmNzLWV5ZWJyb3d7d2hpdGUtc3BhY2U6bm93cmFwIWltcG9ydGFudH1cbicKICAgIG9wZW4oJ2Nzcy9zdHlsZXMuY3NzJywndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoYykKICAgIHByaW50KCJDU1MgYXBwZW5kZWQiKQplbHNlOgogICAgcHJpbnQoIkNTUyBhbHJlYWR5IGhhcyBub3dyYXAiKQo=' | base64 -d > /tmp/fix.py
+          python3 /tmp/fix.py
+          if [ -d ".github/workflows/chip-industry.yml" ]; then git rm -r --quiet ".github/workflows/chip-industry.yml"; fi
+          git config user.name "lalapicoroso"
+          git config user.email "lalapicoroso@users.noreply.github.com"
+          git add -A
+          git commit -m "chips: industry word only, single line at every width"
+          git push
