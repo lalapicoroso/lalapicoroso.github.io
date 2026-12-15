@@ -1367,3 +1367,10 @@ html body #root main.pj[data-lp-case="lab"] .lab-note .lab-card__link { display:
   html body #root main.pj[data-lp-case="lab"] .lab-note__decisions { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   html body #root main.pj[data-lp-case="lab"] .lab-note__start { font-size: 16px; }
 }
+
+/* Phones: the opening sits with matching air above and below instead of hugging the top edge. */
+@media (max-width: 899px) {
+  html body.pl #root .lh:not(#_) { padding-top: 64px !important; padding-bottom: 72px !important; }
+}
+/* LAB is its own page, not a case in the sequence: no "Next case" block at its end. */
+html body #root main.pj[data-lp-case="lab"] .cs-next:not(#_) { display: none !important; }
