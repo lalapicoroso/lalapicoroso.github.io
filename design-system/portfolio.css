@@ -444,27 +444,30 @@ main.pj .ed-hero .lp-case-brief dd {
   main.pj .ed-hero .lp-case-brief dd { font-size: 16px !important; }
 }
 
-/* Short desktop windows: keep the four-line headline and the full stats row in view. */
+/* Short desktop windows: keep the headline dominant; stats begin after the first screen. */
 @media (min-width: 900px) and (max-height: 1100px) {
   html:has(body.hm) { zoom: 1 !important; }
   body.pl .lh {
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
+    box-sizing: border-box !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    display: flex !important;
+    align-items: center !important;
+    padding-top: 40px !important;
+    padding-bottom: 96px !important;
   }
-  body.pl .lh .lh__h { font-size: min(7vw, 7.4vh, 80px) !important; }
+  body.pl .lh .lh__in { width: 100% !important; }
+  body.pl .lh .lh__h { font-size: min(8vw, 104px) !important; }
   body.pl .lh .lh__p {
     max-width: 46em !important;
-    margin-top: 16px !important;
-    font-size: 16px !important;
+    margin-top: 24px !important;
+    font-size: 18px !important;
   }
-  body.pl .lh .lh__cta { margin-top: 24px !important; }
-  body.pl .st8 { padding: 24px 0 48px !important; }
-  body.pl .st8__flag { margin-bottom: 12px !important; }
-  body.pl .st8__row b { font-size: clamp(48px, 7vh, 72px) !important; }
-  body.pl .st8__row span { margin-top: 10px !important; }
+  body.pl .lh .lh__cta { margin-top: 32px !important; }
 }
-@media (min-width: 900px) and (max-height: 800px) {
-  body.pl .lh { padding-bottom: 16px !important; }
-  body.pl .lh .lh__h { font-size: min(7vw, 7.2vh, 80px) !important; }
-  body.pl .st8 { padding-top: 12px !important; }
+@media (min-width: 900px) and (max-width: 1200px) and (max-height: 1100px) {
+  body.pl .lh .lh__in {
+    padding-left: clamp(24px, 4vw, 64px) !important;
+    padding-right: clamp(24px, 4vw, 64px) !important;
+  }
 }
