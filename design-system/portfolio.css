@@ -293,3 +293,109 @@ body.pl #work :is(.tile__info, .feature__info) > .outcome {
 }
 body.pl #work :is(.tile__info, .feature__info) > .outcome::before { content: none !important; }
 body.pl #work a[href="#/work/iunigo"] { order: 9 !important; }
+
+/* Work: four featured cases, then a compact "More work" list. */
+body.pl #work .lp-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body.pl #work .lp-work-grid a.lp-featured { grid-column: span 1 !important; }
+body.pl #work .lp-work-grid a[href="#/work/plazo-fijo"] { order: 1 !important; }
+body.pl #work .lp-work-grid a[href="#/work/dialpad"] { order: 2 !important; }
+body.pl #work .lp-work-grid a[href="#/work/yuda"] { order: 3 !important; }
+body.pl #work .lp-work-grid a[href="#/work/kavak"] { order: 4 !important; }
+body.pl #work .lp-work-grid .lp-more-head {
+  order: 5; grid-column: 1 / -1; margin: var(--lp-space-32) 0 0;
+  font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lp-text-metadata); padding-top: var(--lp-space-24);
+  border-top: var(--lp-border-divider) solid var(--lp-line);
+}
+body.pl #work .lp-work-grid a[href="#/work/shiftmed"] { order: 6 !important; }
+body.pl #work .lp-work-grid a[href="#/work/plei"] { order: 7 !important; }
+body.pl #work .lp-work-grid a[href="#/work/built"] { order: 8 !important; }
+body.pl #work .lp-work-grid a.lp-more {
+  grid-column: 1 / -1 !important;
+  display: grid !important; grid-template-columns: 168px minmax(0, 1fr) !important;
+  align-items: center !important; gap: 0 !important;
+  border-radius: var(--lp-radius-node) !important;
+  box-shadow: var(--lp-shadow-compact) !important;
+  margin: 0 !important; transform: none !important;
+}
+body.pl #work .lp-work-grid a.lp-more > :is(.tile__media, .feature__media, .built__media, .iu-card-media) {
+  width: 136px !important; margin: 16px !important; align-self: center !important;
+  border: var(--lp-border-divider) solid var(--lp-line) !important;
+  border-radius: var(--lp-radius-small) !important; overflow: hidden !important;
+  aspect-ratio: 4 / 3 !important; height: auto !important; min-height: 0 !important; padding: 0 !important;
+}
+body.pl #work .lp-work-grid a.lp-more :is(.tile__info, .feature__info) {
+  display: grid !important;
+  grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1.1fr) !important;
+  grid-template-areas: "meta title outcome" "chips desc outcome" !important;
+  grid-template-rows: auto 1fr !important;
+  column-gap: var(--lp-space-24) !important; row-gap: 8px !important;
+  align-items: start !important; padding: 20px 96px 20px 8px !important;
+}
+body.pl #work .lp-work-grid a.lp-more .meta { grid-area: meta; align-self: center !important; }
+body.pl #work .lp-work-grid a.lp-more .chips { grid-area: chips; }
+body.pl #work .lp-work-grid a.lp-more h3 { grid-area: title; font-size: 20px !important; line-height: 1.2 !important; }
+body.pl #work .lp-work-grid a.lp-more :is(.tile__desc, .feature__desc) { grid-area: desc; font-size: 14px !important; }
+body.pl #work .lp-work-grid a.lp-more .outcome {
+  grid-area: outcome; align-self: center !important; margin: 0 !important;
+  padding: 4px 0 4px 16px !important; background: transparent !important; font-size: 15px !important;
+}
+body.pl #work .lp-work-grid a.lp-more .mv-line { display: none !important; }
+@media (max-width: 900px) {
+  body.pl #work .lp-work-grid a.lp-more :is(.tile__info, .feature__info) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "meta" "title" "outcome" !important;
+    grid-template-rows: none !important; padding: 16px 72px 16px 0 !important;
+  }
+  body.pl #work .lp-work-grid a.lp-more :is(.chips, .tile__desc, .feature__desc) { display: none !important; }
+  body.pl #work .lp-work-grid a.lp-more .outcome { font-size: 14px !important; padding-left: 12px !important; }
+}
+@media (max-width: 760px) {
+  body.pl #work .lp-work-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  body.pl #work .lp-work-grid a.lp-more { grid-template-columns: 112px minmax(0, 1fr) !important; }
+  body.pl #work .lp-work-grid a.lp-more > :is(.tile__media, .feature__media, .built__media, .iu-card-media) { width: 84px !important; margin: 14px !important; }
+}
+/* No entry screen: the work is the first thing on screen. */
+.splash96, #intro-gate { display: none !important; }
+body.pl #work .lp-work-grid a[href="#/work/panda"] { display: none !important; }
+body.pl #work .lp-work-grid a.lp-featured { height: auto !important; align-self: stretch !important; }
+body.pl #work .lp-work-grid a.lp-featured > :is(.tile__media, .feature__media) { aspect-ratio: 4 / 3.1 !important; height: auto !important; flex: 0 0 auto !important; }
+/* Card artwork always sits centred in its frame, whatever the card size. */
+body.pl #work .lp-work-grid a:is(.lp-featured, .lp-more) > .cover-media > img {
+  position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain !important; object-position: 50% 50% !important; transform: none !important;
+}
+body.pl #work .lp-work-grid a.lp-more > .cover-media > img { object-fit: cover !important; }
+body.pl #work .lp-work-grid a.lp-more > .built__media {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+body.pl #work .lp-work-grid a.lp-more > .built__media img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device {
+  position: relative !important; inset: auto !important; height: 74% !important; width: auto !important; flex: 0 0 auto !important;
+  border-width: 1px !important; border-radius: 3px !important; box-shadow: 1px 1px 0 var(--lp-ink) !important;
+  transform: none !important;
+}
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--main { height: 84% !important; z-index: 1; margin: 0 -5px !important; }
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--left { transform: rotate(-5deg) !important; }
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--right { transform: rotate(5deg) !important; }
+@media (max-width: 760px) {
+  body.pl #work .lp-work-grid a.lp-more { align-items: start !important; }
+  body.pl #work .lp-work-grid a.lp-more > :is(.tile__media, .feature__media, .built__media, .iu-card-media) { align-self: start !important; margin-top: 18px !important; }
+}
+/* On phones, More work is a text list: thumbnails that small read as noise. */
+@media (max-width: 760px) {
+  body.pl #work .lp-work-grid a.lp-more { grid-template-columns: minmax(0, 1fr) !important; }
+  body.pl #work .lp-work-grid a.lp-more > :is(.tile__media, .feature__media, .built__media, .iu-card-media) { display: none !important; }
+  body.pl #work .lp-work-grid a.lp-more :is(.tile__info, .feature__info) {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-areas: "meta chips" "title title" "outcome outcome" !important;
+    column-gap: 12px !important; row-gap: 10px !important;
+    padding: 20px 76px 20px 20px !important;
+  }
+  body.pl #work .lp-work-grid a.lp-more .meta { padding: 0 !important; }
+  body.pl #work .lp-work-grid a.lp-more .chips { display: flex !important; align-self: center !important; margin: 0 !important; }
+}
