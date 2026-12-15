@@ -1281,3 +1281,8 @@ html body.pl #root #experience { display: none !important; }
 }
 @keyframes lp-page-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lp-rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* About: LAB carries the AI example, so the block leaves this section; the two-column layout stays, with a smaller photo. */
+html body.pl #root #about .ab-ai:not(#_) { display: none !important; }
+html body.pl #root #about .ab-fig:not(#_) { width: 200px !important; max-width: 60% !important; }
+html body.pl #root #about .ab-fig img:not(#_) { width: 100% !important; height: auto !important; aspect-ratio: 286 / 313; object-fit: cover; }
