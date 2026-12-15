@@ -24,7 +24,7 @@ try{sessionStorage.setItem('lp-intro','1')}catch(e){}
 <title>Lala Picoroso - Senior Product Designer</title>
 <meta name="description" content="Portfolio of Lala Picoroso, senior product designer with 12+ years across fintech, healthcare, marketplaces and AI. Agentic UX and design systems.">
 <meta property="og:title" content="Lala Picoroso - Senior Product Designer">
-<meta property="og:description" content="Turning complex problems into products people use. Agentic UX, design systems, fintech, healthcare, marketplaces and AI.">
+<meta property="og:description" content="I ask the hard questions first. Then I design and build the answer. Agentic UX, design systems, fintech, healthcare, marketplaces and AI.">
 <link rel="icon" href="7-favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="8-favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="9-apple-touch-icon.png">
@@ -356,18 +356,21 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     var h1=document.querySelector('.lh__h');
     if(!h1) return function(){};
     var CFG={
-      words:['strategy','design','research','systems'],
+      words:['design','build','ship'],
       mode:mode||'A',
       stretch:'125%',
       typeMs:60, holdMs:1200, eraseMs:20, gapMs:60
     };
     window.LH=CFG;
     h1.style.fontStretch=CFG.stretch;
+    /* the wide heavy cut collides at the old -0.045em; open the letters, close the word gaps a touch */
+    h1.style.setProperty('letter-spacing','-0.025em','important');
+    h1.style.setProperty('word-spacing','-0.04em','important');
 
     /* the slot is the container and stays put; the highlight inside it tracks the letters */
     h1.innerHTML=(CFG.mode==='B')
-      ? 'Turning complex<br>problems into <span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>'
-      : 'Turning complex<br>problems into<br><span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>';
+      ? 'I ask the hard<br>questions first.<br>Then I <span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>'+'<br>the answer.'
+      : 'I ask the hard<br>questions first.<br>Then I <span id="lhword" class="hw-slot"><span class="hw-hl"><span class="hw-t" aria-hidden="true"></span><span class="hw-cur" aria-hidden="true"></span></span></span>'+'<br>the answer.';
     var slot=document.getElementById('lhword');
     if(!slot) return function(){};
     var hl=slot.querySelector('.hw-hl');
@@ -377,7 +380,7 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     slot.style.setProperty('background','transparent','important');
     slot.style.setProperty('border','0','important');
     slot.style.setProperty('padding','0','important');
-    slot.style.setProperty('margin-left',(CFG.mode==='B'?'0.06em':'0'),'important');
+    slot.style.setProperty('margin-left','0','important');
     slot.style.setProperty('white-space','nowrap','important');
     slot.style.setProperty('text-align','left','important');
     slot.style.setProperty('vertical-align','baseline','important');
@@ -389,7 +392,8 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     hl.style.setProperty('border','0','important');
     hl.style.setProperty('color','#fff','important');
     hl.style.setProperty('border-radius','0px','important');
-    hl.style.setProperty('padding','.02em .16em .08em','important');
+    hl.style.setProperty('padding','.02em .1em .08em .14em','important');
+    hl.style.setProperty('word-spacing','0','important');
     hl.style.setProperty('line-height','1.08','important');
     hl.style.setProperty('white-space','nowrap','important');
     hl.style.setProperty('transition','none','important');
@@ -405,11 +409,17 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
 
     /* reserve the slot at the width of the longest of the four, measured in this font */
     var maxW=0,i;
-    for(i=0;i<CFG.words.length;i++){ txt.textContent=CFG.words[i]; maxW=Math.max(maxW, hl.getBoundingClientRect().width); }
-    var fsPx=parseFloat(getComputedStyle(h1).fontSize)||100;
-    slot.style.setProperty('width',(maxW/fsPx).toFixed(4)+'em','important');
-    window.__slotEm=(maxW/fsPx).toFixed(4);
-    txt.textContent='';
+    function measure(){
+      var keep=txt.textContent, fsPx; maxW=0;
+      for(i=0;i<CFG.words.length;i++){ txt.textContent=CFG.words[i]+'\u2060'; maxW=Math.max(maxW, hl.getBoundingClientRect().width); }
+      fsPx=parseFloat(getComputedStyle(h1).fontSize)||100;
+      slot.style.setProperty('width',(maxW/fsPx).toFixed(4)+'em','important');
+      window.__slotEm=(maxW/fsPx).toFixed(4);
+      txt.textContent=keep;
+    }
+    measure();
+    /* measured again once the display font is in, so the slot is never sized for the fallback */
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(slot.isConnected) measure(); });
 
     function seq(){var out=[],total=0,j,x,d;for(j=0;j<CFG.words.length;j++){x=CFG.words[j];
       d=x.length*CFG.typeMs+CFG.holdMs+x.length*CFG.eraseMs+CFG.gapMs;out.push(d);total+=d;}return {out:out,total:total};}
@@ -1407,4 +1417,4 @@ body.pl .accent,body.pl mark,body.pl .hl,body.pl .lh__hl,body.pl .mf7__stat{bord
 })();
 </script>
 
-<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=bbc6cd8bf0">
+<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=870907efbd">
