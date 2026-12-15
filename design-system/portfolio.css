@@ -404,3 +404,67 @@ body.pl .lh__h br { display: inline !important; }
 @media (max-width: 480px) {
   body.pl .lh__h { font-size: 10.4vw !important; }
 }
+
+/* Case brief: the bet, challenge and role are scannable before the long read. */
+main.pj .ed-hero .lp-case-brief {
+  margin: 0 !important;
+  display: grid !important;
+  gap: 0 !important;
+  max-width: 620px !important;
+}
+main.pj .ed-hero .lp-case-brief > div {
+  display: grid !important;
+  grid-template-columns: 96px minmax(0, 1fr) !important;
+  gap: var(--lp-space-24) !important;
+  padding: 16px 0 !important;
+  border: 0 !important;
+  border-top: var(--lp-border-divider) solid var(--lp-line) !important;
+}
+main.pj .ed-hero .lp-case-brief > div:first-child { border-top: var(--lp-border-outline) solid var(--lp-ink) !important; }
+main.pj .ed-hero .lp-case-brief dt {
+  margin: 0 !important;
+  padding: 3px 0 0 !important;
+  color: var(--lp-pink) !important;
+  font: 700 11px/1.4 var(--lp-font-metadata) !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+main.pj .ed-hero .lp-case-brief dd {
+  margin: 0 !important;
+  color: var(--lp-text-reading) !important;
+  font: 500 17px/1.55 var(--lp-font-body) !important;
+}
+@media (max-width: 760px) {
+  main.pj .ed-hero .lp-case-brief > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    padding: 14px 0 !important;
+  }
+  main.pj .ed-hero .lp-case-brief dt { padding-top: 0 !important; }
+  main.pj .ed-hero .lp-case-brief dd { font-size: 16px !important; }
+}
+
+/* Short desktop windows: keep the four-line headline and the full stats row in view. */
+@media (min-width: 900px) and (max-height: 1100px) {
+  html:has(body.hm) { zoom: 1 !important; }
+  body.pl .lh {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  body.pl .lh .lh__h { font-size: min(7vw, 7.4vh, 80px) !important; }
+  body.pl .lh .lh__p {
+    max-width: 46em !important;
+    margin-top: 16px !important;
+    font-size: 16px !important;
+  }
+  body.pl .lh .lh__cta { margin-top: 24px !important; }
+  body.pl .st8 { padding: 24px 0 48px !important; }
+  body.pl .st8__flag { margin-bottom: 12px !important; }
+  body.pl .st8__row b { font-size: clamp(48px, 7vh, 72px) !important; }
+  body.pl .st8__row span { margin-top: 10px !important; }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  body.pl .lh { padding-bottom: 16px !important; }
+  body.pl .lh .lh__h { font-size: min(7vw, 7.2vh, 80px) !important; }
+  body.pl .st8 { padding-top: 12px !important; }
+}
