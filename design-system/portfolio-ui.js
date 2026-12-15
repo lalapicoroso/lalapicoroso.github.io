@@ -853,6 +853,7 @@
     var signal = outcomes.querySelector('.ed-band__list li > span');
     if (first) {
       var list = element('div', 'lp-outcomes');
+      list.appendChild(element('p', 'lp-outcomes__group', '16 interviews and usability tests · percentages rounded'));
       Array.prototype.forEach.call(results, function (result) {
         var row = element('p', 'ed-outcome__v');
         row.appendChild(element('span', 'ed-outcome__num', result.querySelector('.ed-result__num').textContent));
@@ -860,13 +861,18 @@
         list.appendChild(row);
       });
       if (signal) {
-        list.appendChild(element('p', 'lp-outcomes__group', 'After launch'));
+        list.appendChild(element('p', 'lp-outcomes__group', 'After launch · September 2022'));
         list.appendChild(element('p', 'lp-outcomes__plain', signal.textContent));
       }
       first.after(list);
       off(first);
       var label = outcome.querySelector('.ed-outcome__k');
-      if (label) label.textContent = 'Usability test';
+      if (label) label.textContent = 'Usability research · CDMX';
+    }
+
+    var researchLead = main.querySelector('#research .ed-valid .ed-lead p');
+    if (researchLead) {
+      researchLead.appendChild(document.createTextNode(' Percentages are rounded; the 16 participants formed the general research base.'));
     }
 
     /* The goals restate the brief; keep only what was designed. */
