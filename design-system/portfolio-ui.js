@@ -835,6 +835,20 @@
     main.setAttribute('data-lp-case', 'yuda');
     main.removeAttribute('data-lp-system');
 
+    /* Keep the general sample and rounding qualification beside the visible evidence. */
+    var testingLead = main.querySelector('#testing .ed-lead');
+    if (testingLead) {
+      testingLead.appendChild(element('p', 'lp-outcomes__group', 'General test sample: 12 participants (6 users, 6 professionals), using high-fidelity prototypes. Percentages are rounded, not exact fractions of the sample.'));
+    }
+
+    /* Describe the design requirement, not an unmeasured response-rate effect. */
+    Array.prototype.forEach.call(design.querySelectorAll('p'), function (paragraph) {
+      if (paragraph.textContent.indexOf('hurt response rates') === -1) return;
+      var revised = element('p', paragraph.className, 'Professionals needed to switch between new requests and ongoing jobs. The dashboard needed to make the next action clear. I designed it to surface urgent actions first, with a streamlined quoting flow and visit scheduling.');
+      paragraph.after(revised);
+      off(paragraph);
+    });
+
     /* All three test results sit beside the headline, with their real evidence and launch status. */
     var outcome = main.querySelector('.ed-hero .ed-outcome');
     var first = outcome && outcome.querySelector('.ed-outcome__v');
