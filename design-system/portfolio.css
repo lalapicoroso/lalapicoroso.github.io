@@ -1374,3 +1374,40 @@ html body #root main.pj[data-lp-case="lab"] .lab-note .lab-card__link { display:
 }
 /* LAB is its own page, not a case in the sequence: no "Next case" block at its end. */
 html body #root main.pj[data-lp-case="lab"] .cs-next:not(#_) { display: none !important; }
+
+/* One quiet Next case button in every project: the title stays prominent without the legacy pink pill and hard shadow. */
+html body #root main.pj .cs-next__link:not(#_) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  max-width: 100% !important;
+  padding: 20px 24px !important;
+  border: 1px solid var(--lp-ink) !important;
+  border-radius: 999px !important;
+  background: var(--lp-canvas) !important;
+  color: var(--lp-ink) !important;
+  box-shadow: none !important;
+  font: 700 clamp(24px, 3vw, 40px)/1.15 var(--lp-font-display) !important;
+  letter-spacing: -.03em !important;
+  text-decoration: none !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+html body #root main.pj .cs-next__link i:not(#_) {
+  flex: 0 0 auto !important;
+  color: var(--lp-pink) !important;
+  font-size: .85em !important;
+  transition: transform .2s ease !important;
+}
+html body #root main.pj .cs-next__link:not(#_):hover {
+  border-color: var(--lp-pink) !important;
+  background: var(--lp-pink-soft) !important;
+  color: var(--lp-ink) !important;
+}
+html body #root main.pj .cs-next__link:not(#_):hover i { transform: translateX(4px) !important; }
+html body #root main.pj .cs-next__link:not(#_):focus-visible { outline: 2px solid var(--lp-pink) !important; outline-offset: 4px !important; }
+@media (max-width: 720px) {
+  html body #root main.pj .cs-next__link:not(#_) { gap: 16px !important; padding: 16px 18px !important; border-radius: 999px !important; font-size: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #root main.pj .cs-next__link:not(#_), html body #root main.pj .cs-next__link i:not(#_) { transition: none !important; }
+}

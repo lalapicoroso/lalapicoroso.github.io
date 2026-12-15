@@ -733,18 +733,22 @@
     if (!main || !/^#\/work\/yuda/.test(window.location.hash)) return;
     if (main.getAttribute('data-lp-case') === 'yuda') return;
     var problem = main.querySelector('#problem');
+    var research = main.querySelector('#research');
     var design = main.querySelector('#design');
     var system = main.querySelector('#system .yd');
     var results = main.querySelectorAll('#testing .ed-result');
-    if (!problem || !design || !system || !results.length) return;
+    var outcomes = main.querySelector('#outcomes');
+    var nextSteps = main.querySelector('#next-steps');
+    if (!problem || !research || !design || !system || !results.length || !outcomes || !nextSteps) return;
     main.setAttribute('data-lp-case', 'yuda');
     main.removeAttribute('data-lp-system');
 
-    /* All three test results sit beside the headline, labelled as what they are. */
+    /* All three test results sit beside the headline, with their real evidence and launch status. */
     var outcome = main.querySelector('.ed-hero .ed-outcome');
     var first = outcome && outcome.querySelector('.ed-outcome__v');
     if (first) {
       var list = element('div', 'lp-outcomes');
+      list.appendChild(element('p', 'lp-outcomes__group', '12 participants (6 users, 6 professionals) · high-fidelity prototypes · rounded percentages'));
       Array.prototype.forEach.call(results, function (result) {
         var row = element('p', 'ed-outcome__v');
         row.appendChild(element('span', 'ed-outcome__num', result.querySelector('.ed-result__num').textContent));
@@ -754,12 +758,23 @@
       first.after(list);
       off(first);
       var label = outcome.querySelector('.ed-outcome__k');
-      if (label) label.textContent = 'Usability test';
+      if (label) label.textContent = 'Usability tests · unlaunched';
     }
 
     /* The goals restate the research findings; keep only what was designed. */
     var goals = problem.querySelectorAll('.ed-goals > div');
     if (goals.length === 2) off(goals[0]);
+
+    /* Keep the observed research needs; drop-off and activation were never measured after launch. */
+    var findings = research.querySelector('.ed-valid__list');
+    if (findings) {
+      var observed = element('ul', 'ed-list ed-valid__list');
+      Array.prototype.slice.call(findings.children, 0, 2).forEach(function (finding) {
+        observed.appendChild(finding.cloneNode(true));
+      });
+      findings.after(observed);
+      off(findings);
+    }
 
     /* These three chips repeat the key decisions listed above the section. */
     off(design.querySelector('.ed-sub-block .ed-list--3'));
@@ -777,6 +792,48 @@
         if (open) more.scrollIntoView({ block: 'center' });
       });
       system.after(more);
+    }
+
+    /* Close with evidence from the prototype tests, not unmeasured launch outcomes. */
+    var intro = outcomes.querySelector('.ed-band__intro');
+    if (intro) {
+      var refinedIntro = element('p', 'ed-band__intro', 'Prototype testing clarified the value proposition, exposed a specific quoting gap and set the direction for the next iteration.');
+      intro.after(refinedIntro);
+      off(intro);
+    }
+    var closingColumns = outcomes.querySelector('.ed-band__cols');
+    if (closingColumns) {
+      var refinedColumns = element('div', 'ed-band__cols');
+      [[
+        ['Value proposition resonated', '90% saw value in the product during prototype testing.'],
+        ['Trust depended on transparency', 'Verified profiles, clear reviews and fair ratings addressed the uncertainty found in research.']
+      ], [
+        ['Quoting was the clearest gap', '63% completed the flow unaided; the rest needed more job details and a direct way to contact clients.'],
+        ['Testing set the next direction', 'The findings led to two concrete next steps: improve quoting and explore in-app chat.']
+      ]].forEach(function (items) {
+        var column = element('ol', 'ed-band__list ed-band__list--plain');
+        items.forEach(function (item) {
+          var row = element('li');
+          var title = element('b');
+          title.appendChild(element('span', '', item[0]));
+          row.appendChild(title);
+          row.appendChild(element('span', '', item[1]));
+          column.appendChild(row);
+        });
+        refinedColumns.appendChild(column);
+      });
+      closingColumns.after(refinedColumns);
+      off(closingColumns);
+    }
+
+    /* Activation remains a future measure, not a result or a promised launch. */
+    var learn = nextSteps.querySelector('.ed-learn');
+    if (learn) {
+      var future = learn.cloneNode(true);
+      var activation = future.querySelector('li b span');
+      if (activation) activation.textContent = 'Measure activation if the product launches.';
+      learn.after(future);
+      off(learn);
     }
   }
   function refineKavakCase() {
