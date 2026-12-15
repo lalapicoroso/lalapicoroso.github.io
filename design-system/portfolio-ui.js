@@ -54,7 +54,27 @@
       info.setAttribute('data-lp-card-layout', '2');
     });
     var lastCard = document.querySelector('#work a[href="#/work/iunigo"]');
-    if (lastCard && lastCard.parentElement.lastElementChild !== lastCard) lastCard.parentElement.appendChild(lastCard);
+    if (lastCard) {
+      var siblings = lastCard.parentElement.querySelectorAll(':scope > a');
+      if (siblings[siblings.length - 1] !== lastCard) lastCard.parentElement.appendChild(lastCard);
+    }
+  }
+  /* Four featured cases lead; the rest sit in a compact "More work" list. */
+  var featuredCards = ['plazo-fijo', 'dialpad', 'yuda', 'kavak'];
+  function groupCards() {
+    var grid = document.querySelector('#work .work-grid3');
+    if (!grid) return;
+    document.querySelectorAll('#work a.feature, #work a.tile').forEach(function (card) {
+      var cls = featuredCards.indexOf(card.id) > -1 ? 'lp-featured' : 'lp-more';
+      if (!card.classList.contains(cls)) card.classList.add(cls);
+    });
+    if (grid.parentElement && !grid.parentElement.classList.contains('lp-work-grid')) grid.parentElement.classList.add('lp-work-grid');
+    if (!grid.querySelector('.lp-more-head')) {
+      var head = document.createElement('h3');
+      head.className = 'lp-more-head';
+      head.textContent = 'More work';
+      grid.appendChild(head);
+    }
   }
   var pending = false;
   function updateNavigation() {
@@ -84,6 +104,7 @@
   }
   function fixPresentation() {
     arrangeCards();
+    groupCards();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];
       if (label) chip.textContent = label;
