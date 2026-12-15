@@ -379,7 +379,8 @@ body.pl #work :is(.tile__info, .feature__info) > .outcome {
   max-width: 100% !important;
 }
 body.pl #work :is(.tile__info, .feature__info) > .outcome::before { content: none !important; }
-body.pl #work a[href="#/work/iunigo"] { order: 9 !important; }
+/* Keep iúnigo in the source, but unlisted until its content review is ready. */
+html body.pl #work .lp-work-grid a[href="#/work/iunigo"] { display: none !important; }
 
 /* Work: four featured cases, then a compact "More work" list. */
 body.pl #work .lp-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
