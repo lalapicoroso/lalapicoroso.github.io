@@ -1,0 +1,102 @@
+/*
+ * Lala Picoroso · Portfolio design system v1
+ * Source of truth: design-system/tokens.json.
+ * Scope: portfolio shell and editorial case studies. Product specimens remain independent.
+ */
+body.pl {
+  --lp-canvas: #fbf3e1;
+  --lp-surface: #fff;
+  --lp-ink: #14141f;
+  --lp-text-reading: #3a3a4a;
+  --lp-text-secondary: #4a4a5a;
+  --lp-text-metadata: #6a6a7a;
+  --lp-dark-canvas: #101013;
+  --lp-dark-text: #f4f4f0;
+  --lp-dark-secondary: rgba(244, 244, 240, .55);
+  --lp-line: rgba(20, 20, 31, .2);
+  --lp-pink: #e0126b;
+  --lp-metric-pink: #ff3d8b;
+  --lp-yellow: #ffd93d;
+  --lp-blue: #3f6fe8;
+  --lp-font-display: Archivo, "Inter Tight", sans-serif;
+  --lp-font-body: Inter, "Inter Tight", Helvetica, Arial, sans-serif;
+  --lp-font-metadata: "JetBrains Mono", ui-monospace, monospace;
+  --lp-radius-small: 12px;
+  --lp-radius-node: 16px;
+  --lp-radius-panel: 24px;
+  --lp-radius-card-large: 32px;
+  --lp-radius-pill: 999px;
+  --lp-border-divider: 1px;
+  --lp-border-outline: 2px;
+  --lp-shadow-compact: 3px 3px 0 var(--lp-ink);
+  --lp-shadow-metric: 4px 4px 0 var(--lp-ink);
+  --lp-shadow-card: 6px 6px 0 var(--lp-ink);
+  --lp-shadow-hover: 10px 10px 0 var(--lp-ink);
+  --lp-layout-max: 1200px;
+}
+
+/* Exact-value aliases: preserve the established appearance. */
+body.pl .site-header .hdr-nav {
+  border-width: var(--lp-border-outline) !important;
+  border-radius: var(--lp-radius-pill) !important;
+  box-shadow: var(--lp-shadow-compact) !important;
+}
+body.pl #work :is(.feature, .tile) {
+  border: var(--lp-border-outline) solid var(--lp-ink) !important;
+  border-radius: var(--lp-radius-card-large) !important;
+  box-shadow: var(--lp-shadow-card) !important;
+}
+body.pl #work :is(.feature, .tile):hover { box-shadow: var(--lp-shadow-hover) !important; }
+main.pj :is(.ed-stats > div, .ed-result, .stats > .stat) {
+  background: var(--lp-surface) !important;
+  border: var(--lp-border-outline) solid var(--lp-ink) !important;
+  border-radius: var(--lp-radius-small) !important;
+  box-shadow: var(--lp-shadow-metric) !important;
+}
+body.pl :is(main > section .wrap, main > section .lh__in, .ct7 .wrap),
+body.pl .cs-wrap { max-width: var(--lp-layout-max) !important; }
+
+/* Conservative consolidation of near-duplicates. */
+body.pl .site-header .hdr-nav a { font-size: 14px !important; }
+body.pl #work :is(.feature__desc, .tile__desc),
+main.pj .ed-meta dd {
+  font-size: 15px !important;
+  color: var(--lp-text-secondary) !important;
+}
+main.pj :is(.ed-meta dt, figcaption) { color: var(--lp-text-metadata) !important; }
+body.pl .st8__row > li,
+body.pl .wr7__card,
+main.pj .built-cover { border-radius: var(--lp-radius-panel) !important; }
+main.pj :is(.ed-stage, .ed-stage img) { border-radius: var(--lp-radius-panel) !important; }
+main.pj .ed-methods { border-radius: var(--lp-radius-node) !important; }
+body.pl .wr7__controls .btn--primary { box-shadow: var(--lp-shadow-metric) !important; }
+
+/* Mobile: Yuda specimen panels must fit the editorial container, not the viewport. */
+@media (max-width: 900px) {
+  main.pj .yd-panels { grid-template-columns: 1fr !important; }
+  main.pj .yd-panel { min-width: 0 !important; max-width: 100% !important; }
+  main.pj .yd-row:not(.yd-row--pair) {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  main.pj .yd-row :is(.yd-badge, .yd-tone) { min-width: 0 !important; }
+  main.pj .yd-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+  main.pj .yd-table tbody th { width: 22% !important; }
+  main.pj .yd-table :is(th, td) { min-width: 0 !important; }
+  main.pj .yd-btn {
+    max-width: 100% !important;
+    padding: 8px 7px !important;
+    font-size: 12px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: break-word !important;
+  }
+  main.pj .yd-icon { white-space: nowrap !important; }
+}
+@media (max-width: 360px) {
+  main.pj .yd-table :is(th, td) { padding-inline: 3px !important; }
+  main.pj .yd-btn { padding-inline: 4px !important; font-size: 11px !important; }
+}
