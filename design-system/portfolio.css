@@ -15,6 +15,7 @@ body.pl {
   --lp-dark-secondary: rgba(244, 244, 240, .55);
   --lp-line: rgba(20, 20, 31, .2);
   --lp-pink: #e0126b;
+  --lp-pink-soft: #e7b2d6;
   --lp-metric-pink: #ff3d8b;
   --lp-yellow: #ffd93d;
   --lp-blue: #3f6fe8;
@@ -69,7 +70,7 @@ body.pl h2.display { line-height: 1.18 !important; letter-spacing: -.025em !impo
 body.pl .mf7__h .mf7__stat {
   line-height: inherit !important;
   background-color: transparent !important;
-  background-image: linear-gradient(#e7b2d6, #e7b2d6) !important;
+  background-image: linear-gradient(var(--lp-pink-soft), var(--lp-pink-soft)) !important;
   background-repeat: no-repeat !important;
   background-position: 0 100% !important;
   background-size: 100% calc(100% - .18em) !important;
@@ -687,7 +688,7 @@ body.pl #capacidades .lp-principles__tags {
 body.pl #capacidades .lp-principles > li::after {
   content: ""; position: absolute; inset: -1px; border-radius: inherit;
   padding: 1.5px; pointer-events: none; opacity: 0;
-  background: conic-gradient(from -90deg, var(--pl2, #e7b2d6) var(--lp-p), transparent 0);
+  background: conic-gradient(from -90deg, var(--pl2, var(--lp-pink-soft)) var(--lp-p), transparent 0);
   mask: linear-gradient(var(--lp-ink) 0 0) content-box, linear-gradient(var(--lp-ink) 0 0);
   mask-composite: exclude; transition: opacity .12s ease;
 }
@@ -925,7 +926,7 @@ html body #root main.pj .ed-meta { border: 1px solid var(--lp-hairline, rgba(20,
 /* LAB: its own page (the Built route) with a menu link; the Built card leaves the project list. */
 html body.pl #root #work a.lp-in-lab { display: none !important; }
 html body #root main.pj .lp-lab { padding: 0 0 var(--lp-space-32); }
-html body #root main.pj .lp-lab__label { margin: 0 0 16px; font: 500 12px/1.4 var(--lp-font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-pink); }
+html body #root main.pj .lp-lab__label { margin: 0 0 16px; font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-pink); }
 html body #root main.pj .lp-lab__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-space-24); }
 html body #root main.pj .lp-lab__list > li { display: flex; flex-direction: column; padding: var(--lp-space-24); background: var(--lp-surface, #fff); border: 1px solid var(--lp-hairline, rgba(20, 20, 31, .16)); border-radius: 12px; }
 html body #root main.pj .lp-lab__name { margin: 0 0 8px; font: 800 24px/1.2 var(--lp-font-display); letter-spacing: -.02em; color: var(--lp-ink); }
@@ -1169,3 +1170,7 @@ main.pj[data-lp-case="plei"] :is(.lp-outcome-list, .lp-learning-list)::before {
 }
 main.pj[data-lp-case="plei"] .lp-outcome-list::before { content: 'What changed'; }
 main.pj[data-lp-case="plei"] .lp-learning-list::before { content: 'What I learned'; }
+
+/* Final system audit: one dark-heading color and one hairline at the start of learning lists. */
+html body.pl #root :is(#capacidades, #about, #ai, #other, #mix) h2.display:not(#_) { color: var(--lp-dark-text) !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) :is(ol, ul).ed-learn:not(#_) { border-top: 0 !important; }
