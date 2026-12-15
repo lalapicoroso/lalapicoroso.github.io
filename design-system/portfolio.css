@@ -449,12 +449,12 @@ main.pj .ed-hero .lp-case-brief dd {
   html:has(body.hm) { zoom: 1 !important; }
   body.pl .lh {
     box-sizing: border-box !important;
-    min-height: 100vh !important;
-    min-height: 100svh !important;
+    min-height: calc(100vh - 32px) !important;
+    min-height: calc(100svh - 32px) !important;
     display: flex !important;
     align-items: center !important;
     padding-top: 40px !important;
-    padding-bottom: 96px !important;
+    padding-bottom: 32px !important;
   }
   body.pl .lh .lh__in { width: 100% !important; }
   body.pl .lh .lh__h { font-size: min(8vw, 104px) !important; }
@@ -470,4 +470,97 @@ main.pj .ed-hero .lp-case-brief dd {
     padding-left: clamp(24px, 4vw, 64px) !important;
     padding-right: clamp(24px, 4vw, 64px) !important;
   }
+}
+
+/* Preview: a quiet process diagram in the desktop headline's unused right column. */
+body.pl .lp-process { display: none; }
+@media (min-width: 1280px) {
+  body.pl .lh .lh__in { position: relative !important; }
+  body.pl .lp-process {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 128px;
+    width: 216px;
+    color: var(--lp-ink);
+    font-family: var(--lp-font-metadata);
+  }
+  body.pl .lp-process__label {
+    margin: 0 0 20px;
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--lp-text-metadata);
+  }
+  body.pl .lp-process__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 160px;
+    height: 58px;
+    border: 1px solid var(--lp-line);
+    background: var(--lp-canvas);
+    font-size: 13px;
+  }
+  body.pl .lp-process__step small {
+    margin-left: auto;
+    margin-right: 10px;
+    font-size: 9px;
+    color: var(--lp-text-metadata);
+  }
+  body.pl .lp-process__symbol {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: 10px;
+    font-size: 18px;
+  }
+  body.pl .lp-process__step--question .lp-process__symbol {
+    background: var(--lp-pink);
+    color: var(--lp-surface);
+  }
+  body.pl .lp-process__step + .lp-process__step { margin-top: 24px; }
+  body.pl .lp-process__step--design .lp-process__symbol { background: var(--lp-yellow); }
+  body.pl .lp-process__step--build .lp-process__symbol {
+    background: var(--lp-blue);
+    color: var(--lp-surface);
+    font-size: 12px;
+  }
+  body.pl .lp-process__step--ship .lp-process__symbol {
+    background: var(--lp-ink);
+    color: var(--lp-yellow);
+  }
+  body.pl .lp-process__step + .lp-process__step::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: -25px;
+    width: 0;
+    height: 24px;
+    border-right: 1px solid var(--lp-line);
+  }
+}
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  body.pl .lp-process--enter .lp-process__step {
+    animation: lp-process-reveal 480ms ease-out both;
+  }
+  body.pl .lp-process--enter .lp-process__step--question { animation-delay: 150ms; }
+  body.pl .lp-process--enter .lp-process__step--design { animation-delay: 450ms; }
+  body.pl .lp-process--enter .lp-process__step--build { animation-delay: 750ms; }
+  body.pl .lp-process--enter .lp-process__step--ship { animation-delay: 1050ms; }
+  body.pl .lp-process--enter .lp-process__step::before {
+    transform-origin: top;
+    animation: lp-process-connect 300ms ease-out both;
+    animation-delay: inherit;
+  }
+}
+@keyframes lp-process-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lp-process-connect {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
