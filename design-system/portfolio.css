@@ -18,7 +18,7 @@ body.pl {
   --lp-metric-pink: #ff3d8b;
   --lp-yellow: #ffd93d;
   --lp-blue: #3f6fe8;
-  --lp-font-display: Archivo, "Inter Tight", sans-serif;
+  --lp-font-display: Manrope, Archivo, "Inter Tight", sans-serif;
   --lp-font-body: Inter, "Inter Tight", Helvetica, Arial, sans-serif;
   --lp-font-metadata: "JetBrains Mono", ui-monospace, monospace;
   --lp-radius-small: 12px;
@@ -36,6 +36,56 @@ body.pl {
   --lp-space-24: 24px;
   --lp-space-32: 32px;
 }
+
+/* Manrope display typography: one family across shell and editorial titles. */
+body.pl .h7__title,
+body.pl .display,
+body.pl .mf7__h,
+body.pl .section h2,
+body.pl .lh__h,
+body.pl .lh__h *,
+body.pl #work :is(.feature__title, .tile__title),
+main.pj .ed-title,
+main.pj .ed-h2,
+main.pj h3,
+main.pj .ed-h4,
+main.pj .ed-steps li b,
+main.pj .cs-next__link {
+  font-family: var(--lp-font-display) !important;
+  font-stretch: 100% !important;
+}
+body.pl .lh__h,
+body.pl .mf7__h,
+body.pl h2.display,
+body.pl #work :is(.feature__title, .tile__title),
+main.pj .ed-title,
+main.pj .ed-h2,
+main.pj .cs-next__link { font-weight: 800 !important; }
+body.pl .lh__h { line-height: 1.14 !important; letter-spacing: -.025em !important; }
+body.pl .lh__h .hw-hl { padding: 0 .16em !important; line-height: 1.08 !important; }
+body.pl .mf7__h,
+body.pl h2.display { line-height: 1.18 !important; letter-spacing: -.025em !important; }
+body.pl #work :is(.feature__title, .tile__title) { line-height: 1.08 !important; letter-spacing: -.02em !important; }
+main.pj .ed-title { line-height: 1.26 !important; letter-spacing: -.032em !important; }
+main.pj .ed-h2 { line-height: 1.18 !important; letter-spacing: -.028em !important; }
+main.pj .ed-title .accent,
+main.pj .ed-h2 .accent {
+  padding: 0 .14em !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 100% !important;
+  background-size: 100% calc(100% - .08em) !important;
+}
+main.pj .ed-title .accent { background-image: linear-gradient(var(--blue), var(--blue)) !important; }
+main.pj .ed-h2 .accent { background-image: linear-gradient(var(--yel), var(--yel)) !important; }
+body.pl h2.display .accent {
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--lp-yellow), var(--lp-yellow)) !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 100% !important;
+  background-size: 100% calc(100% - .08em) !important;
+}
+main.pj .cs-next__link { line-height: 1.1 !important; }
 
 /* Exact-value aliases: preserve the established appearance. */
 body.pl .site-header .hdr-nav {
@@ -470,6 +520,13 @@ main.pj .ed-hero .lp-case-brief dd {
     padding-left: clamp(24px, 4vw, 64px) !important;
     padding-right: clamp(24px, 4vw, 64px) !important;
   }
+}
+/* Short desktop windows: preserve the large Manrope headline and the dark-section hint. */
+@media (min-width: 900px) and (max-height: 850px) {
+  body.pl .lh { padding-top: 20px !important; padding-bottom: 24px !important; }
+  body.pl .lh .lh__h { margin-top: 12px !important; }
+  body.pl .lh .lh__p { margin-top: 16px !important; }
+  body.pl .lh .lh__cta { margin-top: 20px !important; }
 }
 
 /* Preview: a quiet process diagram in the desktop headline's unused right column. */

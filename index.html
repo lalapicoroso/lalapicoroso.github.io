@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style id="hero-square-first-paint">.lh__h #lhword,.lh__h #lhword *{border-radius:0!important}</style>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="hero-square-first-paint">
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('assets/fonts/manrope-latin.woff2') format('woff2')}
+.lh__h #lhword,.lh__h #lhword *{border-radius:0!important}
+</style>
 <script>/* v20261208j: always start at the top on refresh; section hashes (#work etc.) are ignored on reload only */
 (function(){try{history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;
 if((t==='reload'||t==='back_forward')&&/^#(top|work|about)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}
@@ -301,8 +305,8 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 })();
 </script>
 
-<script id="portfolio-ui-20261215" src="design-system/portfolio-ui.js?v=d4f739c233" defer></script>
-  <script id="build-check" src="js/build-check.js?v=7dbd3c51ac" data-build="e93f185b62e2" defer></script>
+<script id="portfolio-ui-20261215" src="design-system/portfolio-ui.js?v=process-20261215" defer></script>
+  <script id="build-check" src="js/build-check.js?v=7dbd3c51ac" data-build="4e773ff133fc" defer></script>
 </head>
 <body>
 <div id="root"></div>
@@ -388,7 +392,11 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     slot.setAttribute('aria-label',CFG.words.join(', '));
 
     hl.style.setProperty('display','inline-block','important');
-    hl.style.setProperty('background','#3f6fe8','important');
+    hl.style.setProperty('background','transparent','important');
+    hl.style.setProperty('background-image','linear-gradient(#3f6fe8,#3f6fe8)','important');
+    hl.style.setProperty('background-size','100% calc(100% - .08em)','important');
+    hl.style.setProperty('background-position','0 100%','important');
+    hl.style.setProperty('background-repeat','no-repeat','important');
     hl.style.setProperty('border','0','important');
     hl.style.setProperty('color','#fff','important');
     hl.style.setProperty('border-radius','0px','important');
@@ -1417,4 +1425,4 @@ body.pl .accent,body.pl mark,body.pl .hl,body.pl .lh__hl,body.pl .mf7__stat{bord
 })();
 </script>
 
-<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=6b86e5b251">
+<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=manrope-20261215">
