@@ -741,6 +741,44 @@
     /* The three generic steps repeat the research paragraph above them. */
     off(main.querySelector('#process'));
   }
+  function refinePleiCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/plei/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'plei') return;
+    var problem = main.querySelector('#problem');
+    var design = main.querySelector('#design');
+    var outcomes = main.querySelector('#outcomes');
+    var heroGrid = main.querySelector('.ed-hero__grid');
+    if (!problem || !design || !outcomes || !heroGrid) return;
+    main.setAttribute('data-lp-case', 'plei');
+
+    /* Plei has no precise metrics: lead with its own qualitative signals, clearly labelled. */
+    var outcome = element('div', 'ed-outcome');
+    outcome.appendChild(element('p', 'ed-outcome__k', 'Outcome'));
+    var summary = element('div', 'lp-outcomes');
+    summary.appendChild(element('p', 'lp-outcomes__group', 'Qualitative signals · no precise metrics'));
+    summary.appendChild(element('p', 'lp-outcomes__plain', 'Less manual tracking, faster check-in, and positive feedback on clarity and ease of use.'));
+    outcome.appendChild(summary);
+    heroGrid.after(outcome);
+
+    /* The goals restate the bet and the key decisions; keep what was designed. */
+    var goals = problem.querySelectorAll('.ed-goals > div');
+    if (goals.length === 2) off(goals[0]);
+
+    /* The generic process repeats the research and implementation story. */
+    off(main.querySelector('#process'));
+
+    /* These three bullets repeat the second key decision at the top of the case. */
+    var responsive = design.querySelector('.ed-sub-block');
+    off(responsive && responsive.querySelector('.ed-list--3'));
+
+    /* The closing has two different kinds of content; name each column. */
+    var lists = outcomes.querySelectorAll('.ed-band__list');
+    if (lists.length === 2) {
+      lists[0].classList.add('lp-outcome-list');
+      lists[1].classList.add('lp-learning-list');
+    }
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -777,6 +815,7 @@
     refineYudaCase();
     refineKavakCase();
     refineShiftmedCase();
+    refinePleiCase();
     buildLab();
     buildPrinciples();
     refineAbout();
