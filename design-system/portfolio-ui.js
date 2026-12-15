@@ -76,7 +76,31 @@
       ['An overdue instalment gets its own screen', 'Instead of sitting in the same list as the healthy ones, it has one primary action and a route for someone who already paid elsewhere.']
     ]
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = { shouldPlayIntro: shouldPlayIntro, dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
+  /* Lab page, lower part: one compact entry per experiment (where it started, two decisions, what is open) replaces the long decisions and still-moving sections, which stay in the DOM, hidden. */
+  var labNotes = [
+    { name: 'Filtro', kind: 'Coffee guide', image: 'assets/lab/filtro.webp', alt: 'Filtro on a phone: the headline, the search field, plan chips and the list by neighbourhood', href: 'https://filtro-ba.github.io/', cta: 'Visit Filtro',
+      startLabel: 'Started from', start: 'Not knowing which café in Buenos Aires was worth the trip.',
+      decisions: [
+        ['A checked list, not a directory', 'Every café is checked before it goes in, and the list is deliberately narrow: the ones worth the trip. It opens as a list by neighbourhood, with chips for the plan you have in mind and the map as a mode you switch into.'],
+        ['Your list stays on your phone', 'Saving a café is one tap on the heart, and the saved list lives in the browser, not in an account: no sign-up to keep a list of coffee shops.']
+      ],
+      open: 'Sign-in, so a saved list survives a new phone. As built, the list lives in the browser and dies with it.' },
+    { name: 'Open Seat', kind: 'Job board', image: 'assets/lab/open-seat.webp', alt: 'Open Seat on a phone: the headline, the switch for jobs you can take from Argentina and the first job ads', href: 'https://open-seat.github.io/', cta: 'Visit Open Seat',
+      startLabel: 'Started from', start: 'A job search where half the postings never say whether you can apply from Argentina.',
+      decisions: [
+        ['The first control is not a search field', 'It is a switch, solo los que puedo tomar desde Argentina, and it sits above the search box. Ads you cannot take are not deleted: they are counted on the index, so the number says how much is out there.'],
+        ['It sends you to the source', 'Every ad says where it came from and how long ago it was seen, and tapping through opens the posting where it was published. There is no second application form to fill, and nothing that can quietly go stale.']
+      ],
+      open: 'Whether a posting can be applied to from Argentina is not stated by every source, so the board shows what it can prove and counts the rest rather than guessing.' },
+    { name: 'REPS', kind: 'Gym log', image: '2-reps-app.webp', alt: 'REPS routine screen: the day’s session with three exercises, their sets and reps, and the button to start training', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype',
+      startLabel: 'The prompt it started from', start: '“an app to track my gym routine”', prompt: true,
+      decisions: [
+        ['One screen, one set', 'You are between sets, holding a phone, with about ten seconds of attention. The set you are on is already open, last time’s weight and reps are in the fields, and saving it moves you to the next set while the rest timer starts on its own.'],
+        ['One screen at the door', 'The first version kept the whole log on the phone; the live one signs in with email and password so the log survives a new phone. That costs one screen at the door, and it is the trade I would make again.']
+      ],
+      open: 'A trainer dashboard: sharing a routine with a client and following that client’s records and sessions. That is the next build, not a redesign.' }
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = { shouldPlayIntro: shouldPlayIntro, dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { labNotes: labNotes, principles: principles, caseDecisions: caseDecisions }; } };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -232,6 +256,45 @@
     { name: 'REPS', tag: 'Gym log', short: 'My gym notebook, replaced: last session’s weight and reps already filled in.', text: 'The replacement for my gym notebook. Last session’s weight and reps are already filled in, and the rest timer starts on its own when you save a set.', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype',
       art: '<div class="lab-ui"><span class="lab-ui__head"><b>Hip Thrust</b><em class="lab-ui__meta">Set 2 of 4</em></span><span class="lab-ui__set lab-ui__set--done"><i>1</i><b>60 kg</b><b>× 10</b><em>✓</em></span><span class="lab-ui__set"><i>2</i><b>60 kg</b><b>× 10</b><em></em></span><span class="lab-ui__rest"><span class="lab-ui__timer"><i></i></span><em>rest 01:30</em></span><span class="lab-ui__btn">Save set</span></div>' }
   ];
+  function buildLabNotes(main) {
+    var decisions = main.querySelector('#decisions');
+    [decisions, main.querySelector('#next')].forEach(function (node) { if (node && !node.classList.contains('lp-off')) node.classList.add('lp-off'); });
+    if (!decisions || main.querySelector('.lp-lab-notes')) return;
+    var section = element('section', 'lp-lab-notes');
+    var wrap = element('div', 'cs-wrap');
+    section.setAttribute('aria-label', 'What shaped each experiment');
+    wrap.appendChild(element('p', 'lab-label', 'Notes · what shaped each one'));
+    labNotes.forEach(function (note) {
+      var entry = element('article', 'lab-note');
+      var figure = element('figure', 'lab-note__shot');
+      var image = document.createElement('img');
+      var body = element('div', 'lab-note__body');
+      var list = element('div', 'lab-note__decisions');
+      var link = element('a', 'lab-card__link', note.cta);
+      image.src = note.image; image.alt = note.alt; image.loading = 'lazy'; image.width = 390; image.height = 780;
+      figure.appendChild(image);
+      body.appendChild(element('p', 'lab-note__kind', note.kind));
+      body.appendChild(element('h3', 'lab-note__name', note.name));
+      body.appendChild(element('p', 'lab-note__label', note.startLabel));
+      body.appendChild(element('p', note.prompt ? 'lab-note__start lab-note__start--prompt' : 'lab-note__start', note.start));
+      note.decisions.forEach(function (decision) {
+        var item = element('div', 'lab-note__decision');
+        item.appendChild(element('h4', 'lab-note__title', decision[0]));
+        item.appendChild(element('p', 'lab-note__text', decision[1]));
+        list.appendChild(item);
+      });
+      body.appendChild(list);
+      body.appendChild(element('p', 'lab-note__label', 'Not finished'));
+      body.appendChild(element('p', 'lab-note__text', note.open));
+      link.href = note.href; link.target = '_blank'; link.rel = 'noopener';
+      body.appendChild(link);
+      entry.appendChild(figure);
+      entry.appendChild(body);
+      wrap.appendChild(entry);
+    });
+    section.appendChild(wrap);
+    decisions.before(section);
+  }
   /* LAB has its own identity (black and white, mono type, one accent); the logo and cards are shared by its home access and its page. */
   function labLogo() {
     var logo = element('p', 'lab-logo');
@@ -292,6 +355,7 @@
       title.before(labLogo());
       title.after(element('p', 'lab-lede', 'Small products I design, code and ship myself. Each one started from something I needed.'));
     }
+    buildLabNotes(main);
     if (main.querySelector('.lp-lab')) return;
     var section = element('section', 'lp-lab');
     var wrap = element('div', 'cs-wrap');
