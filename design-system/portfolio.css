@@ -1116,8 +1116,8 @@ html body #root main.pj[data-lp-case] .lp-off:not(#_) { display: none !important
 main.pj .lp-outcomes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 html body #root main.pj .lp-outcomes .ed-outcome__num:not(#_) { white-space: normal !important; }
 main.pj .lp-outcomes > p { margin: 0 !important; }
-html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"]) .ed-goals:not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
-html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"]) .ed-goals .ed-list--2:not(#_) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
+html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"], [data-lp-case="kavak"]) .ed-goals:not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"], [data-lp-case="kavak"]) .ed-goals .ed-list--2:not(#_) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
 main.pj .lp-dive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 1000px; margin: 24px 0 40px; }
 main.pj .lp-dive > div { padding: 16px 0 0; border-top: 1px solid var(--lp-hairline); }
 main.pj .lp-dive dt { font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-pink); }
@@ -1127,7 +1127,7 @@ html body #root main.pj[data-lp-case="dialpad"] #learnings .ed-quote:not(#_) { m
 @media (max-width: 760px) {
   main.pj .lp-dive { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   main.pj .lp-dive dd { font-size: 16.32px; }
-  html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"]) .ed-goals .ed-list--2:not(#_) { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  html body #root main.pj:is([data-lp-case="dialpad"], [data-lp-case="yuda"], [data-lp-case="kavak"]) .ed-goals .ed-list--2:not(#_) { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
   html body #root main.pj[data-lp-case="dialpad"] #results .ed-after .cs-item b:not(#_) { font-size: 20px !important; }
 }
 
@@ -1140,3 +1140,7 @@ html body #root main.pj[data-lp-case="yuda"]:not([data-lp-system="open"]) #syste
 main.pj .lp-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 12px 20px; border: 1px solid var(--lp-ink); border-radius: 999px; background: transparent; color: var(--lp-ink); font: 600 16px/1.5 var(--lp-font-body); cursor: pointer; }
 main.pj .lp-more:hover { background: var(--lp-ink); color: var(--lp-canvas); }
 main.pj .lp-more:focus-visible { outline: 2px solid var(--lp-pink); outline-offset: 3px; }
+
+/* Kavak content pass: test results and the post-launch signal share the outcome block. */
+main.pj .lp-outcomes__group { margin: 12px 0 0 !important; font: 600 14px/1.4 var(--lp-font-body); color: var(--lp-ink); opacity: .62; }
+main.pj .lp-outcomes > p.lp-outcomes__plain { font: 400 16px/1.5 var(--lp-font-body); color: var(--lp-ink); max-width: 62ch; }
