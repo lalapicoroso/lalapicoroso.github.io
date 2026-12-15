@@ -1156,3 +1156,15 @@ html body #root main.pj :is(.ed-meta dt, .ed-h4.ed-eyebrow):not(#_) {
   text-transform: uppercase !important;
   color: var(--lp-text-metadata) !important;
 }
+
+/* Plei content pass: name the two closing columns without moving the original lists. */
+main.pj[data-lp-case="plei"] :is(.lp-outcome-list, .lp-learning-list)::before {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--lp-text-metadata);
+  font: 500 12px/1.4 var(--lp-font-metadata);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+main.pj[data-lp-case="plei"] .lp-outcome-list::before { content: 'What changed'; }
+main.pj[data-lp-case="plei"] .lp-learning-list::before { content: 'What I learned'; }
