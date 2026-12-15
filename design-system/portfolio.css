@@ -399,3 +399,8 @@ body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--right { trans
   body.pl #work .lp-work-grid a.lp-more .meta { padding: 0 !important; }
   body.pl #work .lp-work-grid a.lp-more .chips { display: flex !important; align-self: center !important; margin: 0 !important; }
 }
+/* Hero headline keeps its four lines on phones: sized so "questions first." fits one line. */
+body.pl .lh__h br { display: inline !important; }
+@media (max-width: 480px) {
+  body.pl .lh__h { font-size: 10.4vw !important; }
+}
