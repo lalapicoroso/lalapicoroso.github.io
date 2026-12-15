@@ -47,9 +47,9 @@
       ['One design system for two apps', 'With two apps and a small team, inconsistency was a real risk, so I built the system from scratch, documented and ready for engineering.']
     ],
     kavak: [
-      ['Listen to the calls first', 'Recorded Contact Center calls showed users’ primary pain points before any design work started.'],
+      ['Decide together', 'A co-creation workshop with IT, Product, UX and Business set the problem statement, the scope and the priorities.'],
       ['Sketch in the open', 'Lo-fi designs lived on a shared Miro board, so the whole team could give feedback and start writing instructions for the devs early.'],
-      ['Grow the Design System, not around it', 'Weekly check-ins with the Design System team kept the new section coherent with the rest of the app.']
+      ['Grow the Design System, not around it', 'Weekly check-ins with the Design System team kept the new section coherent with the app; its new components supported other teams in their own projects.']
     ],
     shiftmed: [
       ['One document at a time', 'Instead of a long list of requirements, the flow asks only for the four documents that unlock shifts, with a progress bar and a reason for each.'],
@@ -665,6 +665,61 @@
       system.after(more);
     }
   }
+  function refineKavakCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/kavak/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'kavak') return;
+    var problem = main.querySelector('#problem');
+    var design = main.querySelector('#design');
+    var outcomes = main.querySelector('#outcomes');
+    var results = main.querySelectorAll('#research .ed-result');
+    if (!problem || !design || !outcomes || !results.length) return;
+    main.setAttribute('data-lp-case', 'kavak');
+
+    /* Test results and the post-launch signal sit beside the headline, each labelled as what it is. */
+    var outcome = main.querySelector('.ed-hero .ed-outcome');
+    var first = outcome && outcome.querySelector('.ed-outcome__v');
+    var signal = outcomes.querySelector('.ed-band__list li > span');
+    if (first) {
+      var list = element('div', 'lp-outcomes');
+      Array.prototype.forEach.call(results, function (result) {
+        var row = element('p', 'ed-outcome__v');
+        row.appendChild(element('span', 'ed-outcome__num', result.querySelector('.ed-result__num').textContent));
+        row.appendChild(document.createTextNode(' ' + result.querySelector('.ed-result__what').textContent));
+        list.appendChild(row);
+      });
+      if (signal) {
+        list.appendChild(element('p', 'lp-outcomes__group', 'After launch'));
+        list.appendChild(element('p', 'lp-outcomes__plain', signal.textContent));
+      }
+      first.after(list);
+      off(first);
+      var label = outcome.querySelector('.ed-outcome__k');
+      if (label) label.textContent = 'Usability test';
+    }
+
+    /* The goals restate the brief; keep only what was designed. */
+    var goals = problem.querySelectorAll('.ed-goals > div');
+    if (goals.length === 2) off(goals[0]);
+
+    /* The third block repeats a key decision word for word and has no image. */
+    var blocks = design.querySelectorAll('.ed-sub-block');
+    var heading = design.querySelector('.ed-h2');
+    if (blocks.length === 3 && heading) {
+      off(blocks[2]);
+      heading.after(element('h2', 'ed-h2', 'How the section took shape.'));
+      off(heading);
+    }
+
+    /* The closing lists what changed; it holds no learnings. */
+    var closing = outcomes.querySelector('.ed-h2');
+    if (closing) {
+      var title = element('h2', 'ed-h2');
+      title.innerHTML = 'What <span class="accent">changed.</span>';
+      closing.after(title);
+      off(closing);
+    }
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -699,6 +754,7 @@
     refinePlazoCase();
     refineDialpadCase();
     refineYudaCase();
+    refineKavakCase();
     buildLab();
     buildPrinciples();
     refineAbout();
