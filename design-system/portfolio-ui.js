@@ -21,6 +21,41 @@
     'Insurance · Project retrospective': 'Insurance',
     'Self-initiated · 2026': 'Digital products'
   };
+  var cardIndustries = {
+    'plazo-fijo': 'Fintech', yuda: 'Marketplace', kavak: 'Fintech',
+    dialpad: 'AI', plei: 'B2B SaaS', panda: 'Pet health',
+    shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance'
+  };
+  function arrangeCards() {
+    document.querySelectorAll('#work a.feature, #work a.tile').forEach(function (card) {
+      var info = card.querySelector('.tile__info, .feature__info');
+      if (!info || info.getAttribute('data-lp-card-layout') === '2') return;
+      var meta = info.querySelector('.meta');
+      var chips = info.querySelector('.chips');
+      var title = info.querySelector('h3');
+      var desc = info.querySelector('.tile__desc, .feature__desc');
+      var outcome = info.querySelector('.outcome');
+      var year = meta && meta.textContent.match(/\d{4}(?:[–-]\d{4})?/);
+      if (year) meta.textContent = year[0];
+      if (chips && cardIndustries[card.id]) {
+        chips.textContent = '';
+        var chip = document.createElement('li');
+        chip.textContent = cardIndustries[card.id];
+        chips.appendChild(chip);
+      }
+      /* Built already states its result in the description: reuse, don't invent. */
+      if (!outcome && card.id === 'built' && desc) {
+        outcome = document.createElement('p');
+        outcome.className = 'outcome';
+        outcome.textContent = 'Three products I designed and built myself, live in the wild.';
+        desc.textContent = 'The thinking and the code come from the same person.';
+      }
+      [meta, chips, title, desc, outcome].forEach(function (node) { if (node) info.appendChild(node); });
+      info.setAttribute('data-lp-card-layout', '2');
+    });
+    var lastCard = document.querySelector('#work a[href="#/work/iunigo"]');
+    if (lastCard && lastCard.parentElement.lastElementChild !== lastCard) lastCard.parentElement.appendChild(lastCard);
+  }
   var pending = false;
   function updateNavigation() {
     var nav = document.querySelector('.hdr-nav');
@@ -48,6 +83,7 @@
     });
   }
   function fixPresentation() {
+    arrangeCards();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];
       if (label) chip.textContent = label;
