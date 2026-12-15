@@ -1272,8 +1272,7 @@ html body.pl #root #experience { display: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   html body.pl #root #work a:is(.feature, .tile) :is(.feature__media, .tile__media) img { transition: transform .6s cubic-bezier(.22, 1, .36, 1) !important; }
   html body.pl #root #work a:is(.feature, .tile):is(:hover, :focus-visible) :is(.feature__media, .tile__media) img { transform: scale(1.04) !important; }
-  html body.pl #root #work a:is(.feature, .tile) .case__arrow .arr { display: inline-flex; transition: transform .25s ease; }
-  html body.pl #root #work a:is(.feature, .tile):is(:hover, :focus-visible) .case__arrow .arr { transform: translate(3px, -3px); }
+  /* The circle itself turns the arrow forward on hover; nudging the arrow inside the turned circle pushed it off-centre. */
   html body.pl #root #work a:is(.feature, .tile):active { transform: scale(.99) !important; transition-duration: .08s !important; }
   html body #root main.pj { animation: lp-page-in .45s ease both; }
   html body #root main.pj .ed-hero > .cs-wrap { animation: lp-rise-in .6s cubic-bezier(.22, 1, .36, 1) both; }
@@ -1286,3 +1285,38 @@ html body.pl #root #experience { display: none !important; }
 html body.pl #root #about .ab-ai:not(#_) { display: none !important; }
 html body.pl #root #about .ab-fig:not(#_) { width: 200px !important; max-width: 60% !important; }
 html body.pl #root #about .ab-fig img:not(#_) { width: 100% !important; height: auto !important; aspect-ratio: 286 / 313; object-fit: cover; }
+
+/* Work opens with the same breathing room as the other sections after a dark band. */
+html body.pl #root #work:not(#_) { padding-top: 104px !important; }
+@media (max-width: 720px) { html body.pl #root #work:not(#_) { padding-top: 64px !important; } }
+
+/* Primary button: flat pink pill, no outline or hard shadow (sober direction). */
+html body.pl #root .lh .lh__btn--cv:not(#_) {
+  background: var(--lp-pink) !important;
+  border: 1px solid var(--lp-pink) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transform: none !important;
+  transition: background-color .2s ease, border-color .2s ease !important;
+}
+html body.pl #root .lh .lh__btn--cv:is(:hover, :focus-visible):not(#_) { background: var(--lp-ink) !important; border-color: var(--lp-ink) !important; }
+
+/* Beyond Product carousel: photos arrive in sequence once, then respond to the cursor. */
+html body.pl #root #other .gallery__open:not(#_) { display: block; overflow: hidden !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html body.pl #root #other .gallery.is-visible .gallery__item { animation: lp-rise-in .7s cubic-bezier(.22, 1, .36, 1) backwards; }
+  html body.pl #root #other .gallery.is-visible .gallery__item:nth-child(2) { animation-delay: 80ms; }
+  html body.pl #root #other .gallery.is-visible .gallery__item:nth-child(3) { animation-delay: 160ms; }
+  html body.pl #root #other .gallery.is-visible .gallery__item:nth-child(4) { animation-delay: 240ms; }
+  html body.pl #root #other .gallery.is-visible .gallery__item:nth-child(5) { animation-delay: 320ms; }
+  html body.pl #root #other .gallery.is-visible .gallery__item:nth-child(n+6) { animation-delay: 400ms; }
+  html body.pl #root #other .gallery__open img:not(#_) { transition: transform .7s cubic-bezier(.22, 1, .36, 1) !important; }
+  html body.pl #root #other .gallery__item { transition: opacity .35s ease; }
+  html body.pl #root #other .gallery-btn .arr { display: inline-flex; transition: transform .25s ease; }
+  html body.pl #root #other .gallery-btn--next:is(:hover, :focus-visible) .arr { transform: translateX(3px); }
+  html body.pl #root #other .gallery-btn--prev:is(:hover, :focus-visible) .arr { transform: translateX(-3px); }
+  @media (hover: hover) {
+    html body.pl #root #other .gallery__item:hover .gallery__open img:not(#_) { transform: scale(1.05) !important; }
+    html body.pl #root #other .gallery__track:hover .gallery__item:not(:hover) { opacity: .55; }
+  }
+}
