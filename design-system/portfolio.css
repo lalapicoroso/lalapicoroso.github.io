@@ -1082,31 +1082,55 @@ html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_) { b
 html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open + .cs-proto__open a:not(#_) { background: none !important; color: var(--lp-ink) !important; }
 html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_):hover { background: var(--lp-pink) !important; border-color: var(--lp-pink) !important; color: #fff !important; }
 
-/* All other cases, sober pass: the same language approved for Plazo fijo. One cream canvas, metadata and lists on hairlines instead of
+/* Every case except Plazo fijo (which predates this block), sober pass: the same language approved for Plazo fijo. One cream canvas, metadata and lists on hairlines instead of
    white cards, labels as plain metadata text. Demos, prototypes and iúnigo's own diagrams keep their look. */
-html body #root main.pj:not([data-lp-case]) > section:not(.cs-next):not(#_) { background: var(--lp-canvas) !important; }
-html body #root main.pj:not([data-lp-case]) .ed-label:not(#_) {
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) > section:not(.cs-next):not(#_) { background: var(--lp-canvas) !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-label:not(#_) {
   display: block !important; width: auto !important; margin: 0 0 16px !important; padding: 0 !important;
   border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
   font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--lp-text-metadata) !important;
 }
-html body #root main.pj:not([data-lp-case]) .ed-meta:not(#_) {
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-meta:not(#_) {
   padding: 0 !important; border: 0 !important; border-top: 1px solid var(--lp-ink) !important;
   border-radius: 0 !important; background: none !important; box-shadow: none !important;
 }
-html body #root main.pj:not([data-lp-case]) .ed-meta > div:not(#_) { padding: 16px 0 !important; border-bottom: 1px solid var(--lp-hairline) !important; }
-html body #root main.pj:not([data-lp-case]) .ed-meta > div:not(#_) > dd { margin-top: 6px !important; }
-html body #root main.pj:not([data-lp-case]) :is(.ed-stage img, .ed-shot img, .ed-strip__scroll img):not(#_) { border-radius: var(--lp-radius-node) !important; box-shadow: none !important; }
-html body #root main.pj:not([data-lp-case]) :is(.ed-methods, .ed-band__list):not(#_) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
-html body #root main.pj:not([data-lp-case]) :is(.lp-decisions__list > li, .ed-goals > div, .ed-methods > div, .ed-principles > p, .ed-principles > ul,
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-meta > div:not(#_) { padding: 16px 0 !important; border-bottom: 1px solid var(--lp-hairline) !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-meta > div:not(#_) > dd { margin-top: 6px !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) :is(.ed-stage img, .ed-shot img, .ed-strip__scroll img):not(#_) { border-radius: var(--lp-radius-node) !important; box-shadow: none !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) :is(.ed-methods, .ed-band__list):not(#_) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) :is(.lp-decisions__list > li, .ed-goals > div, .ed-methods > div, .ed-principles > p, .ed-principles > ul,
   .ed-band__list > li, .ed-stats > .stat, .ed-learn > li, .ed-results > .ed-result, .ed-valid__counts, .ed-valid__list):not(#_) {
   padding: 20px 0 24px !important; border: 0 !important; border-top: 1px solid var(--lp-hairline) !important;
   border-radius: 0 !important; background: none !important; box-shadow: none !important;
 }
-html body #root main.pj:not([data-lp-case]) .ed-principles > ul:not(#_) { border-top: 0 !important; padding: 0 0 24px !important; list-style: none !important; }
-html body #root main.pj:not([data-lp-case]) .ed-steps > li i:not(#_) {
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-principles > ul:not(#_) { border-top: 0 !important; padding: 0 0 24px !important; list-style: none !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-steps > li i:not(#_) {
   padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
   font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; color: var(--lp-pink) !important;
 }
-html body #root main.pj:not([data-lp-case]) .ed-band__list > li :is(b, b span):not(#_) { color: var(--lp-ink) !important; }
-html body #root main.pj:not([data-lp-case]) .ed-band__list > li > span:not(#_) { padding-left: 0 !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-band__list > li :is(b, b span):not(#_) { color: var(--lp-ink) !important; }
+html body #root main.pj:not([data-lp-case="plazo-fijo"]) .ed-band__list > li > span:not(#_) { padding-left: 0 !important; }
+
+/* Dialpad, content pass: shorter story in the case's own words. Hidden originals stay in place for the bundled app. */
+html body #root main.pj[data-lp-case="dialpad"] .lp-off:not(#_) { display: none !important; }
+main.pj .lp-outcomes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+html body #root main.pj .lp-outcomes .ed-outcome__num:not(#_) { white-space: normal !important; }
+main.pj .lp-outcomes > p { margin: 0 !important; }
+html body #root main.pj[data-lp-case="dialpad"] .ed-goals:not(#_) { grid-template-columns: minmax(0, 1fr) !important; }
+html body #root main.pj[data-lp-case="dialpad"] .ed-goals .ed-list--2:not(#_) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; }
+main.pj .lp-dive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 1000px; margin: 24px 0 40px; }
+main.pj .lp-dive > div { padding: 16px 0 0; border-top: 1px solid var(--lp-hairline); }
+main.pj .lp-dive dt { font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-pink); }
+main.pj .lp-dive dd { margin: 8px 0 0; font: 400 19.2px/1.55 var(--lp-font-body); color: var(--lp-text-reading); }
+html body #root main.pj[data-lp-case="dialpad"] #results .ed-after .cs-item b:not(#_) { font: 800 25.6px/1.2 var(--lp-font-display) !important; letter-spacing: -.01em !important; }
+html body #root main.pj[data-lp-case="dialpad"] #learnings .ed-quote:not(#_) { margin-top: 0 !important; }
+@media (max-width: 760px) {
+  main.pj .lp-dive { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  main.pj .lp-dive dd { font-size: 16.32px; }
+  html body #root main.pj[data-lp-case="dialpad"] .ed-goals .ed-list--2:not(#_) { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  html body #root main.pj[data-lp-case="dialpad"] #results .ed-after .cs-item b:not(#_) { font-size: 20px !important; }
+}
+
+/* Never two hairlines in a row: the last row of case metadata gives way to the rule that opens the outcome. */
+html body #root main.pj .ed-hero:has(.ed-outcome) .ed-meta > div:is(:last-child, :nth-last-child(2):nth-child(odd)):not(#_) { border-bottom: 0 !important; }
+html body #root main.pj .ed-testmeta:not(#_) { border-bottom: 0 !important; }
