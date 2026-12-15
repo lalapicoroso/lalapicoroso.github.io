@@ -614,6 +614,57 @@
     /* The three learnings restate the key decisions; the closing line stays. */
     ['.ed-label', '.ed-h2', '.ed-learn'].forEach(function (selector) { off(learnings.querySelector(selector)); });
   }
+  function refineYudaCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/yuda/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'yuda') return;
+    var problem = main.querySelector('#problem');
+    var design = main.querySelector('#design');
+    var system = main.querySelector('#system .yd');
+    var results = main.querySelectorAll('#testing .ed-result');
+    if (!problem || !design || !system || !results.length) return;
+    main.setAttribute('data-lp-case', 'yuda');
+    main.removeAttribute('data-lp-system');
+
+    /* All three test results sit beside the headline, labelled as what they are. */
+    var outcome = main.querySelector('.ed-hero .ed-outcome');
+    var first = outcome && outcome.querySelector('.ed-outcome__v');
+    if (first) {
+      var list = element('div', 'lp-outcomes');
+      Array.prototype.forEach.call(results, function (result) {
+        var row = element('p', 'ed-outcome__v');
+        row.appendChild(element('span', 'ed-outcome__num', result.querySelector('.ed-result__num').textContent));
+        row.appendChild(document.createTextNode(' ' + result.querySelector('.ed-result__what').textContent));
+        list.appendChild(row);
+      });
+      first.after(list);
+      off(first);
+      var label = outcome.querySelector('.ed-outcome__k');
+      if (label) label.textContent = 'Usability test';
+    }
+
+    /* The goals restate the research findings; keep only what was designed. */
+    var goals = problem.querySelectorAll('.ed-goals > div');
+    if (goals.length === 2) off(goals[0]);
+
+    /* These three chips repeat the key decisions listed above the section. */
+    off(design.querySelector('.ed-sub-block .ed-list--3'));
+
+    /* The system proposal is half the page: show its first block, fold the rest in place. */
+    if (system.querySelectorAll('.yd-block').length > 1) {
+      var more = element('button', 'lp-more', 'See the full system proposal');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        var open = main.getAttribute('data-lp-system') === 'open';
+        if (open) main.removeAttribute('data-lp-system'); else main.setAttribute('data-lp-system', 'open');
+        more.setAttribute('aria-expanded', String(!open));
+        more.textContent = open ? 'See the full system proposal' : 'Show less';
+        if (open) more.scrollIntoView({ block: 'center' });
+      });
+      system.after(more);
+    }
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -647,6 +698,7 @@
     buildCaseDecisions();
     refinePlazoCase();
     refineDialpadCase();
+    refineYudaCase();
     buildLab();
     buildPrinciples();
     refineAbout();
