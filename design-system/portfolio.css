@@ -65,25 +65,62 @@ body.pl .lh__h { line-height: 1.14 !important; letter-spacing: -.025em !importan
 body.pl .lh__h .hw-hl { padding: 0 .16em !important; line-height: 1.08 !important; }
 body.pl .mf7__h,
 body.pl h2.display { line-height: 1.18 !important; letter-spacing: -.025em !important; }
+/* The manifesto uses its own highlight, not the editorial .accent class. */
+body.pl .mf7__h .mf7__stat {
+  line-height: inherit !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(#e7b2d6, #e7b2d6) !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 100% !important;
+  background-size: 100% calc(100% - .18em) !important;
+  padding: 0 .22em !important;
+}
 body.pl #work :is(.feature__title, .tile__title) { line-height: 1.08 !important; letter-spacing: -.02em !important; }
 main.pj .ed-title { line-height: 1.26 !important; letter-spacing: -.032em !important; }
-main.pj .ed-h2 { line-height: 1.18 !important; letter-spacing: -.028em !important; }
+/* Inline legacy rules use main.pj h2.ed-h2, so these selectors must outrank them. */
+html body main.pj :is(h2, h3).ed-h2 { line-height: 1.18 !important; letter-spacing: -.028em !important; }
 main.pj .ed-title .accent,
-main.pj .ed-h2 .accent {
+html body main.pj :is(h2, h3).ed-h2 .accent,
+body.pl h2.display .accent {
   padding: 0 .14em !important;
   background-color: transparent !important;
   background-repeat: no-repeat !important;
   background-position: 0 100% !important;
-  background-size: 100% calc(100% - .08em) !important;
+  line-height: inherit !important;
 }
-main.pj .ed-title .accent { background-image: linear-gradient(var(--blue), var(--blue)) !important; }
-main.pj .ed-h2 .accent { background-image: linear-gradient(var(--yel), var(--yel)) !important; }
-body.pl h2.display .accent {
-  background-color: transparent !important;
-  background-image: linear-gradient(var(--lp-yellow), var(--lp-yellow)) !important;
-  background-repeat: no-repeat !important;
-  background-position: 0 100% !important;
-  background-size: 100% calc(100% - .08em) !important;
+/* The painted band starts below the previous line's descenders. */
+main.pj .ed-title .accent { background-image: linear-gradient(var(--blue), var(--blue)) !important; background-size: 100% calc(100% - .08em) !important; }
+html body main.pj :is(h2, h3).ed-h2 .accent { background-image: linear-gradient(var(--yel), var(--yel)) !important; background-size: 100% calc(100% - .18em) !important; }
+body.pl h2.display .accent { background-image: linear-gradient(var(--lp-yellow), var(--lp-yellow)) !important; background-size: 100% calc(100% - .18em) !important; }
+
+/* One heading scale: section headings share the audited case H2 size,
+   card and AI-practice titles share one size each. */
+html body.pl h2.display,
+html body.pl h2.mf7__h { font-size: 54.4px !important; }
+html body.pl #work :is(.feature__title, .tile__title):not(.lp-more *) { font-size: 32px !important; }
+html body.pl .aip__name { font-family: var(--lp-font-display) !important; font-weight: 800 !important; font-size: 25.6px !important; line-height: 1.2 !important; letter-spacing: -.01em !important; }
+html body.pl .ct7__title { font-family: var(--lp-font-display) !important; }
+@media (max-width: 760px) {
+  html body.pl h2.display,
+  html body.pl h2.mf7__h { font-size: 30.4px !important; }
+  html body.pl #work :is(.feature__title, .tile__title):not(.lp-more *) { font-size: 24px !important; }
+  html body.pl .aip__name { font-size: 20px !important; }
+}
+/* Title-like text outside heading tags uses the same family and scale. */
+html body.pl .st8__row > li > :is(b, strong, span, div):first-child,
+html body.pl .wr7__title,
+html body.pl .ct7__mail,
+html body main.pj .ed-band__list li b span,
+html body main.pj .ed-stats b { font-family: var(--lp-font-display) !important; font-weight: 800 !important; }
+/* Tablet: section headings stay below the fluid case title. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  html body.pl h2.display,
+  html body.pl h2.mf7__h,
+  html body main.pj :is(h2, h3).ed-h2 { font-size: 40px !important; }
+}
+@media (max-width: 760px) {
+  html body.pl .st8__row > li > :is(b, strong, span, div):first-child { font-size: 38.4px !important; }
+  html body.pl .wr7__title { font-size: 24px !important; }
 }
 main.pj .cs-next__link { line-height: 1.1 !important; }
 

@@ -7,7 +7,12 @@
     sections.forEach(function (section) { if (section.top <= marker) active = section.id; });
     return active;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { chooseActiveSection: chooseActiveSection };
+  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'built', 'iunigo'];
+  function nextProject(id) {
+    var index = projectOrder.indexOf(id);
+    return projectOrder[(index + 1) % projectOrder.length];
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -26,6 +31,26 @@
     dialpad: 'AI', plei: 'B2B SaaS', panda: 'Pet health',
     shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance'
   };
+  var projectTitles = {
+    'plazo-fijo': 'Agentic term deposits', dialpad: 'Dialpad', yuda: 'Yuda',
+    kavak: 'Kavak Capital', shiftmed: 'ShiftMed', plei: 'Plei',
+    built: 'Design, then code.', iunigo: 'iúnigo, revisited.'
+  };
+  function updateNextProject() {
+    var match = window.location.hash.match(/^#\/work\/([^/]+)/);
+    var link = document.querySelector('main.pj .cs-next__link');
+    if (!match || !link) return;
+    var next = nextProject(match[1]);
+    var href = '#/work/' + next;
+    if (link.getAttribute('data-lp-next') === next && link.getAttribute('href') === href) return;
+    var arrow = link.querySelector('i');
+    link.textContent = projectTitles[next] + ' ';
+    if (arrow) link.appendChild(arrow);
+    link.setAttribute('href', href);
+    link.setAttribute('data-lp-next', next);
+    var description = link.parentElement.querySelector('.cs-next__desc');
+    if (description) description.textContent = cardOutcomes[next];
+  }
   /* Only claims already evidenced inside each case; no borrowed or inferred metrics. */
   var cardOutcomes = {
     'plazo-fijo': 'Coded app and WhatsApp prototypes, with a validation plan; not yet tested.',
@@ -211,6 +236,7 @@
     arrangeCards();
     groupCards();
     buildCaseBrief();
+    updateNextProject();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];
       if (label) chip.textContent = label;
