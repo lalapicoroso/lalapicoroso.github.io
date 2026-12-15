@@ -96,7 +96,7 @@
         ['It sends you to the source', 'Every ad says where it came from and how long ago it was seen, and tapping through opens the posting where it was published. There is no second application form to fill, and nothing that can quietly go stale.']
       ],
       open: 'Whether a posting can be applied to from Argentina is not stated by every source, so the board shows what it can prove and counts the rest rather than guessing.' },
-    { name: 'REPS', kind: 'Gym log', image: '2-reps-app.webp', alt: 'REPS routine screen: the day’s session with three exercises, their sets and reps, and the button to start training', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype',
+    { name: 'REPS', kind: 'Gym log', image: 'assets/lab/reps.webp', alt: 'REPS on a phone: my routine for the day with three exercises, their sets and reps, and the button to start the workout', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype',
       startLabel: 'The prompt it started from', start: '“an app to track my gym routine”', prompt: true,
       decisions: [
         ['One screen, one set', 'You are between sets, holding a phone, with about ten seconds of attention. The set you are on is already open, last time’s weight and reps are in the fields, and saving it moves you to the next set while the rest timer starts on its own.'],
