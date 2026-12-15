@@ -14741,6 +14741,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
           </a>
+
+          <a class="tile reveal iunigo-tile" id="iunigo" href="#/work/iunigo">
+            <div class="tile__media iu-card-media" style="--stage:#dcebe6">
+              <img class="iu-device iu-device--side iu-device--left" src="./assets/iunigo/payment-history.webp" width="750" height="1632" alt="" loading="lazy">
+              <img class="iu-device iu-device--main" src="./assets/iunigo/payments.webp" width="750" height="1632" alt="" loading="lazy">
+              <img class="iu-device iu-device--side iu-device--right" src="./assets/iunigo/payment-review.webp" width="750" height="1632" alt="" loading="lazy">
+            </div>
+            <div class="tile__info">
+              <p class="meta">2019–2020 · Retrospective</p>
+              <h3 class="tile__title">iúnigo, revisited.</h3>
+              <p class="tile__desc">Three insurance projects, revisited six years later: quoting, rent cover, account statements and payments</p>
+              <p class="outcome">35+ workshop ideas, 10 prioritised opportunities and one focused fix that shipped</p>
+              <ul class="chips"><li>Insurance</li><li>Retrospective</li></ul>
+              <span class="case__arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
           <a class="tile reveal built-tile" id="built" href="#/work/built" aria-label="Three self-initiated products designed and built in code: Filtro, Open Seat and REPS">
             <div class="tile__media built__media" style="--stage:#f7f7f7">
               <img class="built__art" src="./2-built-strip.webp" width="1608" height="1205" alt="Filtro, Open Seat and REPS, three phones overlapping on a light grey ground" loading="lazy">
@@ -17031,7 +17047,228 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         </div>
       </div>
     </section>
-  `
+  `,
+    "iunigo": `
+    <section class="cs-hero ed-hero">
+      <div class="cs-wrap">
+        <a class="cs-back" href="#/home/work">← Back to portfolio</a>
+        <p class="cs-eyebrow">Insurance · Project retrospective</p>
+        <h1 class="ed-title">iúnigo: three projects, <span class="accent">revisited six years later.</span></h1>
+        <div class="ed-hero__grid">
+          <div>
+            <p class="ed-intro">A retrospective on three projects at an Argentine insurtech: <mark class="hl">what the problem was, what I did, what changed, and what I can show for it</mark>. Written six years later, with the open questions left in.</p>
+          </div>
+          <dl class="ed-meta">
+            <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+            <div><dt>Company</dt><dd>iúnigo, Argentina</dd></div>
+            <div><dt>Scope</dt><dd>Quote flow, rent and home insurance, account statement and payments</dd></div>
+            <div><dt>Timeline</dt><dd>June 2019 – October 2020</dd></div>
+            <div><dt>Industry</dt><dd>Insurance</dd></div>
+            <div><dt>Format</dt><dd>Project retrospective</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-cover">
+      <div class="cs-wrap">
+        <figure class="iu-hero" aria-label="Three original iúnigo app designs: payments, payment history and payment review">
+          <img class="iu-device iu-device--side iu-device--left" src="./assets/iunigo/payment-history.webp" width="750" height="1632" alt="" fetchpriority="low">
+          <img class="iu-device iu-device--main" src="./assets/iunigo/payments.webp" width="750" height="1632" alt="Original iúnigo payments screen: next instalment, amount and payment actions" fetchpriority="high">
+          <img class="iu-device iu-device--side iu-device--right" src="./assets/iunigo/payment-review.webp" width="750" height="1632" alt="" fetchpriority="low">
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="setting">
+      <div class="cs-wrap">
+        <p class="ed-label">01 · Context</p>
+        <h2 class="ed-h2">The setting.</h2>
+        <div class="ed-lead">
+          <p>iúnigo sold insurance online, mostly car insurance. I was a senior product designer there from June 2019 to October 2020. Three pieces of work still hold up as stories I can tell with evidence: the car insurance quote flow, rent insurance and a home insurance exploration, and the account statement in the app.</p>
+          <p>This is a retrospective, not a conventional case study. Where the evidence stops, the account stops too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="quote">
+      <div class="cs-wrap">
+        <p class="ed-label">02 · Project one</p>
+        <h2 class="ed-h2">The car insurance quote: <span class="accent">the map, the workshop, and one fix that shipped.</span></h2>
+        <div class="ed-lead">
+          <p>This was a flow that already existed and was losing people. People left before they ever saw a price. The team had usability test results and a journey map, but the friction points lived in different people's heads, and nobody had agreed which ones to fix first.</p>
+        </div>
+
+        <div class="ed-sub-block">
+          <h3 class="ed-h4 ed-h4--big">User journey map</h3>
+          <p class="ed-sub">Quote to purchase · Desktop · 18 stages. The user wants to change insurer, compare prices and find good cover and benefits.</p>
+          <p class="iu-scroll-hint">Scroll sideways to follow all 18 stages. ★ marks the two moments the original map identified as the greatest anxiety.</p>
+          <div class="iu-journey-scroll" tabindex="0" role="region" aria-label="Car insurance quote journey, 18 stages; scroll horizontally">
+            <ol class="iu-journey">
+              <li><b><i>01</i>Lands on the site</b></li>
+              <li><b><i>02</i>Clicks “Get a quote”</b></li>
+              <li><b><i>03</i>Picks the car year</b><ul><li>“Tu precio al instante” promises a price that is not shown yet.</li><li>No indication of how many steps remain.</li><li>“2019 0km” is ambiguous for other 0km years.</li><li>Cars older than 2004 are sent to another insurer.</li></ul></li>
+              <li><b><i>04</i>Picks the make</b><ul><li>The price is still not shown.</li><li>No indication of how many steps remain.</li></ul></li>
+              <li><b><i>05</i>Picks the model</b><ul><li>The price is still not shown.</li><li>No indication of how many steps remain.</li></ul></li>
+              <li><b><i>06</i>“Has CNG?”</b></li>
+              <li><b><i>07</i>Number of doors</b><ul><li>Some models have only one option, but users still have to select it.</li></ul></li>
+              <li><b><i>08</i>Picks the version</b><ul><li>Most users do not know their car's exact version.</li></ul></li>
+              <li><b><i>09</i>Age</b></li>
+              <li><b><i>10</i>Home area</b></li>
+              <li><b><i>11</i>Phone</b><ul><li>Many users see this as invasive before they can see a price.</li></ul></li>
+              <li class="iu-journey__star"><b><i>12 ★</i>Plans + “I want it”</b><ul><li>Cover, benefits and the meaning of <em>franquicia</em> are unclear.</li><li>Users do not understand what happens after quoting.</li><li>The CTA does not make online purchase clear.</li><li>Payment, activation and inspection details compete with distractions.</li></ul></li>
+              <li><b><i>13</i>Confirmation + personal details</b><ul><li>No visual feedback about the remaining process.</li><li>Users still do not know the available payment methods.</li></ul></li>
+              <li><b><i>14</i>Plate + private use</b><ul><li>Ineligible users discover the limitation only after investing effort.</li></ul></li>
+              <li><b><i>15</i>Missing personal details</b><ul><li>A dense form, unclear date format and inconsistent required-field labelling.</li></ul></li>
+              <li><b><i>16</i>Plan summary + “I want it”</b><ul><li>The CTA remains unclear.</li><li>Errors can force users to repeat the whole process.</li><li>Age and birth-date conflicts can send users back through the flow.</li></ul></li>
+              <li class="iu-journey__star"><b><i>17 ★</i>Picks payment method</b><ul><li>Payment options appear only now.</li><li>Users ask for PagoFácil and RapiPago.</li><li>Activation and inspection coordination remain unclear.</li><li>A long app-download explanation adds complexity.</li></ul></li>
+              <li><b><i>18</i>Success + download the app</b></li>
+            </ol>
+          </div>
+          <p class="ed-sub">Redrawn and translated from the team's map. The two stars belong to the original; the opportunities came later, with the team in the workshop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="workshop">
+      <div class="cs-wrap">
+        <p class="ed-label">From evidence to alignment</p>
+        <h2 class="ed-h2">Three hours to agree <span class="accent">what was worth fixing.</span></h2>
+        <div class="ed-lead">
+          <p>I designed and ran a three-hour ideation workshop for the car insurance team: five participants, with me as facilitator. We walked through the quote journey and its tested pain points, framed “how might we” questions, ran two rounds of ideas, clustered them by affinity, voted, and closed with an impact and effort matrix.</p>
+        </div>
+        <div class="ed-stats iu-stats">
+          <div><b>3h</b><span>One facilitated workshop</span></div>
+          <div><b>35+</b><span>New ideas from five participants</span></div>
+          <div><b>10</b><span>Prioritised opportunities</span></div>
+        </div>
+
+        <div class="ed-sub-block">
+          <h3 class="ed-h4 ed-h4--big">The most-voted opportunities</h3>
+          <ol class="iu-opportunities">
+            <li><i>01</i><span>Make the quote flow <b>conversational</b>, through wording or a chatbot.</span></li>
+            <li><i>02</i><span>Ask for <b>date of birth</b> instead of age.</span></li>
+            <li><i>03</i><span>Add an editable <b>stepper</b> with named steps and clear progress.</span></li>
+            <li><i>04</i><span>Drop the <b>number of doors</b> step; combine models, versions and filters.</span></li>
+            <li class="iu-opportunity--shipped"><i>05 · Shipped</i><span>Stop making the <b>phone number mandatory</b> before the quote, and measure the disabled button.</span></li>
+            <li><i>06</i><span>Show <b>payment methods</b> up front, possibly on the home page.</span></li>
+            <li><i>07</i><span>On mobile, try a <b>slider of plans</b> and rethink the information hierarchy.</span></li>
+            <li><i>08</i><span><b>Rethink the steps</b> in the quote flow; prototype and test them.</span></li>
+            <li><i>09</i><span>Explore other ways to quote: <b>with the plate</b> or ID data.</span></li>
+          </ol>
+          <p class="ed-sub">The deck filed the phone step under discovery: an idea to test, not a predetermined decision.</p>
+        </div>
+
+        <div class="ed-sub-block">
+          <h3 class="ed-h4 ed-h4--big">What the workshop still shows</h3>
+          <div class="ed-lead"><p>The team moved the mandatory phone number step to after the plan view. Drop-off fell, and it was visible in Amplitude at the time. <mark class="hl">The smallest idea in the room was the one that shipped</mark>.</p></div>
+          <div class="iu-workshop-gallery">
+            <figure><img src="./assets/iunigo/workshop-matrix.webp" width="1145" height="1270" loading="lazy" alt="Impact and effort matrix on a flipchart, with sticky notes in each quadrant"><figcaption>The impact and effort matrix. The phone-step note sits in the high-impact, lower-effort area.</figcaption></figure>
+            <figure><img src="./assets/iunigo/workshop-notes.webp" width="770" height="690" loading="lazy" alt="Hands sorting yellow sticky notes on a round table during the workshop"><figcaption>Grouping and prioritising the ideas with the team.</figcaption></figure>
+            <figure><img src="./assets/iunigo/workshop-session.webp" width="700" height="500" loading="lazy" alt="Workshop table with laptops, sticky notes and the car insurance team at work"><figcaption>The working session: five participants and one facilitator.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="caucion">
+      <div class="cs-wrap">
+        <p class="ed-label">03 · Project two</p>
+        <h2 class="ed-h2">Rent insurance, <span class="accent">and home insurance.</span></h2>
+        <div class="ed-lead">
+          <p>This one was a product that did not exist yet, and the decision whether to build it. I redesigned the flow for Seguro de Caución, rent insurance. Home insurance was a separate exploration of a new business opportunity, not a redesign of something that already existed.</p>
+          <p>The Caución work survives as a landing page and a five-screen quote flow. The home insurance work reached a landing page built at five breakpoints, from 320 to 1680 pixels, before the exploration stopped.</p>
+        </div>
+        <figure class="ed-shot ed-shot--bare iu-wide-shot"><img src="./assets/iunigo/caucion-landing.webp" width="1280" height="888" loading="lazy" alt="Caución landing page with the headline Alquilá con nuestro seguro de caución, an illustration and the quote form"><figcaption>The Caución landing: the value proposition and quote form above the fold. Below it, content addressed owners, tenants and real-estate agencies, explained the product and showed payment methods and existing-customer benefits.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="statement">
+      <div class="cs-wrap">
+        <p class="ed-label">04 · Project three</p>
+        <h2 class="ed-h2">An account statement people <span class="accent">could understand and act on.</span></h2>
+        <div class="ed-lead">
+          <p>Clients were calling the contact centre because they did not know when to pay or how much. The statement was hard to read, and to pay at all they had to leave the app. There was no way to pay inside it, and people were asking for other payment methods.</p>
+          <p>I worked from contact-centre call themes and research, ran usability tests, and redesigned the section: what the statement says, the order it says it in, and how payment works. I handed over the redesign.</p>
+        </div>
+
+        <div class="ed-sub-block">
+          <h3 class="ed-h4 ed-h4--big">The alert set I designed</h3>
+          <p class="ed-sub">Six of the fifteen states I drew. Solid red means attention now; a red border means attention with a little time. The app carried the overdue-instalments card.</p>
+          <div class="iu-alert-group">
+            <h4>Solid red · It needs attention now</h4>
+            <div class="iu-alert-grid">
+              <figure><img src="./assets/iunigo/alert-inspection.webp" width="1823" height="623" loading="lazy" alt="Red alert: No hiciste la inspección. Realizala hoy para no perder tu cobertura."></figure>
+              <figure><img src="./assets/iunigo/alert-expired-card.webp" width="1823" height="623" loading="lazy" alt="Red alert: Tarjeta vencida. Actualizá tu método de pago para mantener tu cobertura."></figure>
+              <figure><img src="./assets/iunigo/alert-incomplete-inspection.webp" width="1823" height="623" loading="lazy" alt="Red alert: Inspección incompleta. Vas a perder la cobertura."></figure>
+              <figure><img src="./assets/iunigo/alert-overdue.webp" width="1823" height="623" loading="lazy" alt="Red alert: Tenés cuotas vencidas. Pagá para tener tu cobertura al día."></figure>
+            </div>
+          </div>
+          <div class="iu-alert-group">
+            <h4>Red border · There is still a little time</h4>
+            <div class="iu-alert-grid">
+              <figure><img src="./assets/iunigo/alert-border-expired.webp" width="1823" height="623" loading="lazy" alt="White alert with a red border: Tarjeta vencida."></figure>
+              <figure><img src="./assets/iunigo/alert-border-expiring.webp" width="1823" height="623" loading="lazy" alt="White alert with a red border: Tarjeta por vencer."></figure>
+            </div>
+          </div>
+          <div class="iu-retro-note"><b>What I would change without asking</b><p>The colour of the words on the alert red. White on #FF1A30 measured 3.86:1, and white on the coral pills measured 2.59:1; both fall short of AA at that size. I would keep the reds and change the text treatment, not turn the redesign into a rebrand.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="payments">
+      <div class="cs-wrap">
+        <p class="ed-label">05 · The payment flow</p>
+        <h2 class="ed-h2">Eight screens, <span class="accent">one understandable path.</span></h2>
+        <div class="ed-lead">
+          <p>The redesign moves from the next instalment to history, receipt, methods, preferences, review, payment status and an overdue state of its own. The shipped app instead used accordions and mixed the overdue instalment into the same list as the healthy ones.</p>
+          <p>My words run through it: Por vencer, Bonificada, Pagada, Vencida, Revisar y pagar, Ver comprobante. Money follows Argentine formatting: $ 6.083,46, with the space and comma. The state words are the quiet achievement; they read better, though we never tested that wording, so it is not proven better.</p>
+        </div>
+        <p class="ed-sub">Original designs · Open any screen to inspect it at full size.</p>
+        <div class="iu-payment-grid">
+          <figure><a href="./assets/iunigo/payments.webp" target="_blank" rel="noopener" aria-label="Open screen 1, Pagos, full size"><img src="./assets/iunigo/payments.webp" width="750" height="1632" loading="lazy" alt="Pagos: next instalment, amount and payment actions"></a><figcaption><b>01 · Pagos</b>Next instalment and ways into the rest of the flow.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-history.webp" target="_blank" rel="noopener" aria-label="Open screen 2, Mis cuotas, full size"><img src="./assets/iunigo/payment-history.webp" width="750" height="1632" loading="lazy" alt="Mis cuotas: payment history with Por vencer, Bonificada and Pagada states"></a><figcaption><b>02 · Mis cuotas</b>One chronological history, with a state and action per instalment.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-receipt.webp" target="_blank" rel="noopener" aria-label="Open screen 3, Comprobante, full size"><img src="./assets/iunigo/payment-receipt.webp" width="750" height="1632" loading="lazy" alt="Comprobante: paid instalment, payment details and receipt actions"></a><figcaption><b>03 · Comprobante</b>Payment data, PDF download and email.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-methods.webp" target="_blank" rel="noopener" aria-label="Open screen 4, Métodos de pago, full size"><img src="./assets/iunigo/payment-methods.webp" width="750" height="1632" loading="lazy" alt="Métodos de pago: primary Visa, bank account and expired Mastercard"></a><figcaption><b>04 · Métodos</b>The primary method, alternatives and expired-card state.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-preferences.webp" target="_blank" rel="noopener" aria-label="Open screen 5, Preferencias de pago, full size"><img src="./assets/iunigo/payment-preferences.webp" width="750" height="1596" loading="lazy" alt="Preferencias de pago: due date, automatic debit and reminders"></a><figcaption><b>05 · Preferencias</b>Due date, automatic debit and reminders.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-review.webp" target="_blank" rel="noopener" aria-label="Open screen 6, Revisar pago, full size"><img src="./assets/iunigo/payment-review.webp" width="750" height="1632" loading="lazy" alt="Revisar pago: original amount, discount, total and payment method"></a><figcaption><b>06 · Revisar pago</b>The amount, discount and method before one Pagar action.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-status.webp" target="_blank" rel="noopener" aria-label="Open screen 7, Estado del pago, full size"><img src="./assets/iunigo/payment-status.webp" width="750" height="1632" loading="lazy" alt="Estado del pago: payment received and operation details"></a><figcaption><b>07 · Estado</b>Confirmation and operation details, with Volver a Pagos.</figcaption></figure>
+          <figure><a href="./assets/iunigo/payment-overdue.webp" target="_blank" rel="noopener" aria-label="Open screen 8, Pagos vencidos, full size"><img src="./assets/iunigo/payment-overdue.webp" width="750" height="1632" loading="lazy" alt="Pagos: overdue instalment with a single payment action and help for people who already paid"></a><figcaption><b>08 · Vencida</b>A dedicated state for late payment, including “¿Ya hiciste el pago?”.</figcaption></figure>
+        </div>
+        <div class="ed-lead iu-payment-notes">
+          <p>One instalment deserves a second read. In my file, May 2020 shows $ 0,00 and Bonificada. In the shipped statement, the amount was struck through. Both say settled; neither clearly separates what was paid from what was waived. A paid month should show what the person actually paid.</p>
+          <p>The overdue instalment is the other key decision. It becomes a screen of its own, red, with Pagar cuota vencida as the only primary action and a route for someone who already paid elsewhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-band" id="retrospective">
+      <div class="cs-wrap">
+        <p class="ed-label">06 · What I would do differently</p>
+        <h2 class="ed-h2">The part that is <span class="accent">still useful.</span></h2>
+        <ol class="ed-band__list ed-band__list--plain">
+          <li><b><span>1. Measure the step before I touch it</span></b><span>A baseline export with a date takes an hour; six years later, it is the whole argument.</span></li>
+          <li><b><span>2. Agree the measure before starting</span></b><span>“Drop-off at the plan screen” is not a measure until someone says by how much and by when.</span></li>
+          <li><b><span>3. Run a holdout if traffic allows</span></b><span>Even a small one. Without it, an improvement is a story about that month.</span></li>
+          <li><b><span>4. Keep my own copy of the analytics</span></b><span>Not only the team's export and a colleague's annotations.</span></li>
+          <li><b><span>5. Test at every round</span></b><span>Five users per round instead of once at the end, to learn which friction actually stopped people.</span></li>
+          <li><b><span>6. Treat the contact centre as a second funnel</span></b><span>Call volume was the statement's real measure; I never connected the two while I was there.</span></li>
+          <li><b><span>7. Ship the small ones first</span></b><span>The phone step was the least interesting idea and had the most effect. Bigger ideas were slower to build.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="cs-wrap cs-next__row">
+        <div>
+          <p class="cs-next__label">Next case</p>
+          <a class="cs-next__link" href="#/work/built">Design, then code. <i aria-hidden="true">→</i></a>
+          <p class="cs-next__desc">Three self-initiated products designed and built in code</p>
+        </div>
+      </div>
+    </section>
+
+  `,
   };
 
   // src/img/other/photos/01-pasadizo-full.webp

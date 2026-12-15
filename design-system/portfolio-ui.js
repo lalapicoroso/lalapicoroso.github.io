@@ -18,6 +18,7 @@
     'Fintech · Car loan self-service in Mexico': 'Fintech',
     'Work in progress · Pet health · Mobile app': 'Pet health',
     'Healthcare · On-demand staffing': 'Healthcare',
+    'Insurance · Project retrospective': 'Insurance',
     'Self-initiated · 2026': 'Digital products'
   };
   var pending = false;
