@@ -188,6 +188,9 @@
     });
   }
   function fixPresentation() {
+    var heroIntro = document.querySelector('.lh__p');
+    var heroIntroText = 'I’m a product designer who also codes. For 12+ years, I’ve worked across AI, fintech, healthcare and marketplaces. Clarity first, then design, then code.';
+    if (heroIntro && heroIntro.textContent !== heroIntroText) heroIntro.textContent = heroIntroText;
     arrangeCards();
     groupCards();
     buildCaseBrief();
