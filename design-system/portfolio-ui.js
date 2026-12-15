@@ -221,10 +221,36 @@
   /* LAB: Lala's self-initiated experiments live on their own page (the Built route), reached from the menu, not among the client cases. */
   var labRoute = '#/work/built';
   var labItems = [
-    { name: 'Filtro', text: 'I never knew which café in Buenos Aires was worth the trip, so I built a guide where every place is checked before it goes in. Save your own list in one tap, with no sign-up.', href: 'https://filtro-ba.github.io/', cta: 'Visit Filtro' },
-    { name: 'Open Seat', text: 'Half the remote job postings never say if you can apply from Argentina. This board shows the ones you can take first, and sends you to the original posting.', href: 'https://open-seat.github.io/', cta: 'Visit Open Seat' },
-    { name: 'REPS', text: 'The replacement for my gym notebook. Last session’s weight and reps are already filled in, and the rest timer starts on its own when you save a set.', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype' }
+    { name: 'Filtro', tag: 'Coffee guide', short: 'A café guide for Buenos Aires where every place is checked before it goes in.', text: 'I never knew which café in Buenos Aires was worth the trip, so I built a guide where every place is checked before it goes in. Save your own list in one tap, with no sign-up.', href: 'https://filtro-ba.github.io/', cta: 'Visit Filtro',
+      art: '<div class="lab-ui lab-ui--stack"><span class="lab-ui__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Search a neighbourhood</span><span class="lab-ui__photo"></span><span class="lab-ui__head"><b>Negro Cueva de Café</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A4 4 0 0 1 12 8a4 4 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg></span><span class="lab-ui__meta">Specialty coffee · Buenos Aires</span><span class="lab-ui__tags"><span class="lab-ui__chip">✓ Checked</span><span class="lab-ui__tag">Own roaster</span><span class="lab-ui__tag">Take away</span></span></div>' },
+    { name: 'Open Seat', tag: 'Job board', short: 'Remote jobs you can actually apply to from Argentina, shown first.', text: 'Half the remote job postings never say if you can apply from Argentina. This board shows the ones you can take first, and sends you to the original posting.', href: 'https://open-seat.github.io/', cta: 'Visit Open Seat',
+      art: '<div class="lab-ui"><span class="lab-ui__toggle"><span>Open from Argentina</span><i class="lab-ui__switch"></i></span><span class="lab-ui__job"><i class="lab-ui__avatar">F</i><span class="lab-ui__col"><b>Sr. AI Engineer</b><em>Remote · Full time</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></span><span class="lab-ui__tags"><span class="lab-ui__chip">You can apply</span><span class="lab-ui__tag">Original posting</span></span><span class="lab-ui__job lab-ui__job--faint"><i class="lab-ui__avatar">G</i><span class="lab-ui__col"><b>Staff Software Engineer</b><em>Remote · Full time</em></span></span></div>' },
+    { name: 'REPS', tag: 'Gym log', short: 'My gym notebook, replaced: last session’s weight and reps already filled in.', text: 'The replacement for my gym notebook. Last session’s weight and reps are already filled in, and the rest timer starts on its own when you save a set.', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype',
+      art: '<div class="lab-ui"><span class="lab-ui__head"><b>Hip Thrust</b><em class="lab-ui__meta">Set 2 of 4</em></span><span class="lab-ui__set lab-ui__set--done"><i>1</i><b>60 kg</b><b>× 10</b><em>✓</em></span><span class="lab-ui__set"><i>2</i><b>60 kg</b><b>× 10</b><em></em></span><span class="lab-ui__rest"><span class="lab-ui__timer"><i></i></span><em>rest 01:30</em></span><span class="lab-ui__btn">Save set</span></div>' }
   ];
+  /* LAB has its own identity (black and white, mono type, one accent); the logo and cards are shared by its home access and its page. */
+  function labLogo() {
+    var logo = element('p', 'lab-logo');
+    logo.innerHTML = '<span class="lab-logo__box">LAB</span><span class="lab-logo__caret" aria-hidden="true"></span>';
+    return logo;
+  }
+  function labCards(onHome) {
+    var list = element('ol', 'lab-cards');
+    labItems.forEach(function (item) {
+      var row = element('li', 'lab-card');
+      var art = element(onHome ? 'a' : 'div', 'lab-card__art');
+      var link = element('a', 'lab-card__link', onHome ? 'Read more' : item.cta);
+      art.innerHTML = '<span class="lab-card__tag">' + item.tag + '</span>' + item.art;
+      if (onHome) { art.href = labRoute; art.setAttribute('aria-label', item.name + ' in the Lab'); link.href = labRoute; }
+      else { art.setAttribute('aria-hidden', 'true'); link.href = item.href; link.target = '_blank'; link.rel = 'noopener'; }
+      row.appendChild(art);
+      row.appendChild(element('h3', 'lab-card__name', item.name));
+      row.appendChild(element('p', 'lab-card__text', onHome ? item.short : item.text));
+      if (!onHome) row.appendChild(link);
+      list.appendChild(row);
+    });
+    return list;
+  }
   function buildLab() {
     var card = document.querySelector('#work a#built');
     if (card && !card.classList.contains('lp-in-lab')) card.classList.add('lp-in-lab');
@@ -238,35 +264,58 @@
         var work = nav.querySelector('a[href$="work"]');
         if (work) work.after(link); else nav.appendChild(link);
       }
-      if (link.classList.contains('lp-nav-active') !== onLab) link.classList.toggle('lp-nav-active', onLab);
+      /* On the home page the scroll tracker owns the Lab link's state (it follows the #lab section). */
       if (onLab) {
+        if (!link.classList.contains('lp-nav-active')) link.classList.add('lp-nav-active');
         if (link.getAttribute('aria-current') !== 'page') link.setAttribute('aria-current', 'page');
         Array.prototype.forEach.call(nav.querySelectorAll('a:not(.lp-nav-lab)[aria-current]'), function (other) { other.removeAttribute('aria-current'); });
-      } else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+      } else if (document.querySelector('main.pj')) {
+        if (link.classList.contains('lp-nav-active')) link.classList.remove('lp-nav-active');
+        if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+      }
     }
+    buildLabTeaser();
     var main = document.querySelector('main.pj');
     var hero = main && main.querySelector('.ed-hero');
-    if (!onLab || !hero || main.querySelector('.lp-lab')) return;
+    if (!onLab || !hero) return;
+    if (main.getAttribute('data-lp-case') !== 'lab') main.setAttribute('data-lp-case', 'lab');
+    /* The page is an index of experiments, not a client case: the case summary, chip, cover and decision recap stay hidden. */
+    [hero.querySelector('.cs-eyebrow'), hero.querySelector('.ed-hero__grid'), main.querySelector('.ed-cover'), main.querySelector('.lp-decisions')].forEach(function (node) {
+      if (node && !node.classList.contains('lp-off')) node.classList.add('lp-off');
+    });
+    var title = hero.querySelector('.ed-title');
+    if (title && !hero.querySelector('.lab-logo')) {
+      title.before(labLogo());
+      title.after(element('p', 'lab-lede', 'Small products I design, code and ship myself. Each one started from something I needed.'));
+    }
+    if (main.querySelector('.lp-lab')) return;
     var section = element('section', 'lp-lab');
     var wrap = element('div', 'cs-wrap');
-    var list = element('ol', 'lp-lab__list');
-    section.setAttribute('aria-label', 'Try the experiments');
-    wrap.appendChild(element('p', 'lp-lab__label', 'Try them'));
-    labItems.forEach(function (item) {
-      var row = element('li');
-      var link = element('a', 'lp-lab__link', item.cta);
-      link.href = item.href;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      row.appendChild(element('h3', 'lp-lab__name', item.name));
-      row.appendChild(element('p', 'lp-lab__text', item.text));
-      row.appendChild(link);
-      list.appendChild(row);
-    });
-    wrap.appendChild(list);
+    section.setAttribute('aria-label', 'The experiments');
+    wrap.appendChild(element('p', 'lab-label', 'Experiments · ' + labItems.length));
+    wrap.appendChild(labCards(false));
     section.appendChild(wrap);
     var cover = main.querySelector('.ed-cover');
     (cover || hero).after(section);
+  }
+  /* Home access to LAB: a short section after Work, so scrolling passes through Lab in menu order. */
+  function buildLabTeaser() {
+    var work = document.querySelector('#root main:not(.pj) > #work');
+    if (!work || document.getElementById('lab')) return;
+    var section = element('section', 'section lab-home');
+    var wrap = element('div', 'wrap');
+    var head = element('h2', 'lab-home__title');
+    var cta = element('a', 'lab-home__cta', 'Enter the Lab');
+    section.id = 'lab';
+    head.innerHTML = 'A free space for experiments I design, code and <span class="lab-mark">ship myself.</span>';
+    cta.href = labRoute;
+    wrap.appendChild(labLogo());
+    wrap.appendChild(head);
+    wrap.appendChild(element('p', 'lab-home__text', 'Small products built with AI, to try the ideas a client brief would never ask for.'));
+    wrap.appendChild(labCards(true));
+    wrap.appendChild(cta);
+    section.appendChild(wrap);
+    work.after(section);
   }
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -342,7 +391,7 @@
     var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
     var sections = [];
     links.forEach(function (link) {
-      var id = link.getAttribute('href').split('/').pop().replace(/^#/, '');
+      var id = link.classList.contains('lp-nav-lab') ? 'lab' : link.getAttribute('href').split('/').pop().replace(/^#/, '');
       var section = document.getElementById(id);
       if (section && section.getBoundingClientRect().height) sections.push({ id: id, top: section.getBoundingClientRect().top, link: link });
     });
