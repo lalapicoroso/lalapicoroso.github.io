@@ -26,15 +26,77 @@
     dialpad: 'AI', plei: 'B2B SaaS', panda: 'Pet health',
     shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance'
   };
+  /* Only claims already evidenced inside each case; no borrowed or inferred metrics. */
+  var cardOutcomes = {
+    'plazo-fijo': 'Coded app and WhatsApp prototypes, with a validation plan; not yet tested.',
+    dialpad: 'Shipped real-time transcription and AI summaries across web and mobile, reaching 100K+ users.',
+    yuda: 'Professional-app tests: 90% saw value; 63% completed a quote unaided.',
+    kavak: 'In testing, 100% understood payment self-service; after launch, NPS rose and calls fell.',
+    plei: 'Qualitative feedback after implementation: fewer match-day errors and less manual tracking.',
+    panda: '43-screen clickable prototype and a design system; user validation is next.',
+    shiftmed: 'After the redesign, 30% more users completed credentialing requirements.',
+    built: 'Designed, coded and shipped three live products: Filtro, Open Seat and REPS.',
+    iunigo: 'Shipped quote-flow fix: moved the phone-number request until after customers saw plans.'
+  };
+  var caseBriefs = {
+    'plazo-fijo': {
+      bet: 'An agent could suggest a term-deposit amount and duration while leaving the decision with the customer.',
+      challenge: 'Build interest beyond displaying the product, while testing hypotheses about findability, value, triggers and liquidity.',
+      role: 'As sole designer, I led the proof of concept from initial drafts to coded app and WhatsApp prototypes and a validation plan.'
+    },
+    dialpad: {
+      bet: 'Live transcription and structured recaps could help people stay present during calls and capture next steps.',
+      challenge: 'Users had to listen, take notes and prepare follow-ups without losing track of the conversation.',
+      role: 'I researched and designed transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile.'
+    },
+    yuda: {
+      bet: 'Verified profiles, reviews and booking tools could make home-service hiring more trustworthy in Paraguay.',
+      challenge: 'Customers relied on informal referrals, while professionals lacked clear ways to find clients and manage work.',
+      role: 'I designed both mobile apps end to end and built their shared design system from scratch.'
+    },
+    kavak: {
+      bet: 'In-app loan self-service could reduce customers’ need to call about payments.',
+      challenge: 'Post-sales payment issues generated more than 2,000 Contact Center calls a month.',
+      role: 'As the squad’s principal UX designer, I led research, co-creation, testing and design of the post-sales section.'
+    },
+    plei: {
+      bet: 'One responsive dashboard could replace scattered tools for match-day operations.',
+      challenge: 'Staff coordinated games, check-ins and field occupancy through spreadsheets, WhatsApp, paper and memory.',
+      role: 'I interviewed operations staff, prioritized core flows and designed the dashboard through engineering implementation.'
+    },
+    panda: {
+      bet: 'An owner-focused app could bring appointments, pet records, payments and emergency access into one place.',
+      challenge: 'Care information was scattered across calls, WhatsApp, emails and paper, and the existing prototype mixed two roles.',
+      role: 'I audited the prototype and designed the owner flows, visual language, design system and 43-screen clickable prototype.'
+    },
+    shiftmed: {
+      bet: 'Guided credentialing and faster access to earnings could address barriers to claiming shifts and continuing to work.',
+      challenge: 'Caregivers faced unclear document requirements and slow or opaque payments.',
+      role: 'As freelance Lead Product Designer, I redesigned credentialing, the mobile interface and the pay-access experience.'
+    },
+    built: {
+      bet: 'Building products for my own needs would let me carry design decisions through to working software.',
+      challenge: 'I needed a selective coffee guide, jobs open to applicants in Argentina and a replacement for my gym notebook.',
+      role: 'I designed, coded and deployed all three products, learning the backend and deployment tools myself.'
+    },
+    iunigo: {
+      work: 'Three insurance projects covered car quoting, rent and home insurance, and in-app statements and payments.',
+      challenge: 'Customers left before seeing a quote price and called for help understanding when and how much to pay.',
+      role: 'I facilitated quote-flow prioritization, redesigned rent-insurance and payment flows, and explored home insurance.'
+    }
+  };
   function arrangeCards() {
     document.querySelectorAll('#work a.feature, #work a.tile').forEach(function (card) {
       var info = card.querySelector('.tile__info, .feature__info');
-      if (!info || info.getAttribute('data-lp-card-layout') === '2') return;
+      if (!info) return;
+      var existingOutcome = info.querySelector('.outcome');
+      if (existingOutcome && cardOutcomes[card.id] && existingOutcome.textContent !== cardOutcomes[card.id]) existingOutcome.textContent = cardOutcomes[card.id];
+      if (info.getAttribute('data-lp-card-layout') === '2') return;
       var meta = info.querySelector('.meta');
       var chips = info.querySelector('.chips');
       var title = info.querySelector('h3');
       var desc = info.querySelector('.tile__desc, .feature__desc');
-      var outcome = info.querySelector('.outcome');
+      var outcome = existingOutcome;
       var year = meta && meta.textContent.match(/\d{4}(?:[–-]\d{4})?/);
       if (year) meta.textContent = year[0];
       if (chips && cardIndustries[card.id]) {
@@ -47,7 +109,7 @@
       if (!outcome && card.id === 'built' && desc) {
         outcome = document.createElement('p');
         outcome.className = 'outcome';
-        outcome.textContent = 'Three products I designed and built myself, live in the wild.';
+        outcome.textContent = cardOutcomes.built;
         desc.textContent = 'The thinking and the code come from the same person.';
       }
       [meta, chips, title, desc, outcome].forEach(function (node) { if (node) info.appendChild(node); });
@@ -75,6 +137,29 @@
       head.textContent = 'More work';
       grid.appendChild(head);
     }
+  }
+  function buildCaseBrief() {
+    var match = window.location.hash.match(/^#\/work\/([^/]+)/);
+    var hero = document.querySelector('main.pj .ed-hero');
+    if (!match || !hero || hero.querySelector('.lp-case-brief')) return;
+    var content = caseBriefs[match[1]];
+    var intro = hero.querySelector('.ed-intro');
+    if (!content || !intro) return;
+    var fields = content.work ? [['work', 'The work'], ['challenge', 'The challenge'], ['role', 'My role']] : [['bet', 'The bet'], ['challenge', 'The challenge'], ['role', 'My role']];
+    var brief = document.createElement('dl');
+    brief.className = 'lp-case-brief';
+    brief.setAttribute('aria-label', 'Case summary');
+    fields.forEach(function (field) {
+      var row = document.createElement('div');
+      var term = document.createElement('dt');
+      var description = document.createElement('dd');
+      term.textContent = field[1];
+      description.textContent = content[field[0]];
+      row.appendChild(term);
+      row.appendChild(description);
+      brief.appendChild(row);
+    });
+    intro.replaceWith(brief);
   }
   var pending = false;
   function updateNavigation() {
@@ -105,6 +190,7 @@
   function fixPresentation() {
     arrangeCards();
     groupCards();
+    buildCaseBrief();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];
       if (label) chip.textContent = label;
