@@ -842,6 +842,8 @@
     var heroIntro = document.querySelector('.lh__p');
     var heroIntroText = 'I’m a product designer who also codes. For 12+ years, I’ve worked across AI, fintech, healthcare and marketplaces. Clarity first, then design, then code.';
     if (heroIntro && heroIntro.textContent !== heroIntroText) heroIntro.textContent = heroIntroText;
+    var contactTitle = document.querySelector('#contacto .ct7__title');
+    if (contactTitle && contactTitle.textContent !== 'Say hi!') contactTitle.textContent = 'Say hi!';
     document.querySelectorAll('.lp-companies').forEach(function (companies) { companies.remove(); });
     arrangeCards();
     groupCards();
@@ -882,6 +884,10 @@
     var main = document.querySelector('#root main');
     if (!main) return;
     var nodes = Array.prototype.filter.call(main.children, function (node) { return node.tagName === 'SECTION' && node.getBoundingClientRect().height > 0; });
+    /* CSS reorders the home sections, so neighbours are decided by where each one is drawn, not by DOM order. */
+    nodes = nodes.map(function (node, index) { return { node: node, top: node.getBoundingClientRect().top, index: index }; })
+      .sort(function (a, b) { return a.top - b.top || a.index - b.index; })
+      .map(function (entry) { return entry.node; });
     ['#contacto', '.site-footer'].forEach(function (selector) {
       var extra = document.querySelector(selector);
       if (extra && !main.contains(extra) && extra.getBoundingClientRect().height > 0) nodes.push(extra);
