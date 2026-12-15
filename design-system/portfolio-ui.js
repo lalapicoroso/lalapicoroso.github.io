@@ -17,8 +17,8 @@
       return divided;
     });
   }
-  /* Built lives in LAB, outside the case sequence; its own next link falls back to the first case. */
-  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo'];
+  /* Built lives in LAB; iúnigo stays unlisted until Lala finishes its content review. */
+  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei'];
   function nextProject(id) {
     var index = projectOrder.indexOf(id);
     return projectOrder[(index + 1) % projectOrder.length];
@@ -200,11 +200,6 @@
       [meta, chips, title, desc, outcome].forEach(function (node) { if (node) info.appendChild(node); });
       info.setAttribute('data-lp-card-layout', '2');
     });
-    var lastCard = document.querySelector('#work a[href="#/work/iunigo"]');
-    if (lastCard) {
-      var siblings = lastCard.parentElement.querySelectorAll(':scope > a');
-      if (siblings[siblings.length - 1] !== lastCard) lastCard.parentElement.appendChild(lastCard);
-    }
   }
   /* Four featured cases lead; the rest sit in a compact "More work" list. */
   var featuredCards = ['plazo-fijo', 'dialpad', 'yuda', 'kavak'];
