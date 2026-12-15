@@ -12,7 +12,56 @@
     var index = projectOrder.indexOf(id);
     return projectOrder[(index + 1) % projectOrder.length];
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder };
+  var principles = [
+    { title: 'Frame the problem before the screens', text: 'Business goals, technical constraints and what people actually need come first: from discovery to a roadmap the team believes in.', tags: 'Discovery · Workshops & co-creation · Prioritization' },
+    { title: 'Design AI people can trust', text: 'When AI should act, when it should stay silent, and how it explains itself. For agents: show the plan, ask permission at the right moment, and keep review and undo in human hands.', tags: 'Human-AI interaction · Agent workflows · Human in the loop' },
+    { title: 'Build systems, not one-off screens', text: 'Design systems built from scratch at Yuda and Plei, and grown inside existing ones at Dialpad and Kavak: documented, accessible and ready for engineering.', tags: 'Tokens & variables · Component libraries · Accessibility (WCAG)' },
+    { title: 'Prototype early, test with real people', text: 'From interviews and usability tests to high-fidelity prototypes, using AI to synthesize findings faster and put ideas in front of people sooner.', tags: 'User interviews · Usability testing · Rapid prototyping' }
+  ];
+  /* Every decision restates something the case itself already says. */
+  var caseDecisions = {
+    'plazo-fijo': [
+      ['An agent instead of a guided flow', 'The guided flow answered value and liquidity, but still depended on people finding it and doing the math. The agent does the math; the person still decides.'],
+      ['“Suggest” as the default trust level', 'A bank should never move money without explicit consent, but a notify-only agent adds no value.'],
+      ['The model talks, the bank owns the numbers', 'The model handles language and never writes a number: balances, rates, interest and dates always come from the bank’s systems.']
+    ],
+    dialpad: [
+      ['The question before the screens', 'Deciding whether this was a tool for agents in the moment or for managers afterwards set the direction for everything else.'],
+      ['One transcript, two audiences', 'Agents need focus and managers need visibility, so the live transcript became a third column that can be collapsed at any time.'],
+      ['Extend the Design System, don’t work around it', 'Building the badges and the recap card inside the system made AI feel native, and saved other teams the work.']
+    ],
+    yuda: [
+      ['Trust before action', 'Users struggled to trust who they were letting into their home, so verified badges and review summaries come before booking.'],
+      ['Urgent jobs first for professionals', 'Switching between new requests and ongoing jobs hurt response rates, so the dashboard surfaces what needs action first.'],
+      ['One design system for two apps', 'With two apps and a small team, inconsistency was a real risk, so I built the system from scratch, documented and ready for engineering.']
+    ],
+    kavak: [
+      ['Listen to the calls first', 'Recorded Contact Center calls showed users’ primary pain points before any design work started.'],
+      ['Sketch in the open', 'Lo-fi designs lived on a shared Miro board, so the whole team could give feedback and start writing instructions for the devs early.'],
+      ['Grow the Design System, not around it', 'Weekly check-ins with the Design System team kept the new section coherent with the rest of the app.']
+    ],
+    shiftmed: [
+      ['One document at a time', 'Instead of a long list of requirements, the flow asks only for the four documents that unlock shifts, with a progress bar and a reason for each.'],
+      ['A short wizard instead of a modal', 'The pay rules were first explained in a modal, but in testing nobody saw it; a short wizard worked much better.'],
+      ['Closer to Venmo than to Paylocity', 'The first version followed Paylocity and its interactions weren’t clear. Testers kept mentioning Venmo, so we moved that way.']
+    ],
+    plei: [
+      ['Five core flows, not every feature', 'There were many possible features and users with no time to learn a new tool, so we prioritized with a MoSCoW matrix.'],
+      ['Reduce thinking, not add features', 'Status-based color and patterns built for scanning: what matters right now comes first.'],
+      ['Responsive from the start', 'The same flows work on mobile, for staff who check players in away from a desk.']
+    ],
+    built: [
+      ['REPS: sign-in over a log kept on the phone', 'It costs one screen at the door, but the log survives a new phone. It is the trade I would make again.'],
+      ['Open Seat: a switch before the search field', 'The first control filters to the jobs you can take from Argentina; the rest are counted, not deleted.'],
+      ['Filtro: a checked list, not a directory', 'What the guide gives you is the selection, not the coverage, and the saved list lives in the browser with no sign-up.']
+    ],
+    iunigo: [
+      ['Prioritise with the team, not alone', 'A three-hour workshop turned tested pain points into 35+ ideas and 10 prioritised opportunities, with an impact and effort matrix.'],
+      ['Ask for the phone number after the plans', 'Many users saw the step as invasive before seeing a price. Moving it after the plan view was the smallest idea in the room, and the one that shipped.'],
+      ['An overdue instalment gets its own screen', 'Instead of sitting in the same list as the healthy ones, it has one primary action and a route for someone who already paid elsewhere.']
+    ]
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -163,6 +212,50 @@
       grid.appendChild(head);
     }
   }
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function buildPrinciples() {
+    var list = document.querySelector('#capacidades ul.acc');
+    if (!list) return;
+    var grid = element('ol', 'lp-principles');
+    principles.forEach(function (item, index) {
+      var row = element('li');
+      row.appendChild(element('span', 'lp-principles__num', '0' + (index + 1)));
+      row.appendChild(element('h3', 'lp-principles__title', item.title));
+      row.appendChild(element('p', 'lp-principles__text', item.text));
+      row.appendChild(element('p', 'lp-principles__tags', item.tags));
+      grid.appendChild(row);
+    });
+    list.replaceWith(grid);
+  }
+  function buildCaseDecisions() {
+    var match = window.location.hash.match(/^#\/work\/([^/]+)/);
+    var main = document.querySelector('main.pj');
+    var hero = main && main.querySelector('.ed-hero');
+    if (!match || !hero || main.querySelector('.lp-decisions')) return;
+    var decisions = caseDecisions[match[1]];
+    if (!decisions) return;
+    var section = element('section', 'lp-decisions');
+    var wrap = element('div', 'cs-wrap');
+    var list = element('ol', 'lp-decisions__list');
+    section.setAttribute('aria-label', 'Key decisions');
+    wrap.appendChild(element('p', 'lp-decisions__label', 'Key decisions'));
+    decisions.forEach(function (decision, index) {
+      var row = element('li');
+      row.appendChild(element('span', 'lp-decisions__num', '0' + (index + 1)));
+      row.appendChild(element('b', 'lp-decisions__title', decision[0]));
+      row.appendChild(element('span', 'lp-decisions__why', decision[1]));
+      list.appendChild(row);
+    });
+    wrap.appendChild(list);
+    section.appendChild(wrap);
+    var cover = main.querySelector('.ed-cover');
+    (cover || hero).after(section);
+  }
   function buildCaseBrief() {
     var match = window.location.hash.match(/^#\/work\/([^/]+)/);
     var hero = document.querySelector('main.pj .ed-hero');
@@ -236,6 +329,10 @@
     arrangeCards();
     groupCards();
     buildCaseBrief();
+    buildCaseDecisions();
+    buildPrinciples();
+    var experience = document.querySelector('#experience .xp');
+    if (experience && !experience.classList.contains('lp-timeline')) experience.classList.add('lp-timeline');
     updateNextProject();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];

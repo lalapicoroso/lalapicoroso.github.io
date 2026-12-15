@@ -658,3 +658,64 @@ body.pl .lp-process { display: none; }
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
+
+/* What I do best: four principles instead of the five-row accordion. */
+body.pl #capacidades .lp-principles {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lp-space-24);
+}
+body.pl #capacidades .lp-principles > li {
+  margin: 0; padding: var(--lp-space-32);
+  background: var(--lp-surface);
+  border: var(--lp-border-outline) solid var(--lp-ink);
+  border-radius: var(--lp-radius-panel);
+  box-shadow: var(--lp-shadow-card);
+  display: flex; flex-direction: column; gap: 12px;
+}
+body.pl #capacidades .lp-principles__num { font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; color: var(--lp-pink); }
+body.pl #capacidades .lp-principles__title { margin: 0; font: 800 25.6px/1.2 var(--lp-font-display) !important; letter-spacing: -.01em !important; color: var(--lp-ink); }
+body.pl #capacidades .lp-principles__text { margin: 0; font: 400 16px/1.6 var(--lp-font-body); color: var(--lp-text-reading); }
+body.pl #capacidades .lp-principles__tags {
+  margin: auto 0 0; padding-top: 16px; border-top: var(--lp-border-divider) solid var(--lp-line);
+  font: 500 12px/1.5 var(--lp-font-metadata); color: var(--lp-text-metadata);
+}
+
+/* Where I've worked: a compact timeline; cases carry the detail. */
+body.pl #experience .lp-timeline :is(.xp__mode, .xp__tags) { display: none !important; }
+body.pl #experience .lp-timeline .xp__row { padding-top: 20px !important; padding-bottom: 20px !important; align-items: start !important; }
+body.pl #experience .lp-timeline .xp__desc { margin: 4px 0 0 !important; font-size: 15px !important; line-height: 1.5 !important; }
+body.pl #experience .lp-timeline .xp__case { margin-top: 8px !important; font-size: 14px !important; }
+
+/* Key decisions: a scannable summary right after the case cover. */
+main.pj .lp-decisions { padding: 40px 0 8px; }
+main.pj .lp-decisions__label {
+  margin: 0 0 16px; font: 700 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-pink);
+}
+main.pj .lp-decisions__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-space-24);
+}
+main.pj .lp-decisions__list > li {
+  margin: 0; padding: 20px;
+  background: var(--lp-surface);
+  border: var(--lp-border-outline) solid var(--lp-ink);
+  border-radius: var(--lp-radius-small);
+  box-shadow: var(--lp-shadow-metric);
+  display: flex; flex-direction: column; gap: 8px;
+}
+main.pj .lp-decisions__num { font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; color: var(--lp-text-metadata); }
+main.pj .lp-decisions__title { font: 800 25.6px/1.2 var(--lp-font-display); letter-spacing: -.01em; color: var(--lp-ink); }
+main.pj .lp-decisions__why { font: 400 15px/1.5 var(--lp-font-body); color: var(--lp-text-secondary); }
+@media (max-width: 900px) {
+  main.pj .lp-decisions__list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 760px) {
+  body.pl #capacidades .lp-principles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  body.pl #capacidades .lp-principles > li { padding: var(--lp-space-24); }
+  body.pl #capacidades .lp-principles__title { font-size: 20px !important; }
+  body.pl #experience .lp-timeline .xp__row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 16px !important; padding-bottom: 16px !important; }
+  body.pl #experience .lp-timeline .xp__role { margin-bottom: 0 !important; }
+  body.pl #experience .lp-timeline .xp__row:not(.xp__row--early) .xp__desc { display: none !important; }
+  main.pj .lp-decisions__title { font-size: 20px; }
+  main.pj .lp-decisions { padding-top: 32px; }
+}
