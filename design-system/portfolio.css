@@ -792,3 +792,131 @@ body.pl #about .ab-block { margin-top: 24px !important; }
 body.pl #about .ab-bio p { font-size: 16px !important; line-height: 1.65 !important; }
 /* The inherited top margin exposed the old patterned main background. */
 body.pl #other { margin-top: 0 !important; }
+
+/*
+ * Restraint pass ("Sobria con tu sello"), approved by the owner.
+ * Two canvases (cream / near-black), pink as the only strong accent,
+ * yellow reserved for title highlights, hairline borders, no hard shadows
+ * except the primary button.
+ */
+body.pl {
+  --lp-hairline: rgba(20, 20, 31, .16);
+  --lp-hairline-dark: rgba(244, 244, 240, .18);
+  --lp-shadow-soft: 0 6px 24px rgba(20, 20, 31, .08);
+}
+
+/* 1 · Two canvases only: no grid, no grain, no teal. */
+html body.pl { background-image: none !important; background-color: var(--lp-dark-canvas) !important; }
+body.pl::after { display: none !important; }
+html body.pl #root :is(.st8, #manifesto, #capacidades, #about, #ai, #other, #mix) { background-color: var(--lp-dark-canvas) !important; }
+html body.pl #root :is(#writing, #experience) { background: var(--lp-canvas) !important; color: var(--lp-ink) !important; }
+html body.pl #root #manifesto { border-top-color: var(--lp-hairline-dark) !important; }
+
+/* Cream sections that used to be dark: ink text. */
+html body.pl #root :is(#writing, #experience) h2.display,
+html body.pl #root #experience :is(.xp__co, .xp__role) { color: var(--lp-ink) !important; }
+html body.pl #root #writing .wr7__intro,
+html body.pl #root #experience .xp__desc { color: var(--lp-text-secondary) !important; }
+html body.pl #root #experience :is(.xp__dates, .xp__mode) { color: var(--lp-text-metadata) !important; }
+html body.pl #root #experience .xp__row { border-bottom-color: var(--lp-hairline) !important; }
+html body.pl #root #experience .xp__case { color: var(--lp-pink) !important; font-weight: 600 !important; }
+html body.pl #root #experience .xp__tags li {
+  background: transparent !important;
+  border: 1px solid var(--lp-hairline) !important;
+  color: var(--lp-text-secondary) !important;
+}
+
+/* 2 · One strong accent. Yellow only as a title highlight. */
+/* The hero and case-title highlights stay blue (owner decision); every other highlight is yellow. */
+html body.pl #root .mf7__h .mf7__stat {
+  background-image: linear-gradient(var(--lp-yellow), var(--lp-yellow)) !important;
+  color: var(--lp-ink) !important;
+}
+html body.pl #root .hdr-nav a.lp-nav-active { background: var(--lp-ink) !important; color: var(--lp-canvas) !important; }
+html body.pl #root #work a:is(.feature, .tile) .case__arrow {
+  background: transparent !important;
+  border: 1px solid var(--lp-ink) !important;
+  color: var(--lp-ink) !important;
+}
+html body.pl #root #work a:is(.feature, .tile):is(:hover, :focus-visible) .case__arrow {
+  background: var(--lp-pink) !important;
+  border-color: var(--lp-pink) !important;
+  color: #fff !important;
+}
+html body.pl #root #work .chips :is(li, span),
+html body #root main.pj .cs-eyebrow {
+  background: transparent !important;
+  border: 1px solid var(--lp-hairline) !important;
+  color: var(--lp-text-secondary) !important;
+}
+
+/* 3 · Hairlines instead of outlines; the hard shadow stays only on the primary button. */
+html body.pl #root .hdr-nav { border: 1px solid var(--lp-hairline) !important; box-shadow: var(--lp-shadow-soft) !important; }
+html body.pl #root #work a:is(.feature, .tile),
+html body.pl #root .wr7__card {
+  border: 1px solid var(--lp-hairline) !important;
+  box-shadow: none !important;
+  transition: border-color .2s ease, transform .2s ease !important;
+}
+html body.pl #root #work a:is(.feature, .tile):is(:hover, :focus-visible),
+html body.pl #root .wr7__card:is(:hover, :focus-visible) {
+  border-color: var(--lp-ink) !important;
+  box-shadow: none !important;
+  transform: translateY(-2px) !important;
+}
+html body.pl #root #capacidades .lp-principles > li { border: 1px solid transparent !important; box-shadow: none !important; }
+html body.pl #root #about .ab-fig img { border: 1px solid var(--lp-hairline-dark) !important; }
+
+/* Writing: text links instead of coloured buttons. */
+html body.pl #root .wr7__cta {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--lp-pink) !important;
+  font-weight: 700 !important;
+}
+html body.pl #root #writing .btn--primary {
+  background: transparent !important;
+  border: 1px solid var(--lp-ink) !important;
+  box-shadow: none !important;
+  color: var(--lp-ink) !important;
+}
+
+/* Stats: figures on the dark canvas, separated by hairlines, instead of coloured cards. */
+html body.pl #root .st8__row > li {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid var(--lp-hairline-dark) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: var(--lp-space-32) !important;
+}
+html body.pl #root .st8__row > li:first-child { border-left: 0 !important; padding-left: 0 !important; }
+html body.pl #root .st8__row b { color: var(--lp-dark-text) !important; }
+html body.pl #root .st8__row span { color: var(--lp-dark-secondary) !important; }
+@media (max-width: 760px) {
+  html body.pl #root .st8__row > li { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--lp-hairline-dark) !important; padding-top: var(--lp-space-24) !important; }
+  html body.pl #root .st8__row > li:first-child { border-top: 0 !important; padding-top: 0 !important; }
+}
+
+/* 4 · Less small-label noise: no section counters or card counters. */
+html body.pl #root .wrap::before,
+html body.pl #root #work a:is(.feature, .tile)::before { content: none !important; }
+
+/* 5 · Companies next to the headline (text set by the shared script). */
+html body.pl #root .lp-companies {
+  margin: 16px 0 0 !important;
+  font: 600 14px/1.5 var(--lp-font-body) !important;
+  color: var(--lp-text-metadata) !important;
+}
+
+/* Remaining coloured details brought into the two-tone system. */
+html body.pl #root .wr7__kicker { color: var(--lp-text-metadata) !important; }
+html body.pl #root h2.display .accent { color: var(--lp-ink) !important; -webkit-text-fill-color: var(--lp-ink) !important; }
+html body.pl #root #work a.lp-featured > :is(.tile__media, .feature__media) { border-bottom: 1px solid var(--lp-hairline) !important; }
+html body.pl #root .lp-process__symbol { background: transparent !important; border: 1px solid var(--lp-ink) !important; color: var(--lp-ink) !important; }
+html body.pl #root .lp-process__step--question .lp-process__symbol { background: var(--lp-pink) !important; border-color: var(--lp-pink) !important; color: #fff !important; }
+
+/* Case header card follows the same hairline treatment; the rest of the case pages is revised with the case-study pass. */
+html body #root main.pj .ed-meta { border: 1px solid var(--lp-hairline, rgba(20, 20, 31, .16)) !important; box-shadow: none !important; }
