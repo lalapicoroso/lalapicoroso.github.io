@@ -33,6 +33,8 @@ body.pl {
   --lp-shadow-card: 6px 6px 0 var(--lp-ink);
   --lp-shadow-hover: 10px 10px 0 var(--lp-ink);
   --lp-layout-max: 1200px;
+  --lp-space-24: 24px;
+  --lp-space-32: 32px;
 }
 
 /* Exact-value aliases: preserve the established appearance. */
@@ -100,3 +102,19 @@ body.pl .wr7__controls .btn--primary { box-shadow: var(--lp-shadow-metric) !impo
   main.pj .yd-table :is(th, td) { padding-inline: 3px !important; }
   main.pj .yd-btn { padding-inline: 4px !important; font-size: 11px !important; }
 }
+
+/* Case heading rhythm: separate rows, with spacing from the shared scale. */
+main.pj .ed-hero .cs-back { display: flex !important; width: max-content; max-width: 100%; margin: 0 !important; }
+main.pj .ed-hero .cs-eyebrow { display: table !important; width: max-content; max-width: 100%; white-space: nowrap; margin: var(--lp-space-32) 0 0 !important; }
+main.pj .ed-hero .ed-title { margin-top: var(--lp-space-32) !important; }
+@media (max-width: 760px) {
+  main.pj .ed-hero .cs-eyebrow, main.pj .ed-hero .ed-title { margin-top: var(--lp-space-24) !important; }
+}
+/* Anchor every line to the text panel instead of measurements from the media. */
+body.pl #work :is(.tile__info, .feature__info) { position: relative; }
+body.pl #work :is(.tile__info, .feature__info) > .mv-line {
+  top: 10px !important; left: 24px !important; right: 24px !important; width: auto !important;
+}
+/* A dedicated state avoids legacy hash-only highlighting. */
+body.pl .site-header .hdr-nav a.lp-nav-active { background: var(--lp-yellow) !important; color: var(--lp-ink) !important; }
+body.pl .site-header .hdr-nav a:not(.lp-nav-active) { background: transparent !important; }
