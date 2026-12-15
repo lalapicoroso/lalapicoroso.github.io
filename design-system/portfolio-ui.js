@@ -7,6 +7,16 @@
     sections.forEach(function (section) { if (section.top <= marker) active = section.id; });
     return active;
   }
+  /* One divider pattern: a hairline as wide as the container, only between neighbouring sections that share a background; a colour change is its own divider. */
+  function dividerPlan(sections) {
+    var previous = null;
+    return sections.map(function (section) {
+      if (section.attached) return false;
+      var divided = previous !== null && previous === section.bg;
+      previous = section.bg;
+      return divided;
+    });
+  }
   /* Built lives in LAB, outside the case sequence; its own next link falls back to the first case. */
   var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo'];
   function nextProject(id) {
@@ -62,7 +72,7 @@
       ['An overdue instalment gets its own screen', 'Instead of sitting in the same list as the healthy ones, it has one primary action and a route for someone who already paid elsewhere.']
     ]
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = { chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -289,7 +299,7 @@
     var hero = main && main.querySelector('.ed-hero');
     if (!match || !hero || main.querySelector('.lp-decisions')) return;
     var decisions = caseDecisions[match[1]];
-    if (!decisions) return;
+    if (!decisions || match[1] === 'plazo-fijo') return;
     var section = element('section', 'lp-decisions');
     var wrap = element('div', 'cs-wrap');
     var list = element('ol', 'lp-decisions__list');
@@ -368,6 +378,180 @@
     var statement = document.querySelector('#about .ab-statement');
     if (statement) statement.remove();
   }
+  /* Case rewrites hide the bundled app's nodes and add their own beside them; the app's nodes are never moved or removed. Every sentence restates the case's own text. */
+  var plazoCase = {
+    status: 'Proof of concept · not shipped',
+    problem: [
+      'The brief, from one of Argentina’s largest banks: “We want to explore new ways to encourage people to open a term deposit (<em>plazo fijo</em>) through our digital channels. Right now they can already do it, but we want to design an experience that goes beyond simply showing the product and builds more interest or intent to sign up.”',
+      'A term deposit is simple on paper: you leave money in the bank for a fixed time and get it back with interest you know in advance. Still, many people keep their savings elsewhere, and in digital banking it competes against more agile options, like money market funds or interest-bearing accounts.',
+      'There was no research, so I started with four hypotheses that could later be tested and proven wrong.'
+    ],
+    shift: [
+      ['Findability', false, 'No need to look for it: the suggestion shows up on the home screen, when it matters.'],
+      ['Value', true, 'Every suggestion says how much you earn in pesos and why it’s a good time.'],
+      ['Triggers', false, 'It spots idle money, incoming paychecks, and upcoming maturities.'],
+      ['Liquidity', true, 'It never touches a reserve you set, and shows where to get money if you need it.']
+    ],
+    decisions: [
+      { title: '“Suggest” as the default trust level', image: 0,
+        text: 'People choose how much the agent can do: notify them, suggest, or set up and renew within their rules. The rules are plain language: a reserve that is never touched, a preferred term, and what happens at maturity. “Suggest” is the default, so it had to earn trust without asking for it blindly.',
+        not: 'A notify-only agent, which adds no value, or one that moves money without explicit consent.' },
+      { title: 'A color, not a persona', image: 2,
+        text: 'No avatar, no name: the agent speaks like the app. If something is aqua, the agent is saying or suggesting it; violet is for what the person confirms. This is a tool for serious financial decisions, not a companion.',
+        not: 'A fake personality, which would erode exactly the trust the product needs.' },
+      { title: 'The model talks, the bank owns the numbers',
+        text: 'The model handles language: understanding what the person asks and explaining suggestions in plain words. Balances, rates, interest and dates always come from the bank’s systems. When an amount is missing or a request could mean two things, it asks one short question, with up to three quick answers.',
+        not: 'A model that writes numbers, or one that guesses.' }
+    ],
+    flow: [
+      { title: 'A suggestion that leads to action', image: 1,
+        text: '“Set aside $300,000 for 30 days”: the title says what to do, and underneath come the interest, the payout date, what stays in the account and why it’s a good time. Amount and term can be changed with live numbers, before confirming with Face ID.' },
+      { title: 'After setting it up', image: 3,
+        text: 'When a deposit matures, the agent suggests renewing it and offers other options. “I need my money” shows what’s available first, then what’s being released, and only then early withdrawal. Everything the agent did lives in an activity log, with a switch to pause it.' }
+    ],
+    closing: 'The project ended at the proof of concept: nothing was shipped or measured. This is how I would validate it.'
+  };
+  function copyFigure(source, className) {
+    var figure = element('figure', className);
+    var image = document.createElement('img');
+    image.src = source.src;
+    image.alt = source.alt || '';
+    image.loading = 'lazy';
+    if (source.naturalWidth) { image.width = source.naturalWidth; image.height = source.naturalHeight; }
+    figure.appendChild(image);
+    return figure;
+  }
+  function off(node) { if (node) node.classList.add('lp-off'); }
+  function caseBlock(item, index, images) {
+    var block = element('div', 'lp-dec');
+    if (index !== null) block.appendChild(element('span', 'lp-dec__num', '0' + (index + 1)));
+    block.appendChild(element('h3', 'lp-dec__title', item.title));
+    block.appendChild(element('p', 'lp-dec__text', item.text));
+    if (item.not) {
+      var instead = element('p', 'lp-dec__not');
+      instead.appendChild(element('b', '', 'Instead of'));
+      instead.appendChild(element('span', '', item.not));
+      block.appendChild(instead);
+    }
+    if (item.image !== undefined && images[item.image]) block.appendChild(copyFigure(images[item.image], 'ed-shot ed-shot--bare ed-shot--strip lp-strip'));
+    return block;
+  }
+  function refinePlazoCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/plazo-fijo/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'plazo-fijo') return;
+    var hero = main.querySelector('.ed-hero');
+    var problem = main.querySelector('#problem');
+    var pivot = main.querySelector('#pivot');
+    var decisions = main.querySelector('#decisions');
+    var outcomes = main.querySelector('#outcomes');
+    var brief = hero && hero.querySelector('.lp-case-brief');
+    if (!problem || !pivot || !decisions || !outcomes || !brief) return;
+    main.setAttribute('data-lp-case', 'plazo-fijo');
+
+    var cover = main.querySelector('.ed-cover img');
+    var title = hero.querySelector('.ed-title');
+    if (cover && title) {
+      var coverFigure = copyFigure(cover, 'lp-cover');
+      coverFigure.querySelector('img').loading = 'eager';
+      coverFigure.querySelector('img').fetchPriority = 'high';
+      title.after(coverFigure);
+      off(main.querySelector('.ed-cover'));
+    }
+    Array.prototype.forEach.call(hero.querySelectorAll('.ed-meta > div'), function (row) {
+      var term = row.querySelector('dt').textContent.trim();
+      if (term === 'Role') off(row);
+      if (term === 'Status') { row.querySelector('dd').textContent = plazoCase.status; row.classList.add('lp-meta-wide'); }
+    });
+    var prototype = main.querySelector('#prototype');
+    if (prototype) {
+      var jump = element('button', 'lp-jump', 'Try the prototype ↓');
+      jump.type = 'button';
+      jump.setAttribute('aria-label', 'Try the prototype');
+      jump.addEventListener('click', function () { prototype.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      brief.after(jump);
+    }
+
+    ['#role', '#agent-decides', '#tradeoffs', '#design-system'].forEach(function (id) { off(main.querySelector(id)); });
+
+    var oldLead = problem.querySelector('.ed-lead');
+    if (oldLead) {
+      var lead = element('div', 'ed-lead');
+      plazoCase.problem.forEach(function (text) { var p = document.createElement('p'); p.innerHTML = text; lead.appendChild(p); });
+      oldLead.after(lead);
+      off(oldLead);
+    }
+
+    var shots = main.querySelectorAll('#exploration figure.ed-shot');
+    if (shots.length === 2) {
+      var pair = element('div', 'lp-pair');
+      Array.prototype.forEach.call(shots, function (shot) {
+        var copy = copyFigure(shot.querySelector('img'), 'lp-pair__item');
+        copy.appendChild(element('figcaption', '', shot.querySelector('figcaption').textContent));
+        pair.appendChild(copy);
+        off(shot);
+      });
+      shots[0].before(pair);
+    }
+
+    var cards = pivot.querySelector('.ed-methods');
+    if (cards) {
+      var table = element('div', 'lp-shift');
+      table.setAttribute('role', 'table');
+      table.setAttribute('aria-label', 'What each approach answered');
+      var head = element('div', 'lp-shift__row lp-shift__row--head');
+      head.setAttribute('role', 'row');
+      ['Hypothesis', 'Guided flow', 'Agent'].forEach(function (label) { var cell = element('span', '', label); cell.setAttribute('role', 'columnheader'); head.appendChild(cell); });
+      table.appendChild(head);
+      plazoCase.shift.forEach(function (row) {
+        var line = element('div', 'lp-shift__row');
+        line.setAttribute('role', 'row');
+        var name = element('b', 'lp-shift__name', row[0]);
+        var before = element('span', 'lp-shift__before' + (row[1] ? ' lp-shift__before--yes' : ''), row[1] ? 'Answered' : 'Not answered');
+        var after = element('span', 'lp-shift__after', row[2]);
+        [name, before, after].forEach(function (cell) { cell.setAttribute('role', 'cell'); line.appendChild(cell); });
+        table.appendChild(line);
+      });
+      cards.after(table);
+      off(cards);
+    }
+
+    var blocks = decisions.querySelectorAll('.ed-sub-block');
+    if (blocks.length) {
+      var images = Array.prototype.map.call(blocks, function (block) { return block.querySelector('img'); });
+      var list = element('div', 'lp-dec-list');
+      plazoCase.decisions.forEach(function (item, index) { list.appendChild(caseBlock(item, index, images)); });
+      list.appendChild(element('p', 'lp-dec-list__label', 'How it plays out'));
+      plazoCase.flow.forEach(function (item) { list.appendChild(caseBlock(item, null, images)); });
+      blocks[blocks.length - 1].after(list);
+      Array.prototype.forEach.call(blocks, off);
+    }
+
+    if (prototype) {
+      var heading = prototype.querySelector('.ed-h2');
+      if (heading) {
+        var newHeading = element('h2', 'ed-h2');
+        newHeading.innerHTML = 'Try the <span class="accent">prototype.</span>';
+        heading.after(newHeading);
+        off(heading);
+      }
+      var systemLink = main.querySelector('#design-system .cs-proto__open');
+      var open = prototype.querySelector('.cs-proto__open');
+      if (systemLink && open) open.after(systemLink.cloneNode(true));
+    }
+
+    var intro = outcomes.querySelector('.ed-band__intro');
+    if (intro) intro.textContent = plazoCase.closing;
+    var states = main.querySelector('#states');
+    if (states) {
+      var detail = element('details', 'lp-state-detail');
+      detail.appendChild(element('summary', '', 'Explore the states and edge cases'));
+      var stateBody = states.querySelector('.cs-wrap');
+      if (stateBody) detail.appendChild(stateBody.cloneNode(true));
+      decisions.querySelector('.cs-wrap').appendChild(detail);
+      off(states);
+    }
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -399,12 +583,14 @@
     groupCards();
     buildCaseBrief();
     buildCaseDecisions();
+    refinePlazoCase();
     buildLab();
     buildPrinciples();
     refineAbout();
     var experience = document.querySelector('#experience .xp');
     if (experience && !experience.classList.contains('lp-timeline')) experience.classList.add('lp-timeline');
     updateNextProject();
+    updateDividers();
     document.querySelectorAll('main.pj .ed-hero .cs-eyebrow').forEach(function (chip) {
       var label = industries[chip.textContent.trim()];
       if (label) chip.textContent = label;
@@ -415,6 +601,43 @@
       if (info && line && line.parentElement !== info) info.appendChild(line);
     });
     updateNavigation();
+  }
+  function solidBackground(node) {
+    for (var el = node; el && el.nodeType === 1; el = el.parentElement) {
+      var color = getComputedStyle(el).backgroundColor;
+      if (color && color !== 'transparent' && !/rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)/.test(color)) return color;
+    }
+    return 'rgb(251, 243, 225)';
+  }
+  function updateDividers() {
+    var main = document.querySelector('#root main');
+    if (!main) return;
+    var nodes = Array.prototype.filter.call(main.children, function (node) { return node.tagName === 'SECTION' && node.getBoundingClientRect().height > 0; });
+    ['#contacto', '.site-footer'].forEach(function (selector) {
+      var extra = document.querySelector(selector);
+      if (extra && !main.contains(extra) && extra.getBoundingClientRect().height > 0) nodes.push(extra);
+    });
+    var reference = main.querySelector(':scope > section > .cs-wrap, :scope > section > .wrap');
+    if (!reference || !nodes.length) return;
+    var style = getComputedStyle(reference);
+    var box = reference.getBoundingClientRect();
+    var left = box.left + parseFloat(style.paddingLeft);
+    var width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    var info = nodes.map(function (node) {
+      return { bg: solidBackground(node), attached: node.matches('.ed-cover, .lp-decisions, .lp-lab') };
+    });
+    dividerPlan(info).forEach(function (divided, index) {
+      var node = nodes[index];
+      var channels = info[index].bg.match(/\d+/g) || [255, 255, 255];
+      var dark = (+channels[0] + +channels[1] + +channels[2]) / 3 < 110;
+      if (node.classList.contains('lp-divided') !== divided) node.classList.toggle('lp-divided', divided);
+      if (node.classList.contains('lp-divided--dark') !== (divided && dark)) node.classList.toggle('lp-divided--dark', divided && dark);
+      if (!divided) return;
+      var offset = Math.round(left - node.getBoundingClientRect().left) + 'px';
+      var size = Math.round(width) + 'px';
+      if (node.style.getPropertyValue('--lp-div-left') !== offset) node.style.setProperty('--lp-div-left', offset);
+      if (node.style.getPropertyValue('--lp-div-width') !== size) node.style.setProperty('--lp-div-width', size);
+    });
   }
   function schedule() {
     if (pending) return;

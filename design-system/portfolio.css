@@ -949,3 +949,135 @@ html body #root main.pj :is(
 ) { border: 1px solid var(--lp-hairline, rgba(20, 20, 31, .16)) !important; box-shadow: none !important; }
 html body #root main.pj figure > a > img { box-shadow: none !important; }
 html body #root main.pj .built-cover { border: 1px solid var(--lp-hairline, rgba(20, 20, 31, .16)) !important; box-shadow: none !important; }
+
+/* Section dividers: one pattern. No full-bleed borders; a container-width hairline only where the script marks neighbouring sections that share a background. */
+html body #root main > section:not(#_):not(#_),
+html body #root #contacto:not(#_):not(#_),
+html body #root .site-footer:not(#_):not(#_) { border-top: 0 !important; border-bottom: 0 !important; }
+html body #root .lp-divided:not(#_):not(#_) { position: relative; }
+html body #root .lp-divided::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: var(--lp-div-left, 0) !important;
+  width: var(--lp-div-width, 100%) !important;
+  height: 1px !important;
+  background: rgba(20, 20, 31, .16) !important;
+  pointer-events: none;
+}
+html body #root .lp-divided--dark::after { background: rgba(244, 244, 240, .18) !important; }
+/* Room between the principle cards and the divider that follows. */
+html body.pl #root #capacidades:not(#_) { padding-bottom: clamp(56px, 6vw, 96px) !important; }
+
+/* Case-study polish: Plazo fijo. Rows on hairlines instead of cards inside cards. */
+html body #root main.pj[data-lp-case="plazo-fijo"] .lp-off { display: none !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .cs-section--tint { background: var(--lp-canvas) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-hero { padding-bottom: 72px !important; }
+main.pj .lp-cover { margin: 32px 0 0; max-width: 880px; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .lp-cover img { display: block; width: 100%; height: auto; border-radius: var(--lp-radius-panel); border: 1px solid var(--lp-hairline); box-shadow: none !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-hero__grid { margin-top: 56px !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-meta > .lp-meta-wide { grid-column: 1 / -1; }
+main.pj .lp-jump {
+  margin-top: 28px; padding: 14px 22px; border: 0; border-radius: var(--lp-radius-pill); cursor: pointer;
+  background: var(--lp-ink); color: var(--lp-canvas); font: 600 15px/1 var(--lp-font-body);
+}
+main.pj .lp-jump:hover { background: var(--lp-pink); }
+main.pj .lp-jump:focus-visible { outline: 2px solid var(--lp-pink); outline-offset: 3px; }
+
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-methods,
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps {
+  display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 32px !important;
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-methods > div,
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps > li {
+  padding: 16px 0 0 !important; border: 0 !important; border-top: 1px solid var(--lp-ink) !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+
+main.pj .lp-pair { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; margin-top: 40px; }
+main.pj .lp-pair__item { margin: 0; }
+main.pj .lp-pair__item img { display: block; width: 100%; height: auto; border-radius: var(--lp-radius-node); border: 1px solid var(--lp-hairline); }
+main.pj .lp-pair__item figcaption { margin-top: 12px; font: 400 14px/1.5 var(--lp-font-body); color: var(--lp-text-metadata); }
+
+main.pj .lp-shift { margin-top: 40px; border-top: 1px solid var(--lp-ink); }
+main.pj .lp-shift__row { display: grid; grid-template-columns: 180px 180px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--lp-hairline); }
+main.pj .lp-shift__row--head { padding: 12px 0; font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .12em; text-transform: uppercase; color: var(--lp-text-metadata); }
+main.pj .lp-shift__name { font: 800 20px/1.25 var(--lp-font-display); color: var(--lp-ink); }
+main.pj .lp-shift__before { font: 500 15px/1.5 var(--lp-font-body); color: var(--lp-text-metadata); }
+main.pj .lp-shift__before::before { content: "✕"; margin-right: 8px; color: var(--lp-pink); }
+main.pj .lp-shift__before--yes::before { content: "✓"; color: var(--lp-ink); }
+main.pj .lp-shift__after { font: 400 17px/1.5 var(--lp-font-body); color: var(--lp-ink); }
+
+main.pj .lp-dec-list { margin-top: 40px; }
+main.pj .lp-dec { padding: 32px 0 40px; border-top: 1px solid var(--lp-ink); }
+main.pj .lp-dec__num { display: block; margin-bottom: 10px; font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; color: var(--lp-pink); }
+main.pj .lp-dec__title { margin: 0; max-width: 880px; font: 800 25.6px/1.2 var(--lp-font-display); letter-spacing: -.01em; color: var(--lp-ink); }
+main.pj .lp-dec__text { margin: 14px 0 0; max-width: 760px; font: 400 19.2px/1.6 var(--lp-font-body); color: var(--lp-text-reading); }
+main.pj .lp-dec__not { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; margin: 18px 0 0; max-width: 760px; font: 400 16px/1.5 var(--lp-font-body); color: var(--lp-text-secondary); }
+main.pj .lp-dec__not b { font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .12em; text-transform: uppercase; color: var(--lp-text-metadata); }
+main.pj .lp-dec .lp-strip { margin: 24px 0 0 !important; max-width: 760px; }
+main.pj .lp-dec .lp-strip img { display: block; width: 100%; height: auto; }
+main.pj .lp-dec-list__label { margin: 24px 0 16px; font: 500 12px/1.4 var(--lp-font-metadata); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-text-metadata); }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-methods > div,
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps > li { border: 0 !important; border-top: 1px solid var(--lp-hairline) !important; }
+main.pj .lp-state-detail { border-top: 1px solid var(--lp-hairline); margin-top: 24px; }
+main.pj .lp-state-detail summary { padding: 24px 0; cursor: pointer; font: 600 18px/1.5 var(--lp-font-body); }
+main.pj .lp-state-detail > .cs-wrap { width: 100%; padding: 24px 0; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list { gap: 24px !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list > li { border: 0 !important; border-top: 1px solid var(--lp-hairline) !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 0 !important; }
+
+@media (max-width: 760px) {
+  main.pj .lp-cover { margin-top: 28px; }
+  main.pj .lp-cover img { border-radius: var(--lp-radius-node); }
+  html body #root main.pj[data-lp-case="plazo-fijo"] .ed-hero__grid { margin-top: 36px !important; }
+  html body #root main.pj[data-lp-case="plazo-fijo"] .ed-methods,
+  html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps { grid-template-columns: minmax(0, 1fr) !important; }
+  html body #root main.pj[data-lp-case="plazo-fijo"] .ed-methods > div,
+  html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps > li { padding: 16px 0 20px !important; }
+  main.pj .lp-pair { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  main.pj .lp-shift__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  main.pj .lp-shift__row--head { display: none; }
+  main.pj .lp-shift__before::after { content: " by the guided flow"; }
+  main.pj .lp-dec { padding: 24px 0 32px; }
+  main.pj .lp-dec__title { font-size: 20px; }
+  main.pj .lp-dec__text { font-size: 16.32px; }
+  main.pj .lp-dec__not { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* Phone strips keep a readable size and slide sideways instead of shrinking four screens into the column. */
+  html body #root main.pj[data-lp-case="plazo-fijo"] figure.ed-shot--strip { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  html body #root main.pj[data-lp-case="plazo-fijo"] figure.ed-shot--strip img { width: 760px !important; max-width: none !important; }
+  html body #root main.pj[data-lp-case="plazo-fijo"] .sm__grid { grid-template-columns: minmax(0, 1fr) !important; }
+  html body #root main.pj[data-lp-case="plazo-fijo"] .sm__anyrow { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Plazo fijo, sober pass: the home's language inside the case. One cream canvas for the whole story, ink and pink only in small details,
+   blue only in the project title, yellow in every other highlight; metadata reads as editorial text on hairlines. Demos keep their own look. */
+html body #root main.pj[data-lp-case="plazo-fijo"] .lp-off:not(#_) { display: none !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] > section:not(#_) { background: var(--lp-canvas) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-label:not(#_) {
+  display: block !important; width: auto !important; margin: 0 0 16px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--lp-text-metadata) !important;
+}
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-hero .lp-case-brief > div:first-child { border-top: 1px solid var(--lp-ink) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-meta:not(#_) {
+  padding: 0 !important; border: 0 !important; border-top: 1px solid var(--lp-ink) !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-meta > div:not(#_) { padding: 16px 0 !important; border-bottom: 1px solid var(--lp-hairline) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-meta > div:not(#_) > dd { margin-top: 6px !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] :is(.lp-cover img, .lp-pair__item img, .ed-shot img):not(#_) {
+  border: 1px solid var(--lp-hairline) !important; border-radius: var(--lp-radius-node) !important; box-shadow: none !important;
+}
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-steps > li i:not(#_) {
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; color: var(--lp-pink) !important;
+}
+html body #root main.pj[data-lp-case="plazo-fijo"] .lp-dec:not(#_) { border-top: 1px solid var(--lp-hairline) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list:not(#_) { padding: 0 !important; border: 0 !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list > li :is(b, b span):not(#_) { color: var(--lp-ink) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list > li b:not(#_) { display: block !important; margin-bottom: 8px !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_) { background: var(--lp-ink) !important; color: var(--lp-canvas) !important; border: 1px solid var(--lp-ink) !important; box-shadow: none !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open + .cs-proto__open a:not(#_) { background: none !important; color: var(--lp-ink) !important; }
+html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_):hover { background: var(--lp-pink) !important; border-color: var(--lp-pink) !important; color: #fff !important; }
