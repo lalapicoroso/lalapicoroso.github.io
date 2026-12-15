@@ -1,0 +1,9 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { chooseActiveSection } = require('./portfolio-ui.js');
+const sections = [{id:'top',top:-500},{id:'work',top:120},{id:'about',top:1700},{id:'contacto',top:3200}];
+test('highlights Work when scrolling into Work', () => assert.equal(chooseActiveSection(sections,200,false),'work'));
+test('highlights About when scrolling into About', () => assert.equal(chooseActiveSection(sections,1800,false),'about'));
+test('returns to Home when scrolling back up', () => assert.equal(chooseActiveSection(sections,100,false),'top'));
+test('highlights the last section at the bottom', () => assert.equal(chooseActiveSection(sections,200,true),'contacto'));
+test('does not invent a section on case pages', () => assert.equal(chooseActiveSection([],200,false),null));
