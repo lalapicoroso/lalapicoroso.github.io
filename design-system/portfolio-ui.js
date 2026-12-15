@@ -7,6 +7,10 @@
     sections.forEach(function (section) { if (section.top <= marker) active = section.id; });
     return active;
   }
+  /* The opening plays once per visit, only on the home, and never under reduced motion. */
+  function shouldPlayIntro(hash, alreadySeen, reducedMotion) {
+    return !alreadySeen && !reducedMotion && (hash || '').indexOf('#/') !== 0;
+  }
   /* One divider pattern: a hairline as wide as the container, only between neighbouring sections that share a background; a colour change is its own divider. */
   function dividerPlan(sections) {
     var previous = null;
@@ -72,7 +76,7 @@
       ['An overdue instalment gets its own screen', 'Instead of sitting in the same list as the healthy ones, it has one primary action and a route for someone who already paid elsewhere.']
     ]
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = { dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { shouldPlayIntro: shouldPlayIntro, dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { principles: principles, caseDecisions: caseDecisions }; } };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -919,6 +923,21 @@
     pending = true;
     requestAnimationFrame(function () { pending = false; fixPresentation(); });
   }
+  function playIntro() {
+    var seen = true;
+    try { seen = sessionStorage.getItem('lp-wink') === '1'; } catch (error) { return; }
+    if (!shouldPlayIntro(location.hash, seen, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    try { sessionStorage.setItem('lp-wink', '1'); } catch (error) { return; }
+    var intro = document.createElement('div');
+    intro.className = 'lp-intro';
+    intro.setAttribute('aria-hidden', 'true');
+    intro.innerHTML = '<svg class="lp-intro__heart" viewBox="0 0 24 24" width="96" height="96">' +
+      '<path pathLength="1" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    document.body.appendChild(intro);
+    intro.addEventListener('animationend', function (event) { if (event.target === intro) intro.remove(); });
+    intro.addEventListener('click', function () { intro.remove(); });
+    setTimeout(function () { intro.remove(); }, 2400);
+  }
   function boot() {
     fixPresentation();
     var root = document.getElementById('root');
@@ -928,5 +947,6 @@
   window.addEventListener('resize', schedule);
   window.addEventListener('hashchange', schedule);
   window.addEventListener('load', schedule);
+  if (document.body) playIntro();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
