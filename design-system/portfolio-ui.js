@@ -7,7 +7,8 @@
     sections.forEach(function (section) { if (section.top <= marker) active = section.id; });
     return active;
   }
-  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'built', 'iunigo'];
+  /* Built lives in LAB, outside the case sequence; its own next link falls back to the first case. */
+  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo'];
   function nextProject(id) {
     var index = projectOrder.indexOf(id);
     return projectOrder[(index + 1) % projectOrder.length];
@@ -73,7 +74,7 @@
     'Work in progress · Pet health · Mobile app': 'Pet health',
     'Healthcare · On-demand staffing': 'Healthcare',
     'Insurance · Project retrospective': 'Insurance',
-    'Self-initiated · 2026': 'Digital products'
+    'Self-initiated · 2026': 'LAB'
   };
   var cardIndustries = {
     'plazo-fijo': 'Fintech', yuda: 'Marketplace', kavak: 'Fintech',
@@ -212,6 +213,56 @@
       grid.appendChild(head);
     }
   }
+  /* LAB: Lala's self-initiated experiments live on their own page (the Built route), reached from the menu, not among the client cases. */
+  var labRoute = '#/work/built';
+  var labItems = [
+    { name: 'Filtro', text: 'I never knew which café in Buenos Aires was worth the trip, so I built a guide where every place is checked before it goes in. Save your own list in one tap, with no sign-up.', href: 'https://filtro-ba.github.io/', cta: 'Visit Filtro' },
+    { name: 'Open Seat', text: 'Half the remote job postings never say if you can apply from Argentina. This board shows the ones you can take first, and sends you to the original posting.', href: 'https://open-seat.github.io/', cta: 'Visit Open Seat' },
+    { name: 'REPS', text: 'The replacement for my gym notebook. Last session’s weight and reps are already filled in, and the rest timer starts on its own when you save a set.', href: 'https://lalapicoroso.com/reps/prototype/', cta: 'Open the prototype' }
+  ];
+  function buildLab() {
+    var card = document.querySelector('#work a#built');
+    if (card && !card.classList.contains('lp-in-lab')) card.classList.add('lp-in-lab');
+    var onLab = window.location.hash.indexOf(labRoute) === 0;
+    var nav = document.querySelector('.hdr-nav');
+    if (nav) {
+      var link = nav.querySelector('.lp-nav-lab');
+      if (!link) {
+        link = element('a', 'lp-nav-lab', 'Lab');
+        link.href = labRoute;
+        var work = nav.querySelector('a[href$="work"]');
+        if (work) work.after(link); else nav.appendChild(link);
+      }
+      if (link.classList.contains('lp-nav-active') !== onLab) link.classList.toggle('lp-nav-active', onLab);
+      if (onLab) {
+        if (link.getAttribute('aria-current') !== 'page') link.setAttribute('aria-current', 'page');
+        Array.prototype.forEach.call(nav.querySelectorAll('a:not(.lp-nav-lab)[aria-current]'), function (other) { other.removeAttribute('aria-current'); });
+      } else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+    }
+    var main = document.querySelector('main.pj');
+    var hero = main && main.querySelector('.ed-hero');
+    if (!onLab || !hero || main.querySelector('.lp-lab')) return;
+    var section = element('section', 'lp-lab');
+    var wrap = element('div', 'cs-wrap');
+    var list = element('ol', 'lp-lab__list');
+    section.setAttribute('aria-label', 'Try the experiments');
+    wrap.appendChild(element('p', 'lp-lab__label', 'Try them'));
+    labItems.forEach(function (item) {
+      var row = element('li');
+      var link = element('a', 'lp-lab__link', item.cta);
+      link.href = item.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      row.appendChild(element('h3', 'lp-lab__name', item.name));
+      row.appendChild(element('p', 'lp-lab__text', item.text));
+      row.appendChild(link);
+      list.appendChild(row);
+    });
+    wrap.appendChild(list);
+    section.appendChild(wrap);
+    var cover = main.querySelector('.ed-cover');
+    (cover || hero).after(section);
+  }
   function element(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -348,6 +399,7 @@
     groupCards();
     buildCaseBrief();
     buildCaseDecisions();
+    buildLab();
     buildPrinciples();
     refineAbout();
     var experience = document.querySelector('#experience .xp');
