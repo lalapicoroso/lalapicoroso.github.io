@@ -1081,3 +1081,32 @@ html body #root main.pj[data-lp-case="plazo-fijo"] .ed-band__list > li b:not(#_)
 html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_) { background: var(--lp-ink) !important; color: var(--lp-canvas) !important; border: 1px solid var(--lp-ink) !important; box-shadow: none !important; }
 html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open + .cs-proto__open a:not(#_) { background: none !important; color: var(--lp-ink) !important; }
 html body #root main.pj[data-lp-case="plazo-fijo"] .cs-proto__open a:not(#_):hover { background: var(--lp-pink) !important; border-color: var(--lp-pink) !important; color: #fff !important; }
+
+/* All other cases, sober pass: the same language approved for Plazo fijo. One cream canvas, metadata and lists on hairlines instead of
+   white cards, labels as plain metadata text. Demos, prototypes and iúnigo's own diagrams keep their look. */
+html body #root main.pj:not([data-lp-case]) > section:not(.cs-next):not(#_) { background: var(--lp-canvas) !important; }
+html body #root main.pj:not([data-lp-case]) .ed-label:not(#_) {
+  display: block !important; width: auto !important; margin: 0 0 16px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--lp-text-metadata) !important;
+}
+html body #root main.pj:not([data-lp-case]) .ed-meta:not(#_) {
+  padding: 0 !important; border: 0 !important; border-top: 1px solid var(--lp-ink) !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body #root main.pj:not([data-lp-case]) .ed-meta > div:not(#_) { padding: 16px 0 !important; border-bottom: 1px solid var(--lp-hairline) !important; }
+html body #root main.pj:not([data-lp-case]) .ed-meta > div:not(#_) > dd { margin-top: 6px !important; }
+html body #root main.pj:not([data-lp-case]) :is(.ed-stage img, .ed-shot img, .ed-strip__scroll img):not(#_) { border-radius: var(--lp-radius-node) !important; box-shadow: none !important; }
+html body #root main.pj:not([data-lp-case]) :is(.ed-methods, .ed-band__list):not(#_) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+html body #root main.pj:not([data-lp-case]) :is(.lp-decisions__list > li, .ed-goals > div, .ed-methods > div, .ed-principles > p, .ed-principles > ul,
+  .ed-band__list > li, .ed-stats > .stat, .ed-learn > li, .ed-results > .ed-result, .ed-valid__counts, .ed-valid__list):not(#_) {
+  padding: 20px 0 24px !important; border: 0 !important; border-top: 1px solid var(--lp-hairline) !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+html body #root main.pj:not([data-lp-case]) .ed-principles > ul:not(#_) { border-top: 0 !important; padding: 0 0 24px !important; list-style: none !important; }
+html body #root main.pj:not([data-lp-case]) .ed-steps > li i:not(#_) {
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  font: 500 12px/1.4 var(--lp-font-metadata) !important; letter-spacing: .14em !important; color: var(--lp-pink) !important;
+}
+html body #root main.pj:not([data-lp-case]) .ed-band__list > li :is(b, b span):not(#_) { color: var(--lp-ink) !important; }
+html body #root main.pj:not([data-lp-case]) .ed-band__list > li > span:not(#_) { padding-left: 0 !important; }
