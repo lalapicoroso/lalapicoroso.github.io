@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="hero-square-first-paint">.lh__h #lhword,.lh__h #lhword *{border-radius:0!important}</style>
 <script>/* v20261208j: always start at the top on refresh; section hashes (#work etc.) are ignored on reload only */
 (function(){try{history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;
 if((t==='reload'||t==='back_forward')&&/^#(top|work|about)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}
@@ -299,48 +300,7 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 })();
 </script>
 
-<script>
-/* Contact: mark it as the current section when the contact block is in view */
-(function(){
-  var nav=null, contacto=null, ticking=false, tries=0;
-  function scroller(){
-    var r=document.getElementById('root');
-    if(r && r.scrollHeight>r.clientHeight+4) return r;
-    return null;
-  }
-  function init(){
-    nav=document.querySelector('.hdr-nav');
-    contacto=document.getElementById('contacto');
-    return !!(nav && contacto);
-  }
-  function isContact(){
-    var root=scroller();
-    var st = root? root.scrollTop : (window.scrollY||document.documentElement.scrollTop||0);
-    var vh = root? root.clientHeight : window.innerHeight;
-    var sh = root? root.scrollHeight : document.documentElement.scrollHeight;
-    var top = contacto.getBoundingClientRect().top;
-    return (st+vh) >= (sh-8) || (top < vh*0.5 && top > -contacto.offsetHeight);
-  }
-  function assert(){
-    if(!nav||!contacto) return;
-    if(!isContact()) return;
-    var as=nav.querySelectorAll('a[href^="#"]'), target=null;
-    for(var i=0;i<as.length;i++){ if(as[i].getAttribute('href')==='#contacto') target=as[i]; else as[i].removeAttribute('aria-current'); }
-    if(target && target.getAttribute('aria-current')!=='true') target.setAttribute('aria-current','true');
-  }
-  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ticking=false; assert();}); } }
-  function boot(){
-    if(!init()){ if(tries++<80) setTimeout(boot,120); return; }
-    document.addEventListener('scroll', onScroll, true);
-    window.addEventListener('scroll', onScroll, {passive:true});
-    window.addEventListener('hashchange', function(){[80,240,600,1200,2000,3000,4200].forEach(function(d){setTimeout(assert,d);});});
-    window.addEventListener('load', function(){setTimeout(assert,600);});
-    try{ new MutationObserver(assert).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-current']}); }catch(e){}
-    assert();
-  }
-  if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
-})();
-</script>
+<script id="portfolio-ui-20261215" src="design-system/portfolio-ui.js?v=20261215b" defer></script>
   <script id="build-check" src="js/build-check.js?v=7dbd3c51ac" data-build="ec0c32a6f174" defer></script>
 </head>
 <body>
@@ -427,7 +387,7 @@ setTimeout(function(){var g=document.getElementById('intro-gate');if(g)g.remove(
     hl.style.setProperty('background','#3f6fe8','important');
     hl.style.setProperty('border','0','important');
     hl.style.setProperty('color','#fff','important');
-    hl.style.setProperty('border-radius','.2em','important');
+    hl.style.setProperty('border-radius','0px','important');
     hl.style.setProperty('padding','.02em .16em .08em','important');
     hl.style.setProperty('line-height','1.08','important');
     hl.style.setProperty('white-space','nowrap','important');
@@ -1447,4 +1407,4 @@ body.pl .accent,body.pl mark,body.pl .hl,body.pl .lh__hl,body.pl .mf7__stat{bord
 })();
 </script>
 
-<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=aa6fc97943">
+<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=20261215b">
