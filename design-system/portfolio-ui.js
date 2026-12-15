@@ -187,7 +187,24 @@
       if (!selected && link.classList.contains('is-active')) link.classList.remove('is-active');
     });
   }
+  var processEntrancePlayed = false;
   function fixPresentation() {
+    var heroInner = document.querySelector('.lh__in');
+    if (heroInner && !heroInner.querySelector('.lp-process')) {
+      var process = document.createElement('aside');
+      process.className = 'lp-process';
+      process.setAttribute('aria-label', 'How I work: question, design, build, ship');
+      process.innerHTML = '<p class="lp-process__label">HOW I WORK</p>' +
+        '<div class="lp-process__step lp-process__step--question"><span class="lp-process__symbol" aria-hidden="true">?</span><span>question</span><small>01</small></div>' +
+        '<div class="lp-process__step lp-process__step--design"><span class="lp-process__symbol" aria-hidden="true">↗</span><span>design</span><small>02</small></div>' +
+        '<div class="lp-process__step lp-process__step--build"><span class="lp-process__symbol" aria-hidden="true">&lt;/&gt;</span><span>build</span><small>03</small></div>' +
+        '<div class="lp-process__step lp-process__step--ship"><span class="lp-process__symbol" aria-hidden="true">↑</span><span>ship</span><small>04</small></div>';
+      if (!processEntrancePlayed && window.matchMedia('(min-width: 1280px) and (prefers-reduced-motion: no-preference)').matches) {
+        process.classList.add('lp-process--enter');
+        processEntrancePlayed = true;
+      }
+      heroInner.appendChild(process);
+    }
     var heroIntro = document.querySelector('.lh__p');
     var heroIntroText = 'I’m a product designer who also codes. For 12+ years, I’ve worked across AI, fintech, healthcare and marketplaces. Clarity first, then design, then code.';
     if (heroIntro && heroIntro.textContent !== heroIntroText) heroIntro.textContent = heroIntroText;
