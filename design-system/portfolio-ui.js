@@ -45,9 +45,9 @@
       ['The model talks, the bank owns the numbers', 'The model handles language and never writes a number: balances, rates, interest and dates always come from the bank’s systems.']
     ],
     dialpad: [
-      ['The question before the screens', 'Deciding whether this was a tool for agents in the moment or for managers afterwards set the direction for everything else.'],
       ['One transcript, two audiences', 'Agents need focus and managers need visibility, so the live transcript became a third column that can be collapsed at any time.'],
-      ['Extend the Design System, don’t work around it', 'Building the badges and the recap card inside the system made AI feel native, and saved other teams the work.']
+      ['Semantic badges, not a new visual language', 'Call purposes became understandable at a glance by extending components people already recognized.'],
+      ['One structured recap, not scattered AI outputs', 'Summary, action items and follow-up share a predictable hierarchy, so the conversation leads somewhere useful.']
     ],
     yuda: [
       ['Trust before action', 'Users struggled to trust who they were letting into their home, so verified badges and review summaries come before booking.'],
@@ -164,7 +164,7 @@
     dialpad: {
       bet: 'Live transcription and structured recaps could help people stay present during calls and capture next steps.',
       challenge: 'Users had to listen, take notes and prepare follow-ups without losing track of the conversation.',
-      role: 'I researched and designed transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile.'
+      role: 'I led end-to-end product design for transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile, within a cross-functional team.'
     },
     yuda: {
       bet: 'Verified profiles, reviews and booking tools could make home-service hiring more trustworthy in Paraguay.',
@@ -415,7 +415,7 @@
     var hero = main && main.querySelector('.ed-hero');
     if (!match || !hero || main.querySelector('.lp-decisions')) return;
     var decisions = caseDecisions[match[1]];
-    if (!decisions || match[1] === 'plazo-fijo') return;
+    if (!decisions || match[1] === 'plazo-fijo' || match[1] === 'dialpad') return;
     var section = element('section', 'lp-decisions');
     var wrap = element('div', 'cs-wrap');
     var list = element('ol', 'lp-decisions__list');
@@ -670,62 +670,154 @@
     var main = document.querySelector('main.pj');
     if (!main || !/^#\/work\/dialpad/.test(window.location.hash)) return;
     if (main.getAttribute('data-lp-case') === 'dialpad') return;
+    var hero = main.querySelector('.ed-hero');
+    var cover = main.querySelector('.ed-cover');
     var problem = main.querySelector('#problem');
     var research = main.querySelector('#research');
     var dives = main.querySelectorAll('#deep-dive .ed-dive');
+    var prototype = main.querySelector('#prototype');
+    var principles = main.querySelector('#principles');
     var results = main.querySelector('#results');
     var learnings = main.querySelector('#learnings');
-    if (!problem || !research || !dives.length || !results || !learnings) return;
+    if (!hero || !cover || !problem || !research || dives.length !== 3 || !prototype || !principles || !results || !learnings) return;
     main.setAttribute('data-lp-case', 'dialpad');
 
-    /* The outcome that shows seniority sits next to the headline figure, in the case's own words. */
-    var outcome = main.querySelector('.ed-hero .ed-outcome');
-    var after = results.querySelectorAll('.ed-after .cs-item');
-    var first = outcome && outcome.querySelector('.ed-outcome__v');
-    if (first && after.length) {
-      var list = element('div', 'lp-outcomes');
-      list.appendChild(first.cloneNode(true));
-      Array.prototype.forEach.call(after, function (item) {
-        var row = element('p', 'ed-outcome__v');
-        row.appendChild(element('span', 'ed-outcome__num', item.querySelector('b').textContent));
-        row.appendChild(document.createTextNode(' ' + item.querySelector('span').textContent));
-        list.appendChild(row);
-      });
-      first.after(list);
-      off(first);
-      var label = outcome.querySelector('.ed-outcome__k');
-      if (label) label.textContent = 'Outcomes';
+    /* The opening asks the product question; scope stays scannable and the launched status is explicit. */
+    var brief = hero.querySelector('.lp-case-brief');
+    if (brief) {
+      var opening = element('div', 'lp-dp-opening');
+      opening.appendChild(element('p', 'lp-dp-opening__label', 'The question behind the work'));
+      opening.appendChild(element('p', 'lp-dp-opening__question', 'How can AI help people stay present in a conversation—and still leave with clarity?'));
+      opening.appendChild(element('p', 'lp-dp-opening__role', 'I led end-to-end product design for transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile, within a cross-functional team.'));
+      brief.after(opening);
+      off(brief);
+    }
+    var outcome = hero.querySelector('.ed-outcome');
+    if (outcome) off(outcome);
+    var heroGrid = hero.querySelector('.ed-hero__grid');
+    if (heroGrid) {
+      var status = element('p', 'lp-dp-status');
+      status.appendChild(element('span', 'lp-dp-status__dot', ''));
+      status.appendChild(document.createTextNode('Launched product · desktop, iPad and mobile'));
+      heroGrid.after(status);
     }
 
-    /* Goals repeat the brief; keep only what was designed. */
-    var goals = problem.querySelectorAll('.ed-goals > div');
-    if (goals.length === 2) off(goals[0]);
+    function storySection(className, label, title) {
+      var section = element('section', className);
+      var wrap = element('div', 'cs-wrap');
+      wrap.appendChild(element('p', 'lp-dp-label', label));
+      wrap.appendChild(element('h2', 'lp-dp-title', title));
+      section.appendChild(wrap);
+      return { section: section, wrap: wrap };
+    }
 
-    /* The second paragraph lists the same four methods as the row below it. */
-    var paragraphs = research.querySelectorAll('.ed-lead > p');
-    if (paragraphs.length === 2) off(paragraphs[1]);
+    /* Context and research now answer one question together instead of opening two disconnected sections. */
+    var context = storySection('lp-dp-context', '01 · The tension', 'A conversation needs your attention. The workflow asks for more.');
+    var contextGrid = element('div', 'lp-dp-context__grid');
+    var problemCopy = problem.querySelector('.ed-lead');
+    var researchCopy = research.querySelector('.ed-lead > p');
+    if (problemCopy) contextGrid.appendChild(element('p', 'lp-dp-context__lead', problemCopy.textContent.trim()));
+    if (researchCopy) contextGrid.appendChild(element('p', 'lp-dp-context__research', researchCopy.textContent.trim()));
+    context.wrap.appendChild(contextGrid);
+    var methods = research.querySelector('.ed-methods');
+    if (methods) {
+      var methodList = methods.cloneNode(true);
+      methodList.classList.add('lp-dp-methods');
+      context.wrap.appendChild(methodList);
+    }
+    context.wrap.appendChild(element('p', 'lp-dp-bridge', 'That framing led to three connected design decisions.'));
 
-    /* The journey describes the product rather than the work. */
-    off(main.querySelector('#journey'));
-
-    Array.prototype.forEach.call(dives, function (dive) {
+    var chapterCopy = [
+      {
+        title: 'Make room for the conversation.',
+        bridge: 'Once people could stay with the call, they also needed to understand how the AI interpreted it.'
+      },
+      {
+        title: 'Make the AI’s reading understandable at a glance.',
+        bridge: 'Understanding the call was only half the job. The output also had to help with what came next.'
+      },
+      {
+        title: 'Turn the call into a useful next step.',
+        bridge: 'The interactions stayed familiar because the decisions extended the same underlying system.'
+      }
+    ];
+    var chapters = Array.prototype.map.call(dives, function (dive, index) {
+      var originalTitle = dive.querySelector('.ed-h2');
+      var feature = originalTitle ? originalTitle.textContent.trim().replace(/\.$/, '') : '';
+      var chapter = storySection('lp-dp-decision lp-dp-decision--' + (index + 1), '0' + (index + 2) + ' · ' + feature, chapterCopy[index].title);
       var grid = dive.querySelector('.ed-dive__grid');
       var rows = grid ? grid.querySelectorAll('.ed-gcd > div') : [];
-      if (rows.length !== 3) return;
-      var summary = element('dl', 'lp-dive');
-      [[rows[1], 'Challenge'], [rows[2], 'Decision']].forEach(function (pair) {
-        var row = element('div');
-        var value = element('dd');
-        value.innerHTML = pair[0].querySelector('dd').innerHTML;
-        row.appendChild(element('dt', '', pair[1]));
-        row.appendChild(value);
-        summary.appendChild(row);
-      });
-      grid.after(summary);
-      off(grid);
+      if (rows.length === 3) {
+        var reasoning = element('div', 'lp-dp-reasoning');
+        [[rows[1], 'The tension', 'lp-dp-reasoning__challenge'], [rows[2], 'The decision', 'lp-dp-reasoning__decision']].forEach(function (pair) {
+          var block = element('div', pair[2]);
+          block.appendChild(element('p', 'lp-dp-reasoning__label', pair[1]));
+          var copy = pair[0].querySelector('dd');
+          block.appendChild(element('p', 'lp-dp-reasoning__text', copy ? copy.textContent.trim() : ''));
+          reasoning.appendChild(block);
+        });
+        chapter.wrap.appendChild(reasoning);
+      }
+      var figure = dive.querySelector('figure');
+      if (figure) {
+        var evidence = figure.cloneNode(true);
+        evidence.classList.add('lp-dp-evidence');
+        evidence.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        chapter.wrap.appendChild(evidence);
+      }
+      chapter.wrap.appendChild(element('p', 'lp-dp-bridge', chapterCopy[index].bridge));
+      return chapter.section;
     });
 
-    /* The three learnings restate the key decisions; the closing line stays. */
+    /* Only presentation siblings move into the story; every bundled node stays mounted and is hidden in place. */
+    var anchor = cover;
+    [context.section].concat(chapters).forEach(function (section) {
+      anchor.after(section);
+      anchor = section;
+    });
+
+    var prototypeLabel = prototype.querySelector('.ed-label');
+    if (prototypeLabel) prototypeLabel.textContent = 'The flow';
+    var prototypeTitle = prototype.querySelector('.ed-h2');
+    if (prototypeTitle) prototypeTitle.textContent = 'From the call to a clear next step.';
+
+    /* Principles and contributions explain the same consequence: the work became reusable beyond one feature. */
+    var system = storySection('lp-dp-system', '05 · The system behind the decisions', 'The patterns had to outlive the feature.');
+    var systemIntro = element('p', 'lp-dp-system__intro', 'Five principles guided the interactions. Extending the Design System made those decisions recognizable, reusable and easier for other teams to ship.');
+    system.wrap.appendChild(systemIntro);
+    var principleItems = principles.querySelectorAll('.ed-band__list > li');
+    var principleList = element('ol', 'lp-dp-principles');
+    Array.prototype.forEach.call(principleItems, function (item, index) {
+      var row = element('li');
+      var title = item.querySelector('b span');
+      var reason = item.querySelector(':scope > span');
+      row.appendChild(element('span', 'lp-dp-principles__num', '0' + (index + 1)));
+      row.appendChild(element('p', 'lp-dp-principles__text', title ? title.textContent.trim() : item.textContent.trim()));
+      if (reason) row.appendChild(element('p', 'lp-dp-principles__reason', reason.textContent.trim()));
+      principleList.appendChild(row);
+    });
+    system.wrap.appendChild(principleList);
+    var contributions = element('div', 'lp-dp-contributions');
+    [
+      ['Human-AI interaction guidelines', 'I contributed to guidance adopted across the product org.'],
+      ['Reusable AI patterns', 'My Design System contributions helped other teams ship AI features with consistent patterns.']
+    ].forEach(function (item) {
+      var block = element('div');
+      block.appendChild(element('h3', '', item[0]));
+      block.appendChild(element('p', '', item[1]));
+      contributions.appendChild(block);
+    });
+    system.wrap.appendChild(contributions);
+
+    var result = storySection('lp-dp-results', '06 · Launched product · team outcome', 'The design reached everyday conversations.');
+    var resultRow = element('div', 'lp-dp-result');
+    resultRow.appendChild(element('strong', 'lp-dp-result__number', '100K+'));
+    resultRow.appendChild(element('p', 'lp-dp-result__text', 'users with real-time transcription and AI summaries, across web and mobile.'));
+    result.wrap.appendChild(resultRow);
+    prototype.after(system.section);
+    system.section.after(result.section);
+
+    [problem, research, main.querySelector('#journey'), main.querySelector('#deep-dive'), principles, results].forEach(function (node) { if (node) off(node); });
     ['.ed-label', '.ed-h2', '.ed-learn'].forEach(function (selector) { off(learnings.querySelector(selector)); });
   }
   function refineYudaCase() {
@@ -1060,7 +1152,7 @@
     var left = box.left + parseFloat(style.paddingLeft);
     var width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     var info = nodes.map(function (node) {
-      return { bg: solidBackground(node), attached: node.matches('.ed-cover, .lp-decisions, .lp-lab') };
+      return { bg: solidBackground(node), attached: node.matches('.ed-cover, .lp-decisions, .lp-lab, .lp-dp-context, .lp-dp-decision, .lp-dp-system, .lp-dp-results') };
     });
     dividerPlan(info).forEach(function (divided, index) {
       var node = nodes[index];
