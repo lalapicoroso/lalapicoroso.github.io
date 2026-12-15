@@ -810,14 +810,17 @@ body.pl {
 /* 1 · Two canvases only: no grid, no grain, no teal. */
 html body.pl { background-image: none !important; background-color: var(--lp-dark-canvas) !important; }
 body.pl::after { display: none !important; }
-html body.pl #root :is(.st8, #manifesto, #capacidades, #about, #ai, #other, #mix) { background-color: var(--lp-dark-canvas) !important; }
-html body.pl #root :is(#writing, #experience) { background: var(--lp-canvas) !important; color: var(--lp-ink) !important; }
+html body.pl #root :is(.st8, #manifesto, #capacidades, #about, #ai, #writing, #other, #mix) { background-color: var(--lp-dark-canvas) !important; }
+html body.pl #root #experience { background: var(--lp-canvas) !important; color: var(--lp-ink) !important; }
+/* Writing sits inside the dark run after LAB, so the page reads as one light zone and one dark zone instead of alternating bands. */
+html body.pl #root #writing { color: var(--lp-dark-text) !important; }
+html body.pl #root #writing h2.display { color: var(--lp-dark-text) !important; }
 html body.pl #root #manifesto { border-top-color: var(--lp-hairline-dark) !important; }
 
 /* Cream sections that used to be dark: ink text. */
-html body.pl #root :is(#writing, #experience) h2.display,
+html body.pl #root #experience h2.display,
 html body.pl #root #experience :is(.xp__co, .xp__role) { color: var(--lp-ink) !important; }
-html body.pl #root #writing .wr7__intro,
+html body.pl #root #writing .wr7__intro { color: rgba(244, 244, 240, .78) !important; }
 html body.pl #root #experience .xp__desc { color: var(--lp-text-secondary) !important; }
 html body.pl #root #experience :is(.xp__dates, .xp__mode) { color: var(--lp-text-metadata) !important; }
 html body.pl #root #experience .xp__row { border-bottom-color: var(--lp-hairline) !important; }
@@ -880,10 +883,11 @@ html body.pl #root .wr7__cta {
 }
 html body.pl #root #writing .btn--primary {
   background: transparent !important;
-  border: 1px solid var(--lp-ink) !important;
+  border: 1px solid var(--lp-dark-text) !important;
   box-shadow: none !important;
-  color: var(--lp-ink) !important;
+  color: var(--lp-dark-text) !important;
 }
+html body.pl #root #writing .wr7__card:is(:hover, :focus-visible) { border-color: var(--lp-pink-soft) !important; }
 
 /* Stats: figures on the dark canvas, separated by hairlines, instead of coloured cards. */
 html body.pl #root .st8__row > li {
@@ -1320,3 +1324,14 @@ html body.pl #root #other .gallery__open:not(#_) { display: block; overflow: hid
     html body.pl #root #other .gallery__track:hover .gallery__item:not(:hover) { opacity: .55; }
   }
 }
+
+/* Home order after LAB: about, principles, AI, writing, gallery, playlist. Visual order only; bundled nodes stay where the app mounted them. */
+html body.pl #root main:has(> #top) { display: flex; flex-direction: column; }
+html body.pl #root main:has(> #top) > * { min-width: 0; }
+html body.pl #root main > #about { order: 1; }
+html body.pl #root main > #ai { order: 3; }
+html body.pl #root main > #capacidades { order: 2; }
+html body.pl #root main > #writing { order: 4; }
+html body.pl #root main > #other { order: 5; }
+html body.pl #root main > #mix { order: 6; }
+html body.pl #root main:has(> #top) > :is(#mix ~ *) { order: 7; }
