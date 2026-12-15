@@ -361,8 +361,6 @@
       if (!selected && link.classList.contains('is-active')) link.classList.remove('is-active');
     });
   }
-  var heroCompanies = ['Dialpad', 'Kavak', 'McKesson', 'PedidosYa', 'Swiss Medical'];
-
   function refineAbout() {
     var bio = document.querySelector('#about .ab-bio');
     if (bio && bio.getAttribute('data-lp-about') !== 'short') {
@@ -795,12 +793,7 @@
     var heroIntro = document.querySelector('.lh__p');
     var heroIntroText = 'I’m a product designer who also codes. For 12+ years, I’ve worked across AI, fintech, healthcare and marketplaces. Clarity first, then design, then code.';
     if (heroIntro && heroIntro.textContent !== heroIntroText) heroIntro.textContent = heroIntroText;
-    if (heroIntro && !(heroIntro.nextElementSibling && heroIntro.nextElementSibling.classList.contains('lp-companies'))) {
-      var companies = document.createElement('p');
-      companies.className = 'lp-companies';
-      companies.textContent = heroCompanies.join(' · ');
-      heroIntro.insertAdjacentElement('afterend', companies);
-    }
+    document.querySelectorAll('.lp-companies').forEach(function (companies) { companies.remove(); });
     arrangeCards();
     groupCards();
     buildCaseBrief();
