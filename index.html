@@ -17,7 +17,8 @@ init()})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-try{if(!sessionStorage.getItem('lp-intro')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending')}catch(e){}
+/* entry screen removed: mark it as seen so the app never starts it */
+try{sessionStorage.setItem('lp-intro','1')}catch(e){}
 </script>
 <style>#intro-gate{display:none}html.intro-pending #intro-gate{display:block;position:fixed;inset:0;background:#0a0a0b;z-index:9998}</style>
 <title>Lala Picoroso - Senior Product Designer</title>
@@ -300,7 +301,7 @@ main.pj .built-next__name a:hover,body.pl .built-next__name a:hover{text-decorat
 })();
 </script>
 
-<script id="portfolio-ui-20261215" src="design-system/portfolio-ui.js?v=14cc9839d1" defer></script>
+<script id="portfolio-ui-20261215" src="design-system/portfolio-ui.js?v=b1c40927a3" defer></script>
   <script id="build-check" src="js/build-check.js?v=7dbd3c51ac" data-build="13400ca12086" defer></script>
 </head>
 <body>
@@ -1262,7 +1263,6 @@ body.pl #work .work-grid3 a[href="#/work/yuda"] img{object-fit:contain!important
       var m3=bt.querySelector('.built__media');
       if(m3){
         m3.style.setProperty('aspect-ratio','4/3.1','important');
-        m3.style.setProperty('border-radius','0','important');
       }
     }
   }
@@ -1407,4 +1407,4 @@ body.pl .accent,body.pl mark,body.pl .hl,body.pl .lh__hl,body.pl .mf7__stat{bord
 })();
 </script>
 
-<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=fc7d9883b7">
+<link id="design-system-20261215" rel="stylesheet" href="design-system/portfolio.css?v=bbc6cd8bf0">
