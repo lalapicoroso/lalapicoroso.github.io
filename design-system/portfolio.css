@@ -906,19 +906,10 @@ html body.pl #root .st8__row span { color: var(--lp-dark-secondary) !important; 
 html body.pl #root .wrap::before,
 html body.pl #root #work a:is(.feature, .tile)::before { content: none !important; }
 
-/* 5 · Companies next to the headline (text set by the shared script). */
-html body.pl #root .lp-companies {
-  margin: 16px 0 0 !important;
-  font: 600 14px/1.5 var(--lp-font-body) !important;
-  color: var(--lp-text-metadata) !important;
-}
-
 /* Remaining coloured details brought into the two-tone system. */
 html body.pl #root .wr7__kicker { color: var(--lp-text-metadata) !important; }
 html body.pl #root h2.display .accent { color: var(--lp-ink) !important; -webkit-text-fill-color: var(--lp-ink) !important; }
 html body.pl #root #work a.lp-featured > :is(.tile__media, .feature__media) { border-bottom: 1px solid var(--lp-hairline) !important; }
-html body.pl #root .lp-process__symbol { background: transparent !important; border: 1px solid var(--lp-ink) !important; color: var(--lp-ink) !important; }
-html body.pl #root .lp-process__step--question .lp-process__symbol { background: var(--lp-pink) !important; border-color: var(--lp-pink) !important; color: #fff !important; }
 
 /* Case header card follows the same hairline treatment; the rest of the case pages is revised with the case-study pass. */
 html body #root main.pj .ed-meta { border: 1px solid var(--lp-hairline, rgba(20, 20, 31, .16)) !important; box-shadow: none !important; }
