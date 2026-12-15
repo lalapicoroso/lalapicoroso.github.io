@@ -720,6 +720,27 @@
       off(closing);
     }
   }
+  function refineShiftmedCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/shiftmed/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'shiftmed') return;
+    var problem = main.querySelector('#problem');
+    if (!problem || !main.querySelector('#decisions')) return;
+    main.setAttribute('data-lp-case', 'shiftmed');
+
+    /* The industry already shows in the chip above the title. */
+    Array.prototype.forEach.call(main.querySelectorAll('.ed-hero .ed-meta > div'), function (row) {
+      var term = row.querySelector('dt');
+      if (term && term.textContent.trim() === 'Industry') off(row);
+    });
+
+    /* The goals restate the brief; keep only what was designed. */
+    var goals = problem.querySelectorAll('.ed-goals > div');
+    if (goals.length === 2) off(goals[0]);
+
+    /* The three generic steps repeat the research paragraph above them. */
+    off(main.querySelector('#process'));
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -755,6 +776,7 @@
     refineDialpadCase();
     refineYudaCase();
     refineKavakCase();
+    refineShiftmedCase();
     buildLab();
     buildPrinciples();
     refineAbout();
