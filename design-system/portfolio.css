@@ -686,7 +686,7 @@ body.pl #capacidades .lp-principles__tags {
 body.pl #capacidades .lp-principles > li::after {
   content: ""; position: absolute; inset: -1px; border-radius: inherit;
   padding: 1.5px; pointer-events: none; opacity: 0;
-  background: conic-gradient(from -90deg, var(--lp-pink) var(--lp-p), transparent 0);
+  background: conic-gradient(from -90deg, var(--pl2, #e7b2d6) var(--lp-p), transparent 0);
   mask: linear-gradient(var(--lp-ink) 0 0) content-box, linear-gradient(var(--lp-ink) 0 0);
   mask-composite: exclude; transition: opacity .12s ease;
 }
