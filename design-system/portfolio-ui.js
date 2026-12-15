@@ -552,6 +552,68 @@
       off(states);
     }
   }
+  function refineDialpadCase() {
+    var main = document.querySelector('main.pj');
+    if (!main || !/^#\/work\/dialpad/.test(window.location.hash)) return;
+    if (main.getAttribute('data-lp-case') === 'dialpad') return;
+    var problem = main.querySelector('#problem');
+    var research = main.querySelector('#research');
+    var dives = main.querySelectorAll('#deep-dive .ed-dive');
+    var results = main.querySelector('#results');
+    var learnings = main.querySelector('#learnings');
+    if (!problem || !research || !dives.length || !results || !learnings) return;
+    main.setAttribute('data-lp-case', 'dialpad');
+
+    /* The outcome that shows seniority sits next to the headline figure, in the case's own words. */
+    var outcome = main.querySelector('.ed-hero .ed-outcome');
+    var after = results.querySelectorAll('.ed-after .cs-item');
+    var first = outcome && outcome.querySelector('.ed-outcome__v');
+    if (first && after.length) {
+      var list = element('div', 'lp-outcomes');
+      list.appendChild(first.cloneNode(true));
+      Array.prototype.forEach.call(after, function (item) {
+        var row = element('p', 'ed-outcome__v');
+        row.appendChild(element('span', 'ed-outcome__num', item.querySelector('b').textContent));
+        row.appendChild(document.createTextNode(' ' + item.querySelector('span').textContent));
+        list.appendChild(row);
+      });
+      first.after(list);
+      off(first);
+      var label = outcome.querySelector('.ed-outcome__k');
+      if (label) label.textContent = 'Outcomes';
+    }
+
+    /* Goals repeat the brief; keep only what was designed. */
+    var goals = problem.querySelectorAll('.ed-goals > div');
+    if (goals.length === 2) off(goals[0]);
+
+    /* The second paragraph lists the same four methods as the row below it. */
+    var paragraphs = research.querySelectorAll('.ed-lead > p');
+    if (paragraphs.length === 2) off(paragraphs[1]);
+
+    /* The journey describes the product rather than the work. */
+    off(main.querySelector('#journey'));
+
+    Array.prototype.forEach.call(dives, function (dive) {
+      var grid = dive.querySelector('.ed-dive__grid');
+      var rows = grid ? grid.querySelectorAll('.ed-gcd > div') : [];
+      if (rows.length !== 3) return;
+      var summary = element('dl', 'lp-dive');
+      [[rows[1], 'Challenge'], [rows[2], 'Decision']].forEach(function (pair) {
+        var row = element('div');
+        var value = element('dd');
+        value.innerHTML = pair[0].querySelector('dd').innerHTML;
+        row.appendChild(element('dt', '', pair[1]));
+        row.appendChild(value);
+        summary.appendChild(row);
+      });
+      grid.after(summary);
+      off(grid);
+    });
+
+    /* The three learnings restate the key decisions; the closing line stays. */
+    ['.ed-label', '.ed-h2', '.ed-learn'].forEach(function (selector) { off(learnings.querySelector(selector)); });
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -584,6 +646,7 @@
     buildCaseBrief();
     buildCaseDecisions();
     refinePlazoCase();
+    refineDialpadCase();
     buildLab();
     buildPrinciples();
     refineAbout();
