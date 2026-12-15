@@ -719,3 +719,46 @@ main.pj .lp-decisions__why { font: 400 15px/1.5 var(--lp-font-body); color: var(
   main.pj .lp-decisions__title { font-size: 20px; }
   main.pj .lp-decisions { padding-top: 32px; }
 }
+
+/* Approved Beyond Product nocturnal gallery. */
+body.pl #other, body.pl #mix { background-image:none!important; padding-block:72px!important; }
+body.pl #other .gallery-head { align-items:flex-end; margin-bottom:40px!important; }
+body.pl #other .lead { max-width:570px!important; font-size:16px!important; line-height:1.7!important; }
+body.pl #other .gallery__track { gap:28px!important; padding-inline:max(24px,calc((100% - 1200px)/2))!important; scroll-padding-inline:24px!important; }
+body.pl #other .gallery__item { width:var(--card-w)!important; }
+body.pl #other .gallery__open { border-radius:0!important; background:none!important; }
+body.pl #other .gallery__open img { height:var(--gh)!important; width:var(--card-w)!important; max-width:none!important; aspect-ratio:4 / 5!important; object-fit:cover!important; object-position:center!important; transform:none!important; }
+body.pl #other .lightbox__img { width:auto!important; height:auto!important; max-width:92vw!important; max-height:82vh!important; object-fit:contain!important; border-radius:0!important; }
+body.pl #other .gallery__caption { margin-top:18px!important; gap:6px!important; font-size:14px!important; }
+body.pl #other .gallery__caption span { font-family:var(--lp-font-metadata); font-size:11px!important; letter-spacing:.04em; }
+body.pl #other .gallery-btn { box-shadow:none!important; border:1px solid var(--lp-line)!important; width:44px!important; height:44px!important; }
+body.pl #other .btn { background:transparent!important; border:1px solid currentColor!important; border-radius:var(--lp-radius-pill)!important; }
+body.pl #mix .mix7__cap { font-size:16px!important; margin-bottom:32px!important; }
+body.pl #mix .mix7__panel { box-shadow:none!important; background-image:none!important; padding:36px!important; }
+body.pl #mix .mix7__decks { gap:28px!important; margin-bottom:0!important; }
+body.pl #mix .mix7__dlab { font-family:var(--lp-font-display)!important; font-size:16px!important; font-weight:800!important; }
+body.pl #mix .mix7__trk { font-size:11px!important; }
+body.pl #mix .mix7__platter { box-shadow:0 0 0 1px var(--lp-dark-secondary)!important; }
+body.pl #mix .mix7__sticker { background:var(--lp-yellow)!important; color:var(--lp-ink)!important; }
+body.pl #mix .mix7__deck:nth-child(2) .mix7__sticker { background:var(--lp-metric-pink)!important; }
+body.pl #mix .mix7__deck:nth-child(3) .mix7__sticker { background:var(--lp-blue)!important; color:var(--lp-dark-text)!important; }
+body.pl #mix .mix7__deck:nth-child(4) .mix7__sticker { background:var(--lp-canvas)!important; }
+@media(max-width:760px){
+ body.pl #other,body.pl #mix{padding-block:48px!important;}
+ body.pl #other .gallery-head{display:block!important;}
+ body.pl #other .gallery-controls{margin-top:24px!important;}
+ body.pl #other .gallery__track{gap:20px!important;}
+ body.pl #mix .mix7__panel{padding:24px!important;}
+ body.pl #mix .mix7__deck{padding-block:16px!important;}
+}
+
+body.pl #other,body.pl #mix {background-color:var(--lp-dark-canvas)!important;color:var(--lp-dark-text)!important;}
+body.pl #other :is(h2,.btn,.gallery__caption b),body.pl #mix :is(h2,.mix7__dlab,.mix7__open){color:var(--lp-dark-text)!important;}
+body.pl #other :is(.lead,.gallery__caption span),body.pl #mix :is(.mix7__cap,.mix7__trk){color:var(--lp-dark-secondary)!important;}
+body.pl #other .gallery-btn {background:var(--lp-dark-canvas)!important;color:var(--lp-dark-text)!important;border-color:var(--lp-dark-secondary)!important;}
+body.pl #mix {border-top:1px solid var(--lp-dark-secondary)!important;}
+body.pl #mix .mix7__panel {background:transparent!important;border:0!important;border-radius:0!important;padding-inline:0!important;}
+body.pl #mix .mix7__deck {border-top:1px solid var(--lp-dark-secondary)!important;padding-top:32px!important;}
+
+body.pl #mix .mix7__deck > iframe { width:100%!important; height:152px!important; flex:none!important; border:0!important; border-radius:var(--lp-radius-small)!important; }
+body.pl #other,body.pl #mix {--lp-dark-secondary:rgba(244,244,240,.72);}
