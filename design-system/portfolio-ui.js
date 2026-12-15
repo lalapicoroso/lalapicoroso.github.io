@@ -415,7 +415,7 @@
     var hero = main && main.querySelector('.ed-hero');
     if (!match || !hero || main.querySelector('.lp-decisions')) return;
     var decisions = caseDecisions[match[1]];
-    if (!decisions || match[1] === 'plazo-fijo' || match[1] === 'dialpad') return;
+    if (!decisions || projectOrder.indexOf(match[1]) !== -1) return;
     var section = element('section', 'lp-decisions');
     var wrap = element('div', 'cs-wrap');
     var list = element('ol', 'lp-decisions__list');
@@ -685,10 +685,10 @@
     /* The opening asks the product question; scope stays scannable and the launched status is explicit. */
     var brief = hero.querySelector('.lp-case-brief');
     if (brief) {
-      var opening = element('div', 'lp-dp-opening');
-      opening.appendChild(element('p', 'lp-dp-opening__label', 'The question behind the work'));
-      opening.appendChild(element('p', 'lp-dp-opening__question', 'How can AI help people stay present in a conversation—and still leave with clarity?'));
-      opening.appendChild(element('p', 'lp-dp-opening__role', 'I led end-to-end product design for transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile, within a cross-functional team.'));
+      var opening = element('div', 'lp-case-opening');
+      opening.appendChild(element('p', 'lp-case-opening__label', 'The question behind the work'));
+      opening.appendChild(element('p', 'lp-case-opening__question', 'How can AI help people stay present in a conversation—and still leave with clarity?'));
+      opening.appendChild(element('p', 'lp-case-opening__role', 'I led end-to-end product design for transcripts, call-purpose badges and AI summaries across desktop, iPad and mobile, within a cross-functional team.'));
       brief.after(opening);
       off(brief);
     }
@@ -696,8 +696,8 @@
     if (outcome) off(outcome);
     var heroGrid = hero.querySelector('.ed-hero__grid');
     if (heroGrid) {
-      var status = element('p', 'lp-dp-status');
-      status.appendChild(element('span', 'lp-dp-status__dot', ''));
+      var status = element('p', 'lp-case-status');
+      status.appendChild(element('span', 'lp-case-status__dot', ''));
       status.appendChild(document.createTextNode('Launched product · desktop, iPad and mobile'));
       heroGrid.after(status);
     }
@@ -1074,6 +1074,130 @@
       lists[1].classList.add('lp-learning-list');
     }
   }
+  var narrativeCases = {
+    'plazo-fijo': {
+      question: 'How might a bank help people set money aside without making them feel they lose control?',
+      status: 'Proof of concept · not shipped or measured',
+      sections: {
+        problem: ['01 · The brief', 'The product was available. The motivation wasn’t.'],
+        exploration: ['02 · First exploration', 'Start with what people could afford to set aside.'],
+        pivot: ['03 · The pivot', 'The flow worked. The math still belonged to the user.'],
+        decisions: ['04 · Designing trust', 'The agent could suggest. The person would decide.'],
+        prototype: ['05 · The working concept', 'See how the agent earns trust.'],
+        whatsapp: ['06 · Another channel', 'The same rules, inside WhatsApp’s constraints.'],
+        outcomes: ['07 · What remains to learn', 'A proof of concept, ready to test.']
+      }
+    },
+    yuda: {
+      question: 'How do you design trust on both sides of a marketplace?',
+      status: 'Unlaunched · high-fidelity prototype tests with 12 participants',
+      sections: {
+        problem: ['01 · Two sides, one trust problem', 'People needed confidence. Professionals needed credibility.'],
+        research: ['02 · Research', 'Different needs. The same uncertainty.'],
+        design: ['03 · Two apps, one marketplace', 'Design the action each side needs next.'],
+        system: ['04 · One shared system', 'Make both apps feel like the same product.'],
+        testing: ['05 · Prototype evidence', 'The value landed. Quoting exposed the gap.'],
+        prototype: ['06 · The flows', 'From finding help to managing the work.'],
+        outcomes: ['07 · What testing changed', 'A clear value proposition, with a specific next iteration.'],
+        'next-steps': ['08 · Next steps', 'What I would improve next.']
+      },
+      chapters: ['Make trust visible before booking.', 'Put the next urgent action first.'],
+      bridge: ['research', 'The answer had to work on both sides, without becoming two disconnected products.']
+    },
+    kavak: {
+      question: 'What would it take to manage a car loan without calling?',
+      status: 'Launched September 2022 · research with 16 participants',
+      sections: {
+        problem: ['01 · The problem behind the calls', 'The app was missing the answers people called for.'],
+        research: ['02 · From calls to a shared direction', 'Listen first. Decide together. Test with users.'],
+        design: ['03 · The section takes shape', 'Sketch in the open, then refine what tested well.'],
+        prototype: ['04 · The self-service experience', 'Payments, insurance and account details in one place.'],
+        outcomes: ['05 · After launch', 'Fewer reasons to call. More control in the app.']
+      },
+      bridge: ['research', 'The tested flows became the backbone of the new section.']
+    },
+    shiftmed: {
+      question: 'What stops a caregiver from getting to their first shift—and coming back?',
+      status: 'Launched redesign · 30% relative increase in credentialing completion',
+      sections: {
+        problem: ['01 · Two leaks in the journey', 'Getting cleared to work—and getting paid—were harder than they should be.'],
+        research: ['02 · Listening to heavy users', 'The friction was practical, not theoretical.'],
+        design: ['03 · A clearer starting point', 'Make progress and earnings visible from the home feed.'],
+        decisions: ['04 · Three product decisions', 'Remove the steps that made people stop.'],
+        prototype: ['05 · End to end', 'Credentialing and Instant Pay, connected.'],
+        outcomes: ['06 · Results & learning', 'Completion improved. The biggest gains came from removing friction.']
+      },
+      chapters: ['Make the next document obvious.', 'Make the whole app easier to navigate.', 'Make pay feel as familiar as the apps people already use.'],
+      bridge: ['research', 'The redesign focused on the two moments where people dropped off.']
+    },
+    plei: {
+      question: 'How do you make match-day operations clear when everything is happening at once?',
+      status: 'Implemented dashboard · qualitative feedback, no precise metrics',
+      sections: {
+        problem: ['01 · Match day, before the dashboard', 'The operation lived in too many places at once.'],
+        research: ['02 · Designing under pressure', 'Prioritize what staff need when there’s no time to think.'],
+        design: ['03 · One operational picture', 'Games, players and fields—readable at a glance.'],
+        prototype: ['04 · The working flow', 'From choosing a facility to handling a cancellation.'],
+        outcomes: ['05 · What changed', 'Less manual coordination. Clearer match days.']
+      },
+      bridge: ['research', 'Five flows survived prioritization. Everything else could wait.']
+    }
+  };
+  function refineNarrativeCases() {
+    var main = document.querySelector('main.pj[data-lp-case]');
+    var id = main && main.getAttribute('data-lp-case');
+    var config = narrativeCases[id];
+    if (!main || !config || main.getAttribute('data-lp-narrative') === id) return;
+    var hero = main.querySelector('.ed-hero');
+    var brief = hero && hero.querySelector('.lp-case-brief');
+    var heroGrid = hero && hero.querySelector('.ed-hero__grid');
+    if (!hero || !brief || !heroGrid) return;
+    main.setAttribute('data-lp-narrative', id);
+
+    var opening = element('div', 'lp-case-opening');
+    opening.appendChild(element('p', 'lp-case-opening__label', 'The question behind the work'));
+    opening.appendChild(element('p', 'lp-case-opening__question', config.question));
+    opening.appendChild(element('p', 'lp-case-opening__role', caseBriefs[id].role));
+    brief.after(opening);
+    off(brief);
+    off(hero.querySelector('.ed-outcome'));
+    var status = element('p', 'lp-case-status');
+    status.appendChild(element('span', 'lp-case-status__dot', ''));
+    status.appendChild(document.createTextNode(config.status));
+    heroGrid.after(status);
+
+    Object.keys(config.sections).forEach(function (sectionId) {
+      var section = main.querySelector('#' + sectionId);
+      if (!section) return;
+      section.classList.add('lp-narrative-section');
+      var copy = config.sections[sectionId];
+      var label = section.querySelector('.ed-label');
+      var heading = section.querySelector('.ed-h2:not(.lp-off)');
+      if (label) label.textContent = copy[0];
+      if (heading) heading.textContent = copy[1];
+    });
+    if (config.chapters) {
+      var chapterSection = main.querySelector(id === 'shiftmed' ? '#decisions' : '#design');
+      var blocks = chapterSection ? chapterSection.querySelectorAll('.ed-sub-block') : [];
+      Array.prototype.forEach.call(blocks, function (block, index) {
+        var heading = block.querySelector('h2, h3');
+        if (heading && config.chapters[index]) heading.textContent = config.chapters[index];
+      });
+    }
+    if (config.bridge) {
+      var source = main.querySelector('#' + config.bridge[0] + ' .cs-wrap');
+      if (source) source.appendChild(element('p', 'lp-story-bridge', config.bridge[1]));
+    }
+    if (id === 'kavak') {
+      var designWrap = main.querySelector('#design .cs-wrap');
+      if (designWrap) {
+        var note = element('div', 'lp-system-note');
+        note.appendChild(element('h3', '', 'The Design System stayed shared.'));
+        note.appendChild(element('p', '', 'Weekly check-ins with the Design System team kept the new section coherent with the app; its new components supported other teams in their own projects.'));
+        designWrap.appendChild(note);
+      }
+    }
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -1108,6 +1232,7 @@
     refineKavakCase();
     refineShiftmedCase();
     refinePleiCase();
+    refineNarrativeCases();
     buildLab();
     buildPrinciples();
     refineAbout();
