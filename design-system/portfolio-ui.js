@@ -305,6 +305,16 @@
       if (!selected && link.classList.contains('is-active')) link.classList.remove('is-active');
     });
   }
+  function refineAbout() {
+    var bio = document.querySelector('#about .ab-bio');
+    if (bio && bio.getAttribute('data-lp-about') !== 'short') {
+      bio.innerHTML = '<p class="ab-arc">I turn complex problems into products that feel simple. Across AI, fintech, healthcare and marketplaces, I connect research, product strategy and hands-on design—and build prototypes to test the answer early.</p>' +
+        '<p>Outside of product, I’m usually behind a camera. Photography keeps me curious about what people notice, what they miss, and what’s worth keeping.</p>';
+      bio.setAttribute('data-lp-about', 'short');
+    }
+    var statement = document.querySelector('#about .ab-statement');
+    if (statement) statement.remove();
+  }
   var processEntrancePlayed = false;
   function fixPresentation() {
     var heroInner = document.querySelector('.lh__in');
@@ -331,6 +341,7 @@
     buildCaseBrief();
     buildCaseDecisions();
     buildPrinciples();
+    refineAbout();
     var experience = document.querySelector('#experience .xp');
     if (experience && !experience.classList.contains('lp-timeline')) experience.classList.add('lp-timeline');
     updateNextProject();

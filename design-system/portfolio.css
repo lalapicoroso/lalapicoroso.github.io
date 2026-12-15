@@ -660,11 +660,13 @@ body.pl .lp-process { display: none; }
 }
 
 /* What I do best: four principles instead of the five-row accordion. */
+body.pl #capacidades + #about { border-top: 0 !important; }
 body.pl #capacidades .lp-principles {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lp-space-24);
 }
 body.pl #capacidades .lp-principles > li {
+  position: relative;
   margin: 0; padding: var(--lp-space-32);
   background: var(--lp-surface);
   border: var(--lp-border-outline) solid var(--lp-ink);
@@ -678,6 +680,25 @@ body.pl #capacidades .lp-principles__text { margin: 0; font: 400 16px/1.6 var(--
 body.pl #capacidades .lp-principles__tags {
   margin: auto 0 0; padding-top: 16px; border-top: var(--lp-border-divider) solid var(--lp-line);
   font: 500 12px/1.5 var(--lp-font-metadata); color: var(--lp-text-metadata);
+}
+
+/* Reuse the AI-card border drawing without making these informational cards controls. */
+body.pl #capacidades .lp-principles > li::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  padding: 1.5px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from -90deg, var(--lp-pink) var(--lp-p), transparent 0);
+  mask: linear-gradient(var(--lp-ink) 0 0) content-box, linear-gradient(var(--lp-ink) 0 0);
+  mask-composite: exclude; transition: opacity .12s ease;
+}
+@media (hover: hover) {
+  body.pl #capacidades .lp-principles > li:hover::after {
+    opacity: 1; animation: lp-draw .62s cubic-bezier(.4,0,.2,1) forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pl #capacidades .lp-principles > li:hover::after {
+    animation: none; --lp-p: 100%;
+  }
 }
 
 /* Where I've worked: a compact timeline; cases carry the detail. */
@@ -762,3 +783,12 @@ body.pl #mix .mix7__deck {border-top:1px solid var(--lp-dark-secondary)!importan
 
 body.pl #mix .mix7__deck > iframe { width:100%!important; height:152px!important; flex:none!important; border:0!important; border-radius:var(--lp-radius-small)!important; }
 body.pl #other,body.pl #mix {--lp-dark-secondary:rgba(244,244,240,.72);}
+
+/* Personal section: readable tools, a clean portrait and a concise point of view. */
+body.pl #about .ab-fig img { box-shadow: none !important; }
+body.pl #about .ab-chips { gap: 8px !important; }
+body.pl #about .ab-chips li { font-size: 14px !important; line-height: 1.4 !important; padding: 6px 12px !important; }
+body.pl #about .ab-block { margin-top: 24px !important; }
+body.pl #about .ab-bio p { font-size: 16px !important; line-height: 1.65 !important; }
+/* The inherited top margin exposed the old patterned main background. */
+body.pl #other { margin-top: 0 !important; }
