@@ -6,6 +6,13 @@
 @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('assets/fonts/manrope-latin.woff2') format('woff2')}
 .lh__h #lhword,.lh__h #lhword *{border-radius:0!important}
 </style>
+<style id="lp-gate">/* First paint: the app's own first render (legacy headline, text and menu) stays unseen until the presentation script marks the page ready; it reveals by itself after 4s if that script never runs. */
+html:not(.lp-ready) body{background:#fbf3e1!important}
+html:not(.lp-ready) #root{opacity:0;animation:lp-gate-open 0s linear 4s forwards}
+#root{transition:opacity .25s ease}
+@keyframes lp-gate-open{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#root{transition:none}}
+</style>
 <script>/* v20261208j: always start at the top on refresh; section hashes (#work etc.) are ignored on reload only */
 (function(){try{history.scrollRestoration='manual';var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;
 if((t==='reload'||t==='back_forward')&&/^#(top|work|about)$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search)}

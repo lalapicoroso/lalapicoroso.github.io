@@ -11,6 +11,10 @@
   function shouldPlayIntro(hash, alreadySeen, reducedMotion) {
     return !alreadySeen && !reducedMotion && (hash || '').indexOf('#/') !== 0;
   }
+  /* The shell hides the page until this says the current home headline, or the case, is in place. */
+  function canReveal(hash, headlineBuilt, casePresent) {
+    return (hash || '').indexOf('#/') === 0 ? casePresent : headlineBuilt;
+  }
   /* One divider pattern: a hairline as wide as the container, only between neighbouring sections that share a background; a colour change is its own divider. */
   function dividerPlan(sections) {
     var previous = null;
@@ -100,7 +104,7 @@
       ],
       open: 'A trainer dashboard: sharing a routine with a client and following that client’s records and sessions. That is the next build, not a redesign.' }
   ];
-  if (typeof module !== 'undefined' && module.exports) module.exports = { shouldPlayIntro: shouldPlayIntro, dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { labNotes: labNotes, principles: principles, caseDecisions: caseDecisions }; } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { shouldPlayIntro: shouldPlayIntro, canReveal: canReveal, dividerPlan: dividerPlan, chooseActiveSection: chooseActiveSection, nextProject: nextProject, projectOrder: projectOrder, getContent: function () { return { labNotes: labNotes, principles: principles, caseDecisions: caseDecisions }; } };
   if (typeof document === 'undefined') return;
 
   var industries = {
@@ -985,7 +989,12 @@
   function schedule() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(function () { pending = false; fixPresentation(); });
+    requestAnimationFrame(function () { pending = false; fixPresentation(); openGate(false); });
+  }
+  function openGate(force) {
+    var page = document.documentElement;
+    if (page.classList.contains('lp-ready')) return;
+    if (force || canReveal(location.hash, !!document.querySelector('.lh__h[data-hw="1"]'), !!document.querySelector('main.pj'))) page.classList.add('lp-ready');
   }
   function playIntro() {
     var seen = true;
@@ -1004,6 +1013,8 @@
   }
   function boot() {
     fixPresentation();
+    openGate(false);
+    setTimeout(function () { openGate(true); }, 2500);
     var root = document.getElementById('root');
     if (root) new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   }
