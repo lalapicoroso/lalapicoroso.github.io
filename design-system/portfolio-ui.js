@@ -151,7 +151,7 @@
     kavak: 'In testing, 100% understood payment self-service; after launch, NPS rose and calls fell.',
     plei: 'Qualitative feedback after implementation: fewer match-day errors and less manual tracking.',
     panda: '43-screen clickable prototype and a design system; user validation is next.',
-    shiftmed: 'After the redesign, 30% more users completed credentialing requirements.',
+    shiftmed: '30% relative increase in credentialing completion after the redesign.',
     built: 'Designed, coded and shipped three live products: Filtro, Open Seat and REPS.',
     iunigo: 'Shipped quote-flow fix: moved the phone-number request until after customers saw plans.'
   };
@@ -189,7 +189,7 @@
     shiftmed: {
       bet: 'Guided credentialing and faster access to earnings could address barriers to claiming shifts and continuing to work.',
       challenge: 'Caregivers faced unclear document requirements and slow or opaque payments.',
-      role: 'As freelance Lead Product Designer, I redesigned credentialing, the mobile interface and the pay-access experience.'
+      role: 'As a freelance Lead Product Designer through a staffing agency, I redesigned credentialing, the mobile interface and the pay-access experience.'
     },
     built: {
       bet: 'Building products for my own needs would let me carry design decisions through to working software.',
@@ -899,10 +899,36 @@
     if (!problem || !main.querySelector('#decisions')) return;
     main.setAttribute('data-lp-case', 'shiftmed');
 
-    /* The industry already shows in the chip above the title. */
+    /* The industry already shows in the chip above the title; make the engagement precise. */
     Array.prototype.forEach.call(main.querySelectorAll('.ed-hero .ed-meta > div'), function (row) {
       var term = row.querySelector('dt');
-      if (term && term.textContent.trim() === 'Industry') off(row);
+      if (!term) return;
+      if (term.textContent.trim() === 'Industry') off(row);
+      if (term.textContent.trim() === 'Context') {
+        var value = row.querySelector('dd');
+        if (value) value.textContent = 'Freelance · via staffing agency';
+      }
+    });
+
+    /* Keep the verified metric precise and separate post-launch results from prototype feedback. */
+    var heroOutcome = main.querySelector('.ed-hero .ed-outcome__v');
+    if (heroOutcome) {
+      heroOutcome.textContent = '';
+      heroOutcome.appendChild(element('span', 'ed-outcome__num', '30%'));
+      heroOutcome.appendChild(document.createTextNode(' relative increase in credentialing completion after the redesign.'));
+    }
+    var outcomeCopy = {
+      'Higher credentialing completion': ['Higher credentialing completion', '30% relative increase in credentialing completion after the redesign.'],
+      'More engagement': ['Clearer prototype interactions', 'Usability tests informed changes to interaction and navigation before launch.'],
+      'User satisfaction': ['Positive qualitative signals', 'Heavy users and caregivers responded positively in interviews; internal users gave prototype feedback.']
+    };
+    Array.prototype.forEach.call(main.querySelectorAll('#outcomes .ed-band__list li'), function (item) {
+      var heading = item.querySelector('b span');
+      var copy = item.querySelector('b + span');
+      if (!heading || !copy || !outcomeCopy[heading.textContent.trim()]) return;
+      var replacement = outcomeCopy[heading.textContent.trim()];
+      heading.textContent = replacement[0];
+      copy.textContent = replacement[1];
     });
 
     /* The goals restate the brief; keep only what was designed. */
