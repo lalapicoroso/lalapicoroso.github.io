@@ -260,3 +260,36 @@ main.pj .iu-payment-notes { margin-top: 48px !important; }
   body.pl #work .iunigo-tile:hover .iu-device--main { transform: translateX(-50%) translateY(-4px); }
   body.pl #work .iunigo-tile .iu-device { transition: transform .2s ease; }
 }
+
+/* Card reading order: media, year, industry, project context, highlighted outcome. */
+body.pl #work :is(.tile__info, .feature__info) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+body.pl #work :is(.tile__info, .feature__info) > :is(.meta, .chips, h3, .tile__desc, .feature__desc, .outcome) { margin: 0 !important; order: 0 !important; }
+body.pl #work :is(.tile__info, .feature__info) > .meta { font-family: var(--lp-font-metadata) !important; color: var(--lp-text-metadata) !important; font-size: 12px !important; }
+body.pl #work :is(.tile__info, .feature__info) > .chips { padding: 0 !important; }
+body.pl #work :is(.tile__info, .feature__info) > .chips li {
+  background: #dcebe6 !important;
+  color: var(--lp-ink) !important;
+  border: var(--lp-border-divider) solid var(--lp-line) !important;
+  border-radius: var(--lp-radius-pill) !important;
+  font: 500 12px/1.4 var(--lp-font-body) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+body.pl #work :is(.tile__info, .feature__info) > .outcome {
+  margin-top: 4px !important;
+  padding: 16px !important;
+  background: var(--lp-surface) !important;
+  border-left: 4px solid var(--lp-pink) !important;
+  border-radius: 0 !important;
+  color: var(--lp-ink) !important;
+  font: 700 16px/1.5 var(--lp-font-body) !important;
+  display: block !important;
+  max-width: 100% !important;
+}
+body.pl #work :is(.tile__info, .feature__info) > .outcome::before { content: none !important; }
+body.pl #work a[href="#/work/iunigo"] { order: 9 !important; }
