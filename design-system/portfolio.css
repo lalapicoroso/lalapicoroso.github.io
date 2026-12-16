@@ -1865,3 +1865,63 @@ html body #root main.pj .cs-next__link:not(#_):focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: reduce) {
   html body #root main.pj .cs-next__link:not(#_), html body #root main.pj .cs-next__link i:not(#_) { transition: none !important; }
 }
+
+/* Shared case rhythm: the presentation divider is the only section rule.
+   Balanced chapter gutters and image/caption rows do not alter product demos. */
+html body #root main.pj:not([data-lp-case="lab"]) {
+  --lp-case-section-space: 64px;
+  --lp-case-heading-space: calc(var(--lp-case-section-space) + 32px);
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section:not(.ed-hero):not(.ed-cover):not(.cs-next):not(#_):not(#__):not(#___) {
+  padding-block: var(--lp-case-section-space) !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap:not(#_):not(#__):not(#___) {
+  padding-block: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :is(.ed-label, .lp-dp-label):not(#_):not(#__):not(#___) {
+  margin: 0 0 16px !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :is(.ed-h2, .lp-dp-title):not(#_):not(#__):not(#___) {
+  margin: 0 !important;
+  font-size: 48px !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.028em !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :is(.ed-h2, .lp-dp-title) + .ed-lead:not(#_):not(#__):not(#___) {
+  margin-top: 24px !important;
+}
+/* A heading-only opening gets the same clearance to the next rule as above. */
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :is(.ed-h2, .lp-dp-title) + :is(.lp-dec-list, .ed-sub-block, .ed-list, .ed-learn, .ed-methods, .ed-band__list, .ed-results, .ed-valid__grid):not(#_):not(#__):not(#___) {
+  margin-top: var(--lp-case-heading-space) !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) :is(.lp-dec, .ed-sub-block):not(#_):not(#__):not(#___) {
+  padding-block: 32px !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :last-child:not(#_):not(#__):not(#___) { margin-bottom: 0 !important; }
+html body #root main.pj:not([data-lp-case="lab"]) .lp-pair ~ .ed-lead:not(#_):not(#__):not(#___) { margin-top: 32px !important; }
+/* Equal-width columns share image and caption tracks; images retain natural ratios. */
+html body #root main.pj:not([data-lp-case="lab"]) .lp-pair:not(#_):not(#__):not(#___) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px var(--lp-case-gap, 48px) !important;
+  align-items: stretch !important;
+}
+html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  min-width: 0;
+}
+html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item img {
+  align-self: end;
+  height: auto;
+}
+html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item figcaption { margin-top: 0; }
+@media (max-width: 760px) {
+  html body #root main.pj:not([data-lp-case="lab"]) { --lp-case-section-space: 48px; }
+  html body #root main.pj:not([data-lp-case="lab"]) > section > .cs-wrap > :is(.ed-h2, .lp-dp-title):not(#_):not(#__):not(#___) { font-size: 30.4px !important; }
+  html body #root main.pj:not([data-lp-case="lab"]) :is(.lp-dec, .ed-sub-block):not(#_):not(#__):not(#___) { padding-block: 24px !important; }
+  html body #root main.pj:not([data-lp-case="lab"]) .lp-pair:not(#_):not(#__):not(#___) { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
+  html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item { grid-template-rows: auto auto; grid-row: auto; gap: 12px; }
+}
