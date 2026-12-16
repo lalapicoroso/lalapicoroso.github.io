@@ -1122,7 +1122,7 @@ html body #root main.pj .ed-hero:has(.ed-outcome) .ed-meta > div:is(:last-child,
 html body #root main.pj .ed-testmeta:not(#_) { border-bottom: 0 !important; }
 
 /* Yuda content pass: test results beside the headline, one row of deliverables, system proposal folded after its first block. */
-html body #root main.pj[data-lp-case="yuda"]:not([data-lp-system="open"]) #system .yd > .yd-block ~ :is(.yd-block, .yd-close):not(#_) { display: none !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal:not([data-lp-proposal="open"]) .yd > .yd-block ~ :is(.yd-block, .yd-close):not(#_) { display: none !important; }
 main.pj .lp-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 12px 20px; border: 1px solid var(--lp-ink); border-radius: 999px; background: transparent; color: var(--lp-ink); font: 600 16px/1.5 var(--lp-font-body); cursor: pointer; }
 main.pj .lp-more:hover { background: var(--lp-ink); color: var(--lp-canvas); }
 main.pj .lp-more:focus-visible { outline: 2px solid var(--lp-pink); outline-offset: 3px; }
@@ -1732,6 +1732,49 @@ html body #root main.pj[data-lp-case="yuda"] > section#next-steps .ed-learn i:no
   html body #root main.pj[data-lp-case="kavak"] .lp-system-note:not(#_) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   html body #root main.pj[data-lp-case="yuda"] > section#next-steps:not(#_) { padding-bottom: 72px !important; }
   html body #root main.pj[data-lp-case="yuda"] > section#next-steps > .cs-wrap:not(#_) { padding-top: 48px; }
+}
+
+/* Yuda's story order is visual only: the bundled nodes stay in place for React remounts. */
+html body #root main.pj[data-lp-case="yuda"][data-lp-narrative="yuda"] { display: flex; flex-direction: column; }
+html body #root main.pj[data-lp-case="yuda"] > .ed-hero { order: 0; }
+html body #root main.pj[data-lp-case="yuda"] > .ed-cover { order: 1; }
+html body #root main.pj[data-lp-case="yuda"] > #problem { order: 2; }
+html body #root main.pj[data-lp-case="yuda"] > #research { order: 3; }
+html body #root main.pj[data-lp-case="yuda"] > #design { order: 4; }
+html body #root main.pj[data-lp-case="yuda"] > #system { order: 5; }
+html body #root main.pj[data-lp-case="yuda"] > #prototype { order: 6; }
+html body #root main.pj[data-lp-case="yuda"] > #testing { order: 7; }
+html body #root main.pj[data-lp-case="yuda"] > #outcomes { order: 8; }
+html body #root main.pj[data-lp-case="yuda"] > #next-steps { order: 9; }
+html body #root main.pj[data-lp-case="yuda"] > .lp-yuda-proposal { order: 10; }
+html body #root main.pj[data-lp-case="yuda"] > .cs-next { order: 11; }
+html body #root main.pj[data-lp-case="yuda"] > section#system-proposal:not(#_) {
+  padding: 0 0 96px !important;
+  background: var(--lp-dark-canvas) !important;
+  color: var(--lp-dark-text) !important;
+}
+html body #root main.pj[data-lp-case="yuda"] > .lp-yuda-proposal > .cs-wrap:not(#_) {
+  padding-top: 64px;
+  border-top: 1px solid var(--lp-hairline-dark);
+}
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal > .cs-wrap > :is(.ed-label, .ed-h2):not(#_) {
+  color: var(--lp-dark-text) !important;
+}
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal > .cs-wrap > .ed-label:not(#_) { color: var(--lp-dark-secondary) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-eyebrow:not(#_) { color: var(--lp-pink-soft) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-h4:not(#_) { color: var(--lp-dark-text) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-lead:not(#_),
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .yd-block > .ed-lead:not(#_),
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-lead > p:not(#_),
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .yd-block > .ed-lead > p:not(#_),
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .yd-block > :is(.yd-sub-eyebrow, .yd-panel__note):not(#_) { color: var(--lp-dark-secondary) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .yd-block > .ed-eyebrow:not(#_) { color: var(--lp-dark-secondary) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .yd-block > .ed-h4:not(#_) { color: var(--lp-dark-text) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal .lp-more:not(#_) { border-color: var(--lp-hairline-dark); color: var(--lp-dark-text); }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal .lp-more:hover:not(#_) { background: var(--lp-dark-text); color: var(--lp-dark-canvas); }
+@media (max-width: 760px) {
+  html body #root main.pj[data-lp-case="yuda"] > section#system-proposal:not(#_) { padding-bottom: 72px !important; }
+  html body #root main.pj[data-lp-case="yuda"] > .lp-yuda-proposal > .cs-wrap:not(#_) { padding-top: 48px; }
 }
 
 /* Case editorial grid: one shared midpoint, not alternating narrow multi-column modules.

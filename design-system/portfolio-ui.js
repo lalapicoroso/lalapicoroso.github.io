@@ -51,7 +51,7 @@
     ],
     yuda: [
       ['Trust before action', 'Users struggled to trust who they were letting into their home, so verified badges and review summaries come before booking.'],
-      ['Urgent jobs first for professionals', 'Switching between new requests and ongoing jobs hurt response rates, so the dashboard surfaces what needs action first.'],
+      ['Urgent jobs first for professionals', 'Switching between new requests and ongoing jobs made the next action unclear, so the dashboard surfaces what needs attention first.'],
       ['One design system for two apps', 'With two apps and a small team, inconsistency was a real risk, so I built the system from scratch, documented and ready for engineering.']
     ],
     kavak: [
@@ -147,7 +147,7 @@
   var cardOutcomes = {
     'plazo-fijo': 'Coded app and WhatsApp prototypes, with a validation plan; not yet tested.',
     dialpad: 'Shipped real-time transcription and AI summaries across web and mobile, reaching 100K+ users.',
-    yuda: 'Professional-app tests: 90% saw value; 63% completed a quote unaided.',
+    yuda: '12 people tested both apps; quoted results come from the 6 professionals.',
     kavak: 'In testing, 100% understood payment self-service; after launch, NPS rose and calls fell.',
     plei: 'Qualitative feedback after implementation: fewer match-day errors and less manual tracking.',
     panda: '43-screen clickable prototype and a design system; user validation is next.',
@@ -828,18 +828,33 @@
     var research = main.querySelector('#research');
     var design = main.querySelector('#design');
     var system = main.querySelector('#system .yd');
+    var prototype = main.querySelector('#prototype');
     var results = main.querySelectorAll('#testing .ed-result');
     var outcomes = main.querySelector('#outcomes');
     var nextSteps = main.querySelector('#next-steps');
-    if (!problem || !research || !design || !system || !results.length || !outcomes || !nextSteps) return;
+    if (!problem || !research || !design || !system || !prototype || !results.length || !outcomes || !nextSteps) return;
     main.setAttribute('data-lp-case', 'yuda');
     main.removeAttribute('data-lp-system');
 
-    /* Keep the general sample and rounding qualification beside the visible evidence. */
+    /* The same people moved from interviews to prototype tests, each group on its own app. */
+    var researchLead = research.querySelector('.ed-lead > p');
+    if (researchLead) {
+      var revisedResearchLead = element('p', researchLead.className, 'We started by understanding both sides of the marketplace in Asunción, then returned to the same people to test the flows designed for them.');
+      researchLead.after(revisedResearchLead);
+      off(researchLead);
+    }
     var testingLead = main.querySelector('#testing .ed-lead');
     if (testingLead) {
-      testingLead.appendChild(element('p', 'lp-outcomes__group', 'General test sample: 12 participants (6 users, 6 professionals), using high-fidelity prototypes. Percentages are rounded, not exact fractions of the sample.'));
+      var originalTestingLead = testingLead.querySelector('p');
+      if (originalTestingLead) {
+        var revisedTestingLead = element('p', originalTestingLead.className, 'The same twelve people we interviewed tested the high-fidelity prototypes, each group on its own app. The numbers come from the professional app, where the riskiest task lived: quoting.');
+        originalTestingLead.after(revisedTestingLead);
+        off(originalTestingLead);
+      }
+      testingLead.appendChild(element('p', 'lp-outcomes__group', 'Twelve people took part: 6 users tested the user app and 6 professionals tested the professional app. The figures below come from the 6 professionals and are rounded.'));
     }
+    var testedLabel = main.querySelector('#testing .ed-testmeta dt');
+    if (testedLabel) testedLabel.textContent = 'Professional app: what we tested';
 
     /* Describe the design requirement, not an unmeasured response-rate effect. */
     Array.prototype.forEach.call(design.querySelectorAll('p'), function (paragraph) {
@@ -854,7 +869,7 @@
     var first = outcome && outcome.querySelector('.ed-outcome__v');
     if (first) {
       var list = element('div', 'lp-outcomes');
-      list.appendChild(element('p', 'lp-outcomes__group', '12 participants (6 users, 6 professionals) · high-fidelity prototypes · rounded percentages'));
+      list.appendChild(element('p', 'lp-outcomes__group', '12 participants (6 users, 6 professionals) · quoted results from the 6 professionals · rounded percentages'));
       Array.prototype.forEach.call(results, function (result) {
         var row = element('p', 'ed-outcome__v');
         row.appendChild(element('span', 'ed-outcome__num', result.querySelector('.ed-result__num').textContent));
@@ -885,52 +900,60 @@
     /* These three chips repeat the key decisions listed above the section. */
     off(design.querySelector('.ed-sub-block .ed-list--3'));
 
-    /* The system proposal is half the page: show its first block, fold the rest in place. */
-    if (system.querySelectorAll('.yd-block').length > 1) {
+    /* The videos now introduce the evidence, and their section participates in the same numbering. */
+    var prototypeWrap = prototype.querySelector('.cs-wrap');
+    if (prototypeWrap && !prototypeWrap.querySelector(':scope > .ed-label')) prototypeWrap.prepend(element('p', 'ed-label', ''));
+
+    /* Keep preference descriptive; a prototype test is not evidence of adoption. */
+    Array.prototype.forEach.call(results, function (result) {
+      var why = result.querySelector('.ed-result__why');
+      if (!why || why.textContent.indexOf('A strong signal') === -1) return;
+      var revisedWhy = element('p', why.className, 'This reflects stated preference during a prototype test, not adoption or product-market fit.');
+      why.after(revisedWhy);
+      off(why);
+    });
+    var stuck = main.querySelector('#testing .ed-after-test p');
+    if (stuck) {
+      var revisedStuck = element('p', stuck.className, 'Research had already shown that professionals work through real-time back-and-forth, WhatsApp style. The first version shipped to testing without a chat: time was short and it wasn’t technically feasible yet. Testing showed the cost of that decision. Professionals needed more job details to quote accurately, and a direct way to ask for them. The next iteration needs a conversation before quoting, without leaving the app.');
+      stuck.after(revisedStuck);
+      off(stuck);
+    }
+
+    /* Keep the later system proposal separate from the built system and the tested narrative. */
+    var proposal = element('section', 'lp-yuda-proposal lp-narrative-section');
+    proposal.id = 'system-proposal';
+    var proposalWrap = element('div', 'cs-wrap');
+    proposalWrap.appendChild(element('p', 'ed-label', '09 · Later design exploration'));
+    proposalWrap.appendChild(element('h2', 'ed-h2', 'A proposed refinement, separate from the tested version.'));
+    var proposalBody = system.cloneNode(true);
+    proposalBody.classList.add('lp-yuda-proposal__body');
+    Array.prototype.forEach.call(proposalBody.querySelectorAll('[id]'), function (node) { node.removeAttribute('id'); });
+    proposalWrap.appendChild(proposalBody);
+    proposal.appendChild(proposalWrap);
+    nextSteps.after(proposal);
+    off(system);
+    if (proposalBody.querySelectorAll('.yd-block').length > 1) {
       var more = element('button', 'lp-more', 'See the full system proposal');
       more.type = 'button';
       more.setAttribute('aria-expanded', 'false');
       more.addEventListener('click', function () {
-        var open = main.getAttribute('data-lp-system') === 'open';
-        if (open) main.removeAttribute('data-lp-system'); else main.setAttribute('data-lp-system', 'open');
+        var open = proposal.getAttribute('data-lp-proposal') === 'open';
+        if (open) proposal.removeAttribute('data-lp-proposal'); else proposal.setAttribute('data-lp-proposal', 'open');
         more.setAttribute('aria-expanded', String(!open));
         more.textContent = open ? 'See the full system proposal' : 'Show less';
         if (open) more.scrollIntoView({ block: 'center' });
       });
-      system.after(more);
+      proposalBody.after(more);
     }
 
-    /* Close with evidence from the prototype tests, not unmeasured launch outcomes. */
+    /* Do not present designed trust signals as a measured effect. */
     var intro = outcomes.querySelector('.ed-band__intro');
     if (intro) {
-      var refinedIntro = element('p', 'ed-band__intro', 'Prototype testing clarified the value proposition, exposed a specific quoting gap and set the direction for the next iteration.');
+      var refinedIntro = element('p', 'ed-band__intro', 'Yuda was never launched. The prototype tests covered usability and perceived value; they did not establish whether verified profiles, reviews or fair ratings increased trust.');
       intro.after(refinedIntro);
       off(intro);
     }
-    var closingColumns = outcomes.querySelector('.ed-band__cols');
-    if (closingColumns) {
-      var refinedColumns = element('div', 'ed-band__cols');
-      [[
-        ['Value proposition resonated', '90% saw value in the product during prototype testing.'],
-        ['Trust depended on transparency', 'Verified profiles, clear reviews and fair ratings addressed the uncertainty found in research.']
-      ], [
-        ['Quoting was the clearest gap', '63% completed the flow unaided; the rest needed more job details and a direct way to contact clients.'],
-        ['Testing set the next direction', 'The findings led to two concrete next steps: improve quoting and explore in-app chat.']
-      ]].forEach(function (items) {
-        var column = element('ol', 'ed-band__list ed-band__list--plain');
-        items.forEach(function (item) {
-          var row = element('li');
-          var title = element('b');
-          title.appendChild(element('span', '', item[0]));
-          row.appendChild(title);
-          row.appendChild(element('span', '', item[1]));
-          column.appendChild(row);
-        });
-        refinedColumns.appendChild(column);
-      });
-      closingColumns.after(refinedColumns);
-      off(closingColumns);
-    }
+    off(outcomes.querySelector('.ed-band__cols'));
 
     /* Activation remains a future measure, not a result or a promised launch. */
     var learn = nextSteps.querySelector('.ed-learn');
@@ -1109,10 +1132,10 @@
         problem: ['01 · Two sides, one trust problem', 'People needed confidence. Professionals needed credibility.'],
         research: ['02 · Research', 'Different needs. The same uncertainty.'],
         design: ['03 · Two apps, one marketplace', 'Design the action each side needs next.'],
-        system: ['04 · One shared system', 'Make both apps feel like the same product.'],
-        testing: ['05 · Prototype evidence', 'The value landed. Quoting exposed the gap.'],
-        prototype: ['06 · The flows', 'From finding help to managing the work.'],
-        outcomes: ['07 · What testing changed', 'A clear value proposition, with a specific next iteration.'],
+        system: ['04 · The shared foundation', 'One system for the two tested apps.'],
+        prototype: ['05 · The tested flows', 'See what each group put to the test.'],
+        testing: ['06 · Prototype evidence', 'The value landed. Quoting exposed the gap.'],
+        outcomes: ['07 · Where this leaves the product', 'Trust was designed, not measured.'],
         'next-steps': ['08 · Next steps', 'What I would improve next.']
       },
       chapters: ['Make trust visible before booking.', 'Put the next urgent action first.'],
