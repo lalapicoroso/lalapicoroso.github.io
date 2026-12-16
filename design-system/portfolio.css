@@ -1760,7 +1760,7 @@ html body #root main.pj[data-lp-case="yuda"] > .lp-yuda-proposal > .cs-wrap:not(
 html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal > .cs-wrap > :is(.ed-label, .ed-h2):not(#_) {
   color: var(--lp-dark-text) !important;
 }
-html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal > .cs-wrap > .ed-label:not(#_) { color: var(--lp-dark-secondary) !important; }
+html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal > .cs-wrap > :is(.ed-label, .ed-lead):not(#_) { color: var(--lp-dark-secondary) !important; }
 html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-eyebrow:not(#_) { color: var(--lp-pink-soft) !important; }
 html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-h4:not(#_) { color: var(--lp-dark-text) !important; }
 html body #root main.pj[data-lp-case="yuda"] .lp-yuda-proposal__body > .ed-lead:not(#_),

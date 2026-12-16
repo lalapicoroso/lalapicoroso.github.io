@@ -923,8 +923,9 @@
     var proposal = element('section', 'lp-yuda-proposal lp-narrative-section');
     proposal.id = 'system-proposal';
     var proposalWrap = element('div', 'cs-wrap');
-    proposalWrap.appendChild(element('p', 'ed-label', '09 · Later design exploration'));
+    proposalWrap.appendChild(element('p', 'ed-label', '09 · Planned refinement, completed later'));
     proposalWrap.appendChild(element('h2', 'ed-h2', 'A proposed refinement, separate from the tested version.'));
+    proposalWrap.appendChild(element('p', 'ed-lead', 'This direction was already planned and underway during the project, but we did not get to complete it then. I finished the refinement afterwards. It is presented here separately from the version tested with participants.'));
     var proposalBody = system.cloneNode(true);
     proposalBody.classList.add('lp-yuda-proposal__body');
     Array.prototype.forEach.call(proposalBody.querySelectorAll('[id]'), function (node) { node.removeAttribute('id'); });
