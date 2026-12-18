@@ -1162,7 +1162,41 @@
   function refinePedidosyaCase() {
     if (!/^#\/work\/pedidosya(?:$|\/)/.test(window.location.hash)) return;
     var main = document.querySelector('main.pj');
-    if (main && main.getAttribute('data-lp-case') !== 'pedidosya') main.setAttribute('data-lp-case', 'pedidosya');
+    if (!main || main.getAttribute('data-lp-pedidosya') === 'ready') return;
+    main.setAttribute('data-lp-case', 'pedidosya');
+
+    /* Match the other retrospectives: working context and team are more useful than container labels. */
+    var metaChanges = {
+      Platform: ['Context', 'Full-time'],
+      Format: ['Team', 'Product Owner · Content Designer · Back-end and Front-end Developers']
+    };
+    main.querySelectorAll('.ed-hero .ed-meta > div').forEach(function (row) {
+      var label = row.querySelector('dt');
+      var value = row.querySelector('dd');
+      var change = label && metaChanges[label.textContent.trim()];
+      if (!change || !value) return;
+      label.textContent = change[0];
+      value.textContent = change[1];
+    });
+
+    /* Name the evidence without reconstructing findings or assigning outcomes to individual screens. */
+    var evidence = main.querySelector('#setting .lp-iunigo-evidence');
+    if (evidence) {
+      var evidenceTitle = evidence.querySelector('h3');
+      var evidenceCopy = evidence.querySelector('p');
+      if (evidenceTitle) evidenceTitle.textContent = 'Evidence, decisions and limits.';
+      if (evidenceCopy) evidenceCopy.textContent = 'Product data and usability testing informed the cart, checkout and coupon decisions. The original metrics, test samples and detailed findings are not in the surviving material, so this account does not assign a result to any one screen. The cart redesign, payment options and coupon system shipped, although the live app may have differed in details. No impact measurements survive; the amounts in these design files are sample values and do not add up to the total shown.';
+    }
+
+    /* Close on a transferable design principle, distinct from the descriptive recap above it. */
+    var retrospective = main.querySelector('#retrospective .cs-wrap');
+    if (retrospective) {
+      var learning = element('aside', 'lp-iunigo-evidence lp-py-learning');
+      learning.appendChild(element('h3', '', 'The principle I would carry forward.'));
+      learning.appendChild(element('p', '', 'A short checkout is not necessarily a clear one. Show the cost, surface constraints early and let people change their choices without starting over.'));
+      retrospective.appendChild(learning);
+    }
+    main.setAttribute('data-lp-pedidosya', 'ready');
   }
   var narrativeCases = {
     pedidosya: {
