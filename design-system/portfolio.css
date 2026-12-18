@@ -2043,3 +2043,27 @@ html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figcaption b 
   html body #root main.pj[data-lp-case="pedidosya"] .py-duo { gap: 16px; }
   html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figure { grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
 }
+
+/* iúnigo workshop: one compact photo row, equal crops and aligned captions. */
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 24px !important;
+}
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figure {
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  gap: 12px;
+}
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery img {
+  aspect-ratio: 4 / 3;
+  height: auto !important;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 12px !important;
+}
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption { margin: 0; }
+@media (max-width: 760px) {
+  html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery { gap: 12px 8px !important; }
+  html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery img { border-radius: 8px !important; }
+  html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption { font-size: 12px; }
+}
