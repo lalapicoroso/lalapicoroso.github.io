@@ -25,8 +25,8 @@
       return divided;
     });
   }
-  /* Built lives in LAB; iúnigo stays unlisted until Lala finishes its content review. */
-  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei'];
+  /* Built lives in LAB; visible cases follow the Work cards in a circular sequence. */
+  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo', 'pedidosya'];
   function nextProject(id) {
     var index = projectOrder.indexOf(id);
     return projectOrder[(index + 1) % projectOrder.length];

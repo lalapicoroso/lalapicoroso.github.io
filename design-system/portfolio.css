@@ -2003,6 +2003,8 @@ html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) 
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-opportunities { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.iu-opportunities > li, .iu-retro-note) { box-shadow: none !important; border-width: 1px !important; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence { margin-top: 32px; padding: 24px 0; border-block: 1px solid var(--lp-line); }
+/* Section dividers own the closing hairline; evidence notes must not add a second one. */
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.lp-iunigo-evidence, .iu-retro-note):not(#_) { border-bottom: 0 !important; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence h3 { font: 700 24px/1.3 var(--lp-font-display); margin: 0 0 16px; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence p { font: 400 18px/1.6 var(--lp-font-body); margin: 0; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-cover-caption { text-align: center; margin: 16px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
