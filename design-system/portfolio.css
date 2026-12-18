@@ -2006,6 +2006,8 @@ html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) 
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence h3 { font: 700 24px/1.3 var(--lp-font-display); margin: 0 0 16px; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence p { font: 400 18px/1.6 var(--lp-font-body); margin: 0; }
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-cover-caption { text-align: center; margin: 16px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
+/* The opening data block must not close with its own rule: the status line below already draws the one hairline. */
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-meta > div:is(:last-child, :nth-last-child(2):nth-child(odd)):not(#_) { border-bottom: 0 !important; }
 @media (max-width: 760px) {
   html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) { --lp-case-gap: 24px; }
   html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.ed-hero__grid, .iu-workshop-gallery, .iu-alert-grid, .iu-opportunities) { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; }
@@ -2066,4 +2068,18 @@ html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption {
   html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery { gap: 12px 8px !important; }
   html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery img { border-radius: 8px !important; }
   html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption { font-size: 12px; }
+}
+
+/* PedidosYa: every screen keeps the same rounded corners across the case. */
+html body #root main.pj[data-lp-case="pedidosya"]:not(#_) :is(.py-split, .py-duo, .iu-payment-grid) img:not(#_),
+html body #root main.pj[data-lp-case="pedidosya"]:not(#_) .iu-hero .iu-device:not(#_),
+html body #root main.pj[data-lp-case="pedidosya"]:not(#_) :is(.py-split, .py-duo, .iu-payment-grid) a:not(#_) {
+  border-radius: 12px !important;
+}
+@media (max-width: 760px) {
+  html body #root main.pj[data-lp-case="pedidosya"]:not(#_) :is(.py-split, .py-duo, .iu-payment-grid) img:not(#_),
+  html body #root main.pj[data-lp-case="pedidosya"]:not(#_) .iu-hero .iu-device:not(#_),
+  html body #root main.pj[data-lp-case="pedidosya"]:not(#_) :is(.py-split, .py-duo, .iu-payment-grid) a:not(#_) {
+    border-radius: 8px !important;
+  }
 }
