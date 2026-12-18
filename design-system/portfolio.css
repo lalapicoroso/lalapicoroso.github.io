@@ -241,6 +241,11 @@ main.pj .iu-hero .iu-device--main { bottom: 6% !important; height: 88% !importan
 main.pj .iu-hero .iu-device--side { bottom: 9% !important; height: 73% !important; }
 main.pj .iu-hero .iu-device--left { left: 15% !important; }
 main.pj .iu-hero .iu-device--right { right: 15% !important; }
+/* Opening screens: three upright phones in a row, never rotated, never cut off. */
+main.pj .iu-hero { display: flex; align-items: center; justify-content: center; gap: 4%; height: auto; padding: 6% 5%; box-sizing: border-box; }
+main.pj .iu-hero .iu-device { position: static !important; inset: auto !important; transform: none !important; height: auto !important; max-width: 100%; flex: 0 1 auto; min-width: 0; }
+main.pj .iu-hero .iu-device--main { width: 26% !important; }
+main.pj .iu-hero .iu-device--side { width: 22% !important; }
 main.pj .iu-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px; margin-top: 32px; }
 main.pj .iu-scroll-hint {
   margin: 12px 0;
@@ -328,7 +333,9 @@ main.pj .iu-payment-grid figcaption { margin-top: 12px; font-size: 14px; line-he
 main.pj .iu-payment-grid figcaption b { display: block; margin-bottom: 4px; color: var(--lp-ink); }
 main.pj .iu-payment-notes { margin-top: 48px !important; }
 @media (max-width: 760px) {
-  main.pj .iu-hero { height: clamp(260px, 82vw, 430px); border-radius: var(--lp-radius-small); box-shadow: var(--lp-shadow-metric); }
+  main.pj .iu-hero { height: auto; gap: 3%; padding: 6% 4%; border-radius: var(--lp-radius-small); box-shadow: var(--lp-shadow-metric); }
+  main.pj .iu-hero .iu-device--main { width: 31% !important; }
+  main.pj .iu-hero .iu-device--side { width: 27% !important; }
   main.pj .iu-hero .iu-device--left { left: 5% !important; }
   main.pj .iu-hero .iu-device--right { right: 5% !important; }
   .iu-device { border-radius: 8px; box-shadow: 2px 2px 0 var(--lp-ink); }
@@ -380,8 +387,6 @@ body.pl #work :is(.tile__info, .feature__info) > .outcome {
   max-width: 100% !important;
 }
 body.pl #work :is(.tile__info, .feature__info) > .outcome::before { content: none !important; }
-/* Keep iúnigo in the source, but unlisted until its content review is ready. */
-html body.pl #work .lp-work-grid a[href="#/work/iunigo"] { display: none !important; }
 
 /* Work: four featured cases, then a compact "More work" list. */
 body.pl #work .lp-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -398,7 +403,8 @@ body.pl #work .lp-work-grid .lp-more-head {
 }
 body.pl #work .lp-work-grid a[href="#/work/shiftmed"] { order: 6 !important; }
 body.pl #work .lp-work-grid a[href="#/work/plei"] { order: 7 !important; }
-body.pl #work .lp-work-grid a[href="#/work/built"] { order: 8 !important; }
+body.pl #work .lp-work-grid a[href="#/work/iunigo"] { order: 8 !important; }
+body.pl #work .lp-work-grid a[href="#/work/built"] { order: 9 !important; }
 body.pl #work .lp-work-grid a.lp-more {
   grid-column: 1 / -1 !important;
   display: grid !important; grid-template-columns: 168px minmax(0, 1fr) !important;
@@ -469,8 +475,7 @@ body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device {
   transform: none !important;
 }
 body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--main { height: 84% !important; z-index: 1; margin: 0 -5px !important; }
-body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--left { transform: rotate(-5deg) !important; }
-body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device--right { transform: rotate(5deg) !important; }
+body.pl #work .lp-work-grid a.lp-more > .iu-card-media .iu-device { aspect-ratio: 758 / 1610 !important; object-fit: fill !important; }
 @media (max-width: 760px) {
   body.pl #work .lp-work-grid a.lp-more { align-items: start !important; }
   body.pl #work .lp-work-grid a.lp-more > :is(.tile__media, .feature__media, .built__media, .iu-card-media) { align-self: start !important; margin-top: 18px !important; }
