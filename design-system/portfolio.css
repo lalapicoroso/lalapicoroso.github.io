@@ -1962,25 +1962,30 @@ html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-workshop-gallery, .iu-alert-grid) {
+html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 32px 24px !important;
+  align-items: start !important;
+}
+html body #root main.pj[data-lp-case="iunigo"] :is(.iu-workshop-gallery, .iu-alert-grid) {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 16px 48px !important;
   align-items: stretch !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-workshop-gallery) figure {
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figure {
   display: grid;
   grid-template-rows: subgrid;
   grid-row: span 2;
   min-width: 0;
   margin: 0;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid a {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid figure {
   min-width: 0;
-  padding: 16px;
-  background: #f6f3ec;
+  margin: 0;
+}
+html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid a {
+  display: block;
+  min-width: 0;
   border-radius: 0;
 }
 html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-alert-grid, .iu-workshop-gallery, .iu-wide-shot) img {
@@ -1992,8 +1997,9 @@ html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-alert-g
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid img { max-width: 360px !important; }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-workshop-gallery) figcaption { margin: 0 0 32px; }
+html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid img { max-width: 100% !important; }
+html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption { margin: 0 0 32px; }
+html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid figcaption { margin: 12px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
 html body #root main.pj[data-lp-case="iunigo"] .iu-opportunities { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 html body #root main.pj[data-lp-case="iunigo"] :is(.iu-opportunities > li, .iu-retro-note) { box-shadow: none !important; border-width: 1px !important; }
 html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-evidence { margin-top: 32px; padding: 24px 0; border-block: 1px solid var(--lp-line); }
@@ -2002,10 +2008,14 @@ html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-evidence p { font: 400
 html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-cover-caption { text-align: center; margin: 16px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
 @media (max-width: 760px) {
   html body #root main.pj[data-lp-case="iunigo"] { --lp-case-gap: 24px; }
-  html body #root main.pj[data-lp-case="iunigo"] :is(.ed-hero__grid, .iu-payment-grid, .iu-workshop-gallery, .iu-alert-grid, .iu-opportunities) { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; }
+  html body #root main.pj[data-lp-case="iunigo"] :is(.ed-hero__grid, .iu-workshop-gallery, .iu-alert-grid, .iu-opportunities) { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; }
+  html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 16px !important; }
   html body #root main.pj[data-lp-case="iunigo"] .iu-hero { padding: 0 !important; gap: 12px !important; }
   html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device--side { display: none !important; }
   html body #root main.pj[data-lp-case="iunigo"] .iu-hero { grid-template-columns: minmax(0, 1fr); }
   html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device--main { max-width: 320px !important; justify-self: center; }
   html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-workshop-gallery) figure { grid-row: auto; grid-template-rows: auto auto; gap: 12px; }
+}
+@media (max-width: 360px) {
+  html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
