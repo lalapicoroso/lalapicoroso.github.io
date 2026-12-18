@@ -1933,6 +1933,36 @@ html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item figcaption { ma
 
 /* Iúnigo: full specimens, never clipped by an overlapping cover or narrow grid. */
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) { --lp-case-gap: 48px; }
+/* Retrospective rhythm: sections own the outer space; nested endings add none.
+   Match the distance on either side of internal rules without new dividers. */
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) > section > .cs-wrap > .ed-h2 ~ .ed-lead:not(#_):not(#__):not(#___) { margin-top: 24px !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-sub-block:not(#_):not(#__):not(#___) {
+  margin-top: 32px !important;
+  padding-block: 0 !important;
+}
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-sub-block > :last-child:not(#_):not(#__):not(#___) { margin-bottom: 0 !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.lp-iunigo-evidence, .iu-retro-note):not(#_):not(#__) { margin-top: 24px !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.cs-wrap, .ed-sub-block) > :is(.lp-iunigo-evidence, .iu-retro-note):last-child:not(#_):not(#__) { padding-bottom: 0 !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-band__list:not(#_):not(#__):not(#___):not(#____) {
+  margin-top: var(--lp-case-section-space) !important;
+  gap: 0 var(--lp-case-gap) !important;
+  align-items: start !important;
+}
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-band__list > li:not(#_):not(#__):not(#___) {
+  padding-block: 24px !important;
+}
+/* The existing desktop list has four columns: trim the entire final row. */
+html body #root main.pj[data-lp-case="iunigo"] .ed-band__list > li:nth-child(n + 5):not(#_):not(#__):not(#___),
+html body #root main.pj[data-lp-case="pedidosya"] .ed-band__list > li:not(#_):not(#__):not(#___) { padding-bottom: 0 !important; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes > li:last-child { padding-bottom: 0; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-case-status:not(#_):not(#__) {
+  margin-top: 24px !important;
+  padding-top: 24px;
+}
+@media (max-width: 760px) {
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-band__list > li:not(#_):not(#__):not(#___):not(#____) { padding-block: 24px !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-band__list > li:last-child:not(#_):not(#__):not(#___):not(#____) { padding-bottom: 0 !important; }
+}
 html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-hero__grid {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important;
   align-items: start !important;
