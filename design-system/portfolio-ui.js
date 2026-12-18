@@ -197,7 +197,7 @@
       role: 'I designed, coded and deployed all three products, learning the backend and deployment tools myself.'
     },
     iunigo: {
-      work: 'Three insurance projects covered car quoting, rent and home insurance, and in-app statements and payments.',
+      work: 'Four shipped initiatives covered car quoting, surety and home insurance, and in-app statements and payments.',
       challenge: 'Customers left before seeing a quote price and called for help understanding when and how much to pay.',
       role: 'I facilitated quote-flow prioritization, redesigned rent-insurance and payment flows, and explored home insurance.'
     }
@@ -1112,7 +1112,60 @@
       lists[1].classList.add('lp-learning-list');
     }
   }
+  function refineIunigoCase() {
+    if (!/^#\/work\/iunigo(?:$|\/)/.test(window.location.hash)) return;
+    var main = document.querySelector('main.pj');
+    if (!main || main.getAttribute('data-lp-iunigo') === 'ready') return;
+    main.setAttribute('data-lp-case', 'iunigo');
+    main.setAttribute('data-lp-iunigo', 'ready');
+    var title = main.querySelector('.ed-title');
+    if (title) {
+      var revisedTitle = element('h1', 'ed-title lp-iunigo-title', 'iúnigo: four launches, ');
+      revisedTitle.appendChild(element('span', 'accent', 'revisited six years later.'));
+      title.after(revisedTitle);
+      off(title);
+    }
+    function replaceLead(sectionId, index, text) {
+      var section = main.querySelector('#' + sectionId);
+      var leads = section && section.querySelectorAll('.ed-lead:not(.lp-iunigo-copy)');
+      var original = leads && leads[index];
+      if (!original) return;
+      var copy = element('p', 'ed-lead lp-iunigo-copy', text);
+      original.after(copy);
+      off(original);
+    }
+    replaceLead('setting', 0, 'From June 2019 to October 2020, I worked as a Senior Product Designer at iúnigo in Argentina. This retrospective connects four shipped initiatives through three chapters: car quoting; surety and home insurance; and in-app statements and payments. The surviving material shows the decisions and delivered designs, not a complete record of every shipped implementation.');
+    replaceLead('workshop', 1, 'The team moved the mandatory phone-number step until after customers had seen the plans. Drop-off fell, and we could see it in Amplitude at the time. I no longer have the figure or a baseline export, so this remains a qualitative result, not a quantified or isolated causal claim.');
+    replaceLead('caucion', 0, 'I redesigned Seguro de Caución, the surety-insurance flow for renting a home, and explored Home insurance as a separate new-product opportunity. Both reached launch. The surviving Caución material includes a landing page and a five-screen quote flow. For Home insurance, I worked on a landing across five breakpoints, from 320 to 1680 pixels; I do not have a surviving capture to show here.');
+    replaceLead('statement', 0, 'Clients called the contact centre because they did not know when to pay or how much, and paying required leaving the app. I worked from call themes and research, ran usability tests and redesigned the statement and payment flow. The initiative launched, but the final implementation differed from the designs I handed over.');
+    replaceLead('payments', 0, 'These are the eight screens I delivered, not screenshots of the final app. The design connects the next instalment, history, receipt, methods, preferences, review, status and an overdue state. The shipped statement used accordions and kept overdue and current instalments in the same list. I also worked on the state labels and Argentine money formatting; the wording itself was not separately tested.');
+    var wrap = main.querySelector('#setting .cs-wrap');
+    if (wrap) {
+      var note = element('aside', 'lp-iunigo-evidence');
+      note.appendChild(element('h3', '', 'What shipped — and what this case can show.'));
+      note.appendChild(element('p', '', 'Car quotation, surety insurance, Home insurance, and statements and payments all launched. The quote-flow result is qualitative; the payment screens below document my delivered design; Home insurance has no surviving capture in this case.'));
+      wrap.appendChild(note);
+    }
+    var cover = main.querySelector('.iu-hero');
+    if (cover) {
+      var caption = element('figcaption', 'lp-iunigo-cover-caption', 'Delivered payment designs · the final app used a different structure.');
+      cover.after(caption);
+    }
+  }
   var narrativeCases = {
+    iunigo: {
+      question: 'How could insurance feel clearer before buying — and when it was time to pay?',
+      status: 'Four initiatives shipped · retrospective with partial surviving evidence',
+      sections: {
+        setting: ['01 · Scope and evidence', 'Four launches. Three connected stories.'],
+        quote: ['02 · Car quotation', 'People were asked for a phone number before seeing a price.'],
+        workshop: ['From evidence to alignment', 'One workshop. A smaller change worth shipping.'],
+        caucion: ['03 · Surety and home insurance', 'Two new products, with different surviving evidence.'],
+        statement: ['04 · Statements and payments', 'Make the amount, the due date and the next action clear.'],
+        payments: ['05 · The delivered design', 'Eight screens. One payment journey.'],
+        retrospective: ['06 · Looking back', 'What I would carry into the next project.']
+      }
+    },
     'plazo-fijo': {
       question: 'How might a bank help people set money aside without making them feel they lose control?',
       status: 'Proof of concept · not shipped or measured',
@@ -1270,6 +1323,7 @@
     refineKavakCase();
     refineShiftmedCase();
     refinePleiCase();
+    refineIunigoCase();
     refineNarrativeCases();
     buildLab();
     buildPrinciples();
