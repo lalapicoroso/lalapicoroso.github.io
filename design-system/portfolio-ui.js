@@ -257,6 +257,24 @@
       grid.appendChild(head);
     }
   }
+  /* Owner-supplied compositions replace only the Work thumbnail, not case evidence. */
+  function refineRetrospectiveThumbnails() {
+    var artwork = {
+      iunigo: ['https://lalapicoroso.com/assets/thumbnails/iunigo-devices.webp', 'iúnigo: payment review and instalment history on two phones'],
+      pedidosya: ['https://lalapicoroso.com/assets/thumbnails/pedidosya-devices.webp', 'PedidosYa: checkout screen beside the back of an iPhone']
+    };
+    Object.keys(artwork).forEach(function (id) {
+      var media = document.querySelector('#work a#' + id + ' > .iu-card-media');
+      if (!media || media.querySelector('.lp-retro-art')) return;
+      var image = document.createElement('img');
+      image.className = 'lp-retro-art';
+      image.src = artwork[id][0];
+      image.alt = artwork[id][1];
+      image.width = 960; image.height = 720; image.loading = 'lazy';
+      media.classList.add('lp-retro-thumbnail');
+      media.appendChild(image);
+    });
+  }
   /* LAB: Lala's self-initiated experiments live on their own page (the Built route), reached from the menu, not among the client cases. */
   var labRoute = '#/work/built';
   var labItems = [
@@ -1366,6 +1384,7 @@
     document.querySelectorAll('.lp-companies').forEach(function (companies) { companies.remove(); });
     arrangeCards();
     groupCards();
+    refineRetrospectiveThumbnails();
     buildCaseBrief();
     buildCaseDecisions();
     refinePlazoCase();

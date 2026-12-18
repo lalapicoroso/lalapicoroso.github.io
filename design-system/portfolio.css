@@ -2057,6 +2057,13 @@ html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) 
 /* PedidosYa: a short retrospective that reuses iúnigo's specimen rules; one screen beside the decisions it documents. */
 body.pl #work .lp-work-grid a[href="#/work/pedidosya"] { order: 9 !important; }
 body.pl #work .lp-work-grid a#pedidosya.lp-more > .iu-card-media .iu-device:not(#_) { object-fit: cover !important; object-position: top !important; }
+/* Supplied artwork keeps its own device composition, centred and uncropped. */
+body.pl #work .lp-work-grid a:is(#iunigo, #pedidosya).lp-more > .lp-retro-thumbnail > .iu-device { display: none !important; }
+body.pl #work .lp-work-grid a:is(#iunigo, #pedidosya).lp-more > .lp-retro-thumbnail > .lp-retro-art {
+  display: block !important; position: static !important; width: 100% !important; height: 100% !important;
+  max-width: 100% !important; margin: 0 !important; object-fit: contain !important; object-position: center !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important;
+}
 html body #root main.pj[data-lp-case="pedidosya"] .py-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--lp-case-gap); align-items: start; margin-top: 32px; }
 html body #root main.pj[data-lp-case="pedidosya"] .py-split figure { margin: 0; min-width: 0; }
 html body #root main.pj[data-lp-case="pedidosya"] .py-split > figure { justify-self: center; width: 100%; max-width: 340px; }
