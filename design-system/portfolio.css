@@ -404,7 +404,7 @@ body.pl #work .lp-work-grid .lp-more-head {
 body.pl #work .lp-work-grid a[href="#/work/shiftmed"] { order: 6 !important; }
 body.pl #work .lp-work-grid a[href="#/work/plei"] { order: 7 !important; }
 body.pl #work .lp-work-grid a[href="#/work/iunigo"] { order: 8 !important; }
-body.pl #work .lp-work-grid a[href="#/work/built"] { order: 9 !important; }
+body.pl #work .lp-work-grid a[href="#/work/built"] { order: 10 !important; }
 body.pl #work .lp-work-grid a.lp-more {
   grid-column: 1 / -1 !important;
   display: grid !important; grid-template-columns: 168px minmax(0, 1fr) !important;
@@ -1932,14 +1932,14 @@ html body #root main.pj:not([data-lp-case="lab"]) .lp-pair__item figcaption { ma
 }
 
 /* Iúnigo: full specimens, never clipped by an overlapping cover or narrow grid. */
-html body #root main.pj[data-lp-case="iunigo"] { --lp-case-gap: 48px; }
-html body #root main.pj[data-lp-case="iunigo"] .ed-hero__grid {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) { --lp-case-gap: 48px; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-hero__grid {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important;
   align-items: start !important;
   gap: 48px !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .ed-meta { gap: 20px !important; }
-html body #root main.pj[data-lp-case="iunigo"] .iu-hero {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .ed-meta { gap: 20px !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
@@ -1951,7 +1951,7 @@ html body #root main.pj[data-lp-case="iunigo"] .iu-hero {
   box-shadow: none !important;
   background: transparent !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero .iu-device {
   position: static !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -1962,33 +1962,33 @@ html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 32px 24px !important;
   align-items: start !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-workshop-gallery, .iu-alert-grid) {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.iu-workshop-gallery, .iu-alert-grid) {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 16px 48px !important;
   align-items: stretch !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figure {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-workshop-gallery figure {
   display: grid;
   grid-template-rows: subgrid;
   grid-row: span 2;
   min-width: 0;
   margin: 0;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid figure {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid figure {
   min-width: 0;
   margin: 0;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid a {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid a {
   display: block;
   min-width: 0;
   border-radius: 0;
 }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-alert-grid, .iu-workshop-gallery, .iu-wide-shot) img {
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.iu-payment-grid, .iu-alert-grid, .iu-workshop-gallery, .iu-wide-shot) img {
   box-sizing: border-box !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -1997,25 +1997,49 @@ html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-alert-g
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid img { max-width: 100% !important; }
-html body #root main.pj[data-lp-case="iunigo"] .iu-workshop-gallery figcaption { margin: 0 0 32px; }
-html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid figcaption { margin: 12px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
-html body #root main.pj[data-lp-case="iunigo"] .iu-opportunities { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-html body #root main.pj[data-lp-case="iunigo"] :is(.iu-opportunities > li, .iu-retro-note) { box-shadow: none !important; border-width: 1px !important; }
-html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-evidence { margin-top: 32px; padding: 24px 0; border-block: 1px solid var(--lp-line); }
-html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-evidence h3 { font: 700 24px/1.3 var(--lp-font-display); margin: 0 0 16px; }
-html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-evidence p { font: 400 18px/1.6 var(--lp-font-body); margin: 0; }
-html body #root main.pj[data-lp-case="iunigo"] .lp-iunigo-cover-caption { text-align: center; margin: 16px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid img { max-width: 100% !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-workshop-gallery figcaption { margin: 0 0 32px; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid figcaption { margin: 12px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-opportunities { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.iu-opportunities > li, .iu-retro-note) { box-shadow: none !important; border-width: 1px !important; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence { margin-top: 32px; padding: 24px 0; border-block: 1px solid var(--lp-line); }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence h3 { font: 700 24px/1.3 var(--lp-font-display); margin: 0 0 16px; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-evidence p { font: 400 18px/1.6 var(--lp-font-body); margin: 0; }
+html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .lp-iunigo-cover-caption { text-align: center; margin: 16px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
 @media (max-width: 760px) {
-  html body #root main.pj[data-lp-case="iunigo"] { --lp-case-gap: 24px; }
-  html body #root main.pj[data-lp-case="iunigo"] :is(.ed-hero__grid, .iu-workshop-gallery, .iu-alert-grid, .iu-opportunities) { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; }
-  html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 16px !important; }
-  html body #root main.pj[data-lp-case="iunigo"] .iu-hero { padding: 0 !important; gap: 12px !important; }
-  html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device--side { display: none !important; }
-  html body #root main.pj[data-lp-case="iunigo"] .iu-hero { grid-template-columns: minmax(0, 1fr); }
-  html body #root main.pj[data-lp-case="iunigo"] .iu-hero .iu-device--main { max-width: 320px !important; justify-self: center; }
-  html body #root main.pj[data-lp-case="iunigo"] :is(.iu-payment-grid, .iu-workshop-gallery) figure { grid-row: auto; grid-template-rows: auto auto; gap: 12px; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) { --lp-case-gap: 24px; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.ed-hero__grid, .iu-workshop-gallery, .iu-alert-grid, .iu-opportunities) { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 16px !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero { padding: 0 !important; gap: 12px !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero .iu-device--side { display: none !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero { grid-template-columns: minmax(0, 1fr); }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-hero .iu-device--main { max-width: 320px !important; justify-self: center; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) :is(.iu-payment-grid, .iu-workshop-gallery) figure { grid-row: auto; grid-template-rows: auto auto; gap: 12px; }
 }
 @media (max-width: 360px) {
-  html body #root main.pj[data-lp-case="iunigo"] .iu-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  html body #root main.pj:is([data-lp-case="iunigo"], [data-lp-case="pedidosya"]) .iu-payment-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* PedidosYa: a short retrospective that reuses iúnigo's specimen rules; one screen beside the decisions it documents. */
+body.pl #work .lp-work-grid a[href="#/work/pedidosya"] { order: 9 !important; }
+body.pl #work .lp-work-grid a#pedidosya.lp-more > .iu-card-media .iu-device:not(#_) { object-fit: cover !important; object-position: top !important; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--lp-case-gap); align-items: start; margin-top: 32px; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-split figure { margin: 0; min-width: 0; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-split > figure { justify-self: center; width: 100%; max-width: 340px; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-split a { display: block; }
+html body #root main.pj[data-lp-case="pedidosya"] :is(.py-split, .iu-payment-grid) img { display: block; width: 100% !important; max-width: 100% !important; height: auto !important; border: 1px solid var(--lp-hairline, rgba(20, 20, 20, .14)) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-split figcaption { margin: 12px 0 0; font: 400 14px/1.5 var(--lp-font-body); }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes { list-style: none; margin: 0; padding: 0; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes li { padding: 24px 0; border-top: 1px solid var(--lp-line); }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes li:first-child { padding-top: 0; border-top: 0; }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes b { display: block; margin: 0 0 8px; font: 700 20px/1.3 var(--lp-font-display); }
+html body #root main.pj[data-lp-case="pedidosya"] .py-notes span { display: block; font: 400 18px/1.6 var(--lp-font-body); }
+html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figure { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
+html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figure > a { align-self: start; }
+html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figcaption b { display: block; }
+@media (max-width: 760px) {
+  html body #root main.pj[data-lp-case="pedidosya"] .py-split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  html body #root main.pj[data-lp-case="pedidosya"] .py-duo { gap: 16px; }
+  html body #root main.pj[data-lp-case="pedidosya"] .iu-payment-grid figure { grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
 }

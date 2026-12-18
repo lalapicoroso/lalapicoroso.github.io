@@ -14757,6 +14757,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <span class="case__arrow" aria-hidden="true">↗</span>
             </div>
           </a>
+          <a class="tile reveal iunigo-tile" id="pedidosya" href="#/work/pedidosya">
+            <div class="tile__media iu-card-media" style="--stage:#f3e4e2">
+              <img class="iu-device iu-device--side iu-device--left" src="./assets/pedidosya/filters.webp" width="750" height="1334" loading="lazy" alt="">
+              <img class="iu-device iu-device--main" src="./assets/pedidosya/cart.webp" width="750" height="1724" loading="lazy" alt="">
+              <img class="iu-device iu-device--side iu-device--right" src="./assets/pedidosya/checkout-top.webp" width="507" height="1166" loading="lazy" alt="">
+            </div>
+            <div class="tile__info">
+              <p class="meta">2020–2021 · Retrospective</p>
+              <h3 class="tile__title">PedidosYa</h3>
+              <p class="tile__desc">Cart and checkout for a food-delivery app: clearer prices, payment options and coupons</p>
+              <p class="outcome">Shipped cart redesign, payment options and coupon system; no impact metrics survive.</p>
+              <ul class="chips"><li>Food delivery</li><li>Retrospective</li></ul>
+              <span class="case__arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
           <a class="tile reveal built-tile" id="built" href="#/work/built" aria-label="Three self-initiated products designed and built in code: Filtro, Open Seat and REPS">
             <div class="tile__media built__media" style="--stage:#f7f7f7">
               <img class="built__art" src="./2-built-strip.webp" width="1608" height="1205" alt="Filtro, Open Seat and REPS, three phones overlapping on a light grey ground" loading="lazy">
@@ -17264,6 +17279,145 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           <p class="cs-next__label">Next case</p>
           <a class="cs-next__link" href="#/work/built">Design, then code. <i aria-hidden="true">→</i></a>
           <p class="cs-next__desc">Three self-initiated products designed and built in code</p>
+        </div>
+      </div>
+    </section>
+
+  `,
+    "pedidosya": `
+    <section class="cs-hero ed-hero">
+      <div class="cs-wrap">
+        <a class="cs-back" href="#/home/work">← Back to portfolio</a>
+        <p class="cs-eyebrow">Food delivery · Project retrospective</p>
+        <h1 class="ed-title">PedidosYa: the cost of an order, <span class="accent">clear before the last tap.</span></h1>
+        <div class="ed-hero__grid">
+          <div>
+            <p class="ed-intro">A short retrospective on the cart and checkout of a food-delivery app: where the price is explained, when payment options appear, and what can still be changed before the order is sent.</p>
+          </div>
+          <dl class="ed-meta">
+            <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+            <div><dt>Company</dt><dd>PedidosYa</dd></div>
+            <div><dt>Scope</dt><dd>Cart redesign, payment options, the coupon system, delivery time and order confirmation</dd></div>
+            <div><dt>Timeline</dt><dd>October 2020 – October 2021</dd></div>
+            <div><dt>Platform</dt><dd>Mobile app</dd></div>
+            <div><dt>Format</dt><dd>Project retrospective</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-cover">
+      <div class="cs-wrap">
+        <figure class="iu-hero" aria-label="Three PedidosYa app designs: filters with payment methods, the cart and the checkout">
+          <img class="iu-device iu-device--side iu-device--left" src="./assets/pedidosya/filters.webp" width="750" height="1334" fetchpriority="low" alt="">
+          <img class="iu-device iu-device--main" src="./assets/pedidosya/cart.webp" width="750" height="1724" fetchpriority="high" alt="PedidosYa cart: two items, one with its original and discounted price, an upsell and the order breakdown">
+          <img class="iu-device iu-device--side iu-device--right" src="./assets/pedidosya/checkout-top.webp" width="507" height="1166" fetchpriority="low" alt="">
+        </figure>
+        <p class="lp-iunigo-cover-caption">Design files for the cart, the filters and the checkout.</p>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="setting">
+      <div class="cs-wrap">
+        <p class="ed-label">01 · Scope and evidence</p>
+        <h2 class="ed-h2">Many decisions, very little room.</h2>
+        <div class="ed-lead">
+          <p>A cart and a checkout hold a lot in a small space: a basket that keeps changing, discounts, delivery, a payment method and the details of the drop-off. My work on this product covered three things: the cart redesign, more payment options, and the coupon system. All three shipped.</p>
+          <p>This is a retrospective, and a short one. What survives is the design files, not captures of the live app, so the account follows the screens: <mark class="hl">what each one shows, and the decision it documents</mark>.</p>
+        </div>
+        <aside class="lp-iunigo-evidence">
+          <h3>What this case can show, and what it cannot.</h3>
+          <p>The cart redesign, the payment options and the coupon system shipped. The screens here are my design files, and they document how prices, payment options and the final review were organised; the live app may have differed in details. No impact measurements survive in this material, so nothing here claims a change in conversion or abandonment. The amounts on the screens are sample values and do not add up to the total shown.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="cart">
+      <div class="cs-wrap">
+        <p class="ed-label">02 · The cart</p>
+        <h2 class="ed-h2">A cart that explains the price.</h2>
+        <div class="py-split">
+          <figure><a href="./assets/pedidosya/cart.webp" target="_blank" rel="noopener" aria-label="Open the cart screen, full size"><img src="./assets/pedidosya/cart.webp" width="750" height="1724" loading="lazy" alt="Mi pedido: two items, one showing $100 beside a struck-through $150, an upsell for a soft drink, the breakdown and the total"></a><figcaption>Mi pedido · the cart.</figcaption></figure>
+          <ol class="py-notes">
+            <li><b>Both prices on the same line</b><span>A discounted item keeps its original price, struck through, next to the new one. The saving can be read on the product itself.</span></li>
+            <li><b>The upsell comes before the totals</b><span>“¿Querés agregar algo más?” sits between the items and the breakdown, so adding something happens before the total is read, not after.</span></li>
+            <li><b>A breakdown that ends on one total</b><span>Subtotal, delivery, tax and the discount are separate lines, each with its own amount, above a single total.</span></li>
+            <li><b>Two actions only</b><span>Add more food, or continue. The primary action stays fixed at the bottom of the screen.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="payment">
+      <div class="cs-wrap">
+        <p class="ed-label">03 · Payment options</p>
+        <h2 class="ed-h2">Payment shows up before the checkout.</h2>
+        <div class="py-split">
+          <div class="py-duo">
+            <figure><a href="./assets/pedidosya/list.webp" target="_blank" rel="noopener" aria-label="Open the restaurant list screen, full size"><img src="./assets/pedidosya/list.webp" width="750" height="1334" loading="lazy" alt="Restaurant list with a search field and a Filtros button inside it"></a><figcaption>The list · Filtros sits inside the search field.</figcaption></figure>
+            <figure><a href="./assets/pedidosya/filters.webp" target="_blank" rel="noopener" aria-label="Open the filters screen, full size"><img src="./assets/pedidosya/filters.webp" width="750" height="1334" loading="lazy" alt="Filtros: sort options and payment methods OCA, Visa, Mastercard and Ticket alimentación, with Visa selected"></a><figcaption>Filtros · sorting and payment methods together.</figcaption></figure>
+          </div>
+          <ol class="py-notes">
+            <li><b>Payment method is a filter</b><span>“Medios de pago” sits right under “Ordenar”: OCA, Visa, Mastercard and Ticket alimentación can be chosen before a restaurant is opened.</span></li>
+            <li><b>Compatibility first, basket second</b><span>Someone paying with a meal voucher can narrow the list to the places that take it, instead of finding out at the last step.</span></li>
+            <li><b>Where my part ends</b><span>The restaurant list is here for context: it shows where the filter lives. My work was the payment options, not restaurant discovery as a whole.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section ed-section" id="checkout">
+      <div class="cs-wrap">
+        <p class="ed-label">04 · The checkout</p>
+        <h2 class="ed-h2">The last step keeps the customer in control.</h2>
+        <div class="py-split">
+          <figure><a href="./assets/pedidosya/checkout.webp" target="_blank" rel="noopener" aria-label="Open the checkout screen, full size"><img src="./assets/pedidosya/checkout.webp" width="507" height="1920" loading="lazy" alt="¡Último paso!: order breakdown, Agregar cupón, total, wallet refund, tip, donation, contactless delivery, delivery details with Editar buttons, a note to the restaurant and Enviar pedido"></a><figcaption>¡Último paso! · the full checkout, top to bottom.</figcaption></figure>
+          <ol class="py-notes">
+            <li><b>The coupon sits inside the breakdown</b><span>“Agregar cupón” is placed between the breakdown and the total, where its effect on the amount is visible.</span></li>
+            <li><b>Credit is shown next to the total</b><span>The coupon system also returned refunds and failed deliveries as credit. “Reintegro en tu Billetera” appears under the total, with its amount.</span></li>
+            <li><b>Every delivery detail can be edited</b><span>Address, payment method, delivery type and time are rows with “Editar” beside them, all on the same screen as “Enviar pedido”.</span></li>
+            <li><b>Extras stay optional</b><span>Tip, donation and contactless delivery come after the total and before the delivery details. None of them blocks sending the order.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--tint ed-section" id="after">
+      <div class="cs-wrap">
+        <p class="ed-label">05 · Around the checkout</p>
+        <h2 class="ed-h2">Before and after sending the order.</h2>
+        <div class="ed-lead">
+          <p>I also designed the delivery-time selection and the order confirmation. The two order-status screens are here for context: they show where the flow continues, and they are not part of my work.</p>
+        </div>
+        <p class="ed-sub">Open any screen to inspect it at full size.</p>
+        <div class="iu-payment-grid">
+          <figure><a href="./assets/pedidosya/delivery-time.webp" target="_blank" rel="noopener" aria-label="Open Delivery time screen, full size"><img src="./assets/pedidosya/delivery-time.webp" width="750" height="1334" loading="lazy" alt="Horario de entrega: a list of fifteen-minute delivery slots, each with the orders available, and a Seleccionar button"></a><figcaption><b>01 · Delivery time</b>Fifteen-minute slots, each with its remaining capacity.</figcaption></figure>
+          <figure><a href="./assets/pedidosya/confirm.webp" target="_blank" rel="noopener" aria-label="Open Confirmation screen, full size"><img src="./assets/pedidosya/confirm.webp" width="750" height="1334" loading="lazy" alt="¡Muchas gracias! Recibimos tu pedido correctamente, with one button: Ver mi pedido"></a><figcaption><b>02 · Confirmation</b>One message and one action: see the order.</figcaption></figure>
+          <figure><a href="./assets/pedidosya/status-processing.webp" target="_blank" rel="noopener" aria-label="Open Order status screen, full size"><img src="./assets/pedidosya/status-processing.webp" width="750" height="1624" loading="lazy" alt="Order status: estimated delivery 22:39 to 22:49, a progress bar, Estamos procesando tu pedido, chat, map, payment and address"></a><figcaption><b>03 · Order status · context</b>Estimated time first; chat, payment and address below.</figcaption></figure>
+          <figure><a href="./assets/pedidosya/status-arriving.webp" target="_blank" rel="noopener" aria-label="Open Courier arriving screen, full size"><img src="./assets/pedidosya/status-arriving.webp" width="750" height="1624" loading="lazy" alt="Order status: El repartidor está llegando, with the completed steps listed, the courier’s name, chat and map"></a><figcaption><b>04 · Courier arriving · context</b>The completed steps stay listed under the current one.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-band" id="retrospective">
+      <div class="cs-wrap">
+        <p class="ed-label">06 · Looking back</p>
+        <h2 class="ed-h2">What these screens can show.</h2>
+        <ol class="ed-band__list ed-band__list--plain">
+          <li><b><span>1. The price explains itself</span></b><span>Original and discounted prices share a line in the cart, and the breakdown is itemised before the total.</span></li>
+          <li><b><span>2. Payment constraints come early</span></b><span>Payment methods are a filter on the restaurant list, not a discovery at the last step.</span></li>
+          <li><b><span>3. The last step stays editable</span></b><span>Address, payment, delivery type and time can each be changed from the checkout itself.</span></li>
+          <li><b><span>4. The limit of this account</span></b><span>The work shipped, but no measurements survive in this material, so the case rests on the design decisions and makes no claim about results.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-next">
+      <div class="cs-wrap cs-next__row">
+        <div>
+          <p class="cs-next__label">Next case</p>
+          <a class="cs-next__link" href="#/work/plazo-fijo">Agentic term deposits <i aria-hidden="true">→</i></a>
+          <p class="cs-next__desc">Coded app and WhatsApp prototypes, with a validation plan</p>
         </div>
       </div>
     </section>

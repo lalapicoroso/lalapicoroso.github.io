@@ -116,17 +116,18 @@
     'Work in progress · Pet health · Mobile app': 'Pet health',
     'Healthcare · On-demand staffing': 'Healthcare',
     'Insurance · Project retrospective': 'Insurance',
+    'Food delivery · Project retrospective': 'Food delivery',
     'Self-initiated · 2026': 'LAB'
   };
   var cardIndustries = {
     'plazo-fijo': 'Fintech', yuda: 'Marketplace', kavak: 'Fintech',
     dialpad: 'AI', plei: 'B2B SaaS', panda: 'Pet health',
-    shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance'
+    shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance', pedidosya: 'Food delivery'
   };
   var projectTitles = {
     'plazo-fijo': 'Agentic term deposits', dialpad: 'Dialpad', yuda: 'Yuda',
     kavak: 'Kavak Capital', shiftmed: 'ShiftMed', plei: 'Plei',
-    built: 'Design, then code.', iunigo: 'iúnigo, revisited.'
+    built: 'Design, then code.', iunigo: 'iúnigo, revisited.', pedidosya: 'PedidosYa'
   };
   function updateNextProject() {
     var match = window.location.hash.match(/^#\/work\/([^/]+)/);
@@ -153,7 +154,8 @@
     panda: '43-screen clickable prototype and a design system; user validation is next.',
     shiftmed: '30% relative increase in credentialing completion after the redesign.',
     built: 'Designed, coded and shipped three live products: Filtro, Open Seat and REPS.',
-    iunigo: 'Shipped quote-flow fix: moved the phone-number request until after customers saw plans.'
+    iunigo: 'Shipped quote-flow fix: moved the phone-number request until after customers saw plans.',
+    pedidosya: 'Shipped cart redesign, payment options and coupon system; no impact metrics survive.'
   };
   var caseBriefs = {
     'plazo-fijo': {
@@ -200,6 +202,11 @@
       work: 'Four shipped initiatives covered car quoting, surety and home insurance, and in-app statements and payments.',
       challenge: 'Customers left before seeing a quote price and called for help understanding when and how much to pay.',
       role: 'I facilitated quote-flow prioritization, redesigned rent-insurance and payment flows, and explored home insurance.'
+    },
+    pedidosya: {
+      work: 'The cart redesign, more payment options and the coupon system of a food-delivery app.',
+      challenge: 'A cart and checkout hold a changing basket, discounts, delivery, payment and drop-off details in very little space.',
+      role: 'As a Senior Product Designer, I worked on the cart redesign, the payment options and the coupon system.'
     }
   };
   function arrangeCards() {
@@ -1152,7 +1159,17 @@
       cover.after(caption);
     }
   }
+  function refinePedidosyaCase() {
+    if (!/^#\/work\/pedidosya(?:$|\/)/.test(window.location.hash)) return;
+    var main = document.querySelector('main.pj');
+    if (main && main.getAttribute('data-lp-case') !== 'pedidosya') main.setAttribute('data-lp-case', 'pedidosya');
+  }
   var narrativeCases = {
+    pedidosya: {
+      question: 'How could the cost of an order be clear, and still editable, before the last tap?',
+      status: 'Shipped · retrospective with no surviving impact metrics',
+      sections: {}
+    },
     iunigo: {
       question: 'How could insurance feel clearer before buying — and when it was time to pay?',
       status: 'Four initiatives shipped · retrospective with partial surviving evidence',
@@ -1324,6 +1341,7 @@
     refineShiftmedCase();
     refinePleiCase();
     refineIunigoCase();
+    refinePedidosyaCase();
     refineNarrativeCases();
     buildLab();
     buildPrinciples();
