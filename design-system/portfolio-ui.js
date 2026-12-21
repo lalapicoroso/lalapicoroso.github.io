@@ -149,7 +149,7 @@
     'plazo-fijo': 'Coded app and WhatsApp prototypes, with a validation plan; not yet tested.',
     dialpad: 'Shipped real-time transcription and AI summaries across web and mobile, reaching 100K+ users.',
     yuda: '12 people tested both apps; quoted results come from the 6 professionals.',
-    kavak: 'In testing, 100% understood payment self-service; after launch, NPS rose and calls fell.',
+    kavak: 'In testing, 100% understood payment self-service; NPS rose significantly after the phased rollout reached all users.',
     plei: 'Qualitative feedback after implementation: fewer match-day errors and less manual tracking.',
     panda: '43-screen clickable prototype and a design system; user validation is next.',
     shiftmed: '30% relative increase in credentialing completion after the redesign.',
