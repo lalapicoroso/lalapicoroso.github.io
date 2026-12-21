@@ -14692,7 +14692,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               <p class="meta">2022</p>
               <h3 class="tile__title">Kavak Capital</h3>
               <p class="tile__desc">New self-management section for a fintech unicorn</p>
-              <p class="outcome">Fewer Contact Center calls and a higher NPS after launch</p>
+              <p class="outcome">A significantly higher NPS after the phased rollout reached all users</p>
               <ul class="chips"><li>Fintech</li><li>Research</li></ul>
               <span class="case__arrow" aria-hidden="true">\u2197</span>
             </div>
@@ -16593,7 +16593,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         <h2 class="ed-h2">What changed, <span class="accent">and what I learned.</span></h2>
         <p class="ed-band__intro">After launch \xB7 September 2022:</p>
         <ol class="ed-band__list ed-band__list--plain">
-          <li><b><span>Positive first signals</span></b><span>An uptick in NPS, fewer Contact Center calls and favorable feedback in Hotjar surveys.</span></li>
+          <li><b><span>Positive first signals</span></b><span>An uptick in NPS and favorable feedback in Hotjar surveys.</span></li>
           <li><b><span>Letting users know</span></b><span>An email campaign with marketing announced the new section.</span></li>
           <li><b><span>Launch limitations</span></b><span>Technical issues meant we couldn't yet show payment status or rename the bank statement transaction.</span></li>
         </ol>
