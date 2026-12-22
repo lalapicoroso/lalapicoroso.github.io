@@ -2122,3 +2122,15 @@ html body #root main.pj[data-lp-case="pedidosya"]:not(#_) :is(.py-split, .py-duo
     border-radius: 8px !important;
   }
 }
+
+
+/* Socios Clip card: its place in the Work grid, and nothing else. The card itself
+   lives in the app bundle; this block only numbers it and renumbers the four rows
+   below it. Removing the clip card from the bundle without this block is harmless:
+   the remaining rows keep their own order values and close up by themselves. */
+body.pl #work .lp-work-grid a[href="#/work/clip"] { order: 6 !important; }
+body.pl #work .lp-work-grid a[href="#/work/shiftmed"] { order: 7 !important; }
+body.pl #work .lp-work-grid a[href="#/work/plei"] { order: 8 !important; }
+body.pl #work .lp-work-grid a[href="#/work/iunigo"] { order: 9 !important; }
+body.pl #work .lp-work-grid a[href="#/work/pedidosya"] { order: 10 !important; }
+body.pl #work .lp-work-grid a[href="#/work/built"] { order: 11 !important; }

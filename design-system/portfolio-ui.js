@@ -26,7 +26,7 @@
     });
   }
   /* Built lives in LAB; visible cases follow the Work cards in a circular sequence. */
-  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo', 'pedidosya'];
+  var projectOrder = ['plazo-fijo', 'dialpad', 'yuda', 'kavak', 'shiftmed', 'plei', 'iunigo', 'pedidosya', 'clip'];
   function nextProject(id) {
     var index = projectOrder.indexOf(id);
     return projectOrder[(index + 1) % projectOrder.length];
@@ -117,17 +117,19 @@
     'Healthcare · On-demand staffing': 'Healthcare',
     'Insurance · Project retrospective': 'Insurance',
     'Food delivery · Project retrospective': 'Food delivery',
+    'Fintech · Merchant loyalty program': 'Fintech',
     'Self-initiated · 2026': 'LAB'
   };
   var cardIndustries = {
     'plazo-fijo': 'Fintech', yuda: 'Marketplace', kavak: 'Fintech',
     dialpad: 'AI', plei: 'B2B SaaS', panda: 'Pet health',
-    shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance', pedidosya: 'Food delivery'
+    shiftmed: 'Healthcare', built: 'Digital products', iunigo: 'Insurance', pedidosya: 'Food delivery',
+    clip: 'Fintech'
   };
   var projectTitles = {
     'plazo-fijo': 'Agentic term deposits', dialpad: 'Dialpad', yuda: 'Yuda',
     kavak: 'Kavak Capital', shiftmed: 'ShiftMed', plei: 'Plei',
-    built: 'Design, then code.', iunigo: 'iúnigo, revisited.', pedidosya: 'PedidosYa'
+    built: 'Design, then code.', iunigo: 'iúnigo, revisited.', pedidosya: 'PedidosYa', clip: 'Socios Clip'
   };
   function updateNextProject() {
     var match = window.location.hash.match(/^#\/work\/([^/]+)/);
@@ -155,7 +157,8 @@
     shiftmed: '30% relative increase in credentialing completion after the redesign.',
     built: 'Designed, coded and shipped three live products: Filtro, Open Seat and REPS.',
     iunigo: 'Shipped quote-flow fix: moved the phone-number request until after customers saw plans.',
-    pedidosya: 'Shipped cart redesign, payment options and coupon system; no impact metrics survive.'
+    pedidosya: 'Shipped cart redesign, payment options and coupon system; no impact metrics survive.',
+    clip: 'Final screens and a coded prototype of the level-up moment.'
   };
   var caseBriefs = {
     'plazo-fijo': {
