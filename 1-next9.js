@@ -14675,6 +14675,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
         <!-- Grilla de 3 por fila. Para sumar un proyecto, copi\xE1 un bloque .tile (como <a href="#">) -->
         <div class="work-grid3">
+          <a class="tile reveal" id="clip" href="#/work/clip">
+            <div class="tile__media cover-media" style="--stage: #ece7ff"><img src="./5-clip-card.webp" alt="The Socios Clip progress screen: the path to the next level, with amounts masked" loading="lazy"></div>
+            <div class="tile__info">
+              <p class="meta">2026</p>
+              <h3 class="tile__title">Socios Clip</h3>
+              <p class="tile__desc">A loyalty program for merchants: their level, their progress and what each level is worth</p>
+              <p class="outcome">Final screens and a coded prototype of the level-up moment</p>
+              <ul class="chips"><li>Fintech</li><li>Loyalty</li></ul>
+              <span class="case__arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
           <a class="tile reveal" id="yuda" href="#/work/yuda">
             <div class="tile__media cover-media cover-media--pad" style="--stage: #bccdee"><img src="${hero_phones_default2}" alt="" loading="lazy"></div>
             <div class="tile__info">
@@ -15443,6 +15454,290 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/projects.ts
   var projects = {
+    "clip": `
+<section class="cs-hero ed-hero"><div class="cs-wrap">
+<a class="cs-back" href="#/home/work">← Back to portfolio</a>
+<p class="cs-eyebrow">Fintech · Merchant loyalty program</p>
+<h1 class="ed-title">Socios Clip: showing merchants their <span class="accent">benefits more clearly</span></h1>
+<div class="ed-hero__grid"><div><p class="ed-intro">Clip, a payments company, was shaping a loyalty program for its merchants. My part: I explored the experience, designed the final screens and built a <mark class="hl">coded prototype</mark> of the progress moment.</p></div>
+<dl class="ed-meta">
+<div><dt>Role</dt><dd>Product Designer (freelance)</dd></div>
+<div><dt>Client</dt><dd>Clip, a payments company</dd></div>
+<div><dt>Scope</dt><dd>Mobile app · Coded prototype</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+<div><dt>Industry</dt><dd>Fintech</dd></div>
+<div><dt>Status</dt><dd>Freelance · NDA</dd></div>
+</dl></div></div></section>
+
+<section class="cs-section ed-section" id="immersion"><div class="cs-wrap">
+<p class="ed-label">Immersion</p>
+<h2 class="ed-h2">What the immersion <mark class="hl">found.</mark></h2>
+<div class="ed-lead"><p>The immersion phase pointed to merchants valuing better margin and cash flow more than collecting rewards. Four findings shaped what the design had to answer.</p></div>
+<ol class="ed-band__list ed-band__list--plain">
+<li><b><span>Value, not points</span></b><span>The core finding on the board: the value for a merchant is not adding rewards, it is improving their business without adding tasks or fragmenting the experience.</span></li>
+<li><b><span>Margin comes first</span></b><span>Rising costs were the most widespread financial challenge merchants named, and any commission competes directly with margin. A benefit only lands if it cuts costs, improves liquidity or enables growth.</span></li>
+<li><b><span>Payment is where the friction is</span></b><span>For merchants who charge on the spot, the payment channel is the friction point, and commissions are the main problem they associate with getting paid. Speed, certainty and money available sooner are part of what being paid is worth.</span></li>
+<li><b><span>Effort kills participation</span></b><span>Small extra steps reduce participation, so the main benefit has to arrive without an activation or a redemption.</span></li>
+</ol>
+<div class="ed-stats"><div><b>75%</b><span>of small merchants named rising costs as their most widespread financial challenge</span></div><div><b>56%</b><span>of small merchants had trouble with operating expenses</span></div><div><b>51%</b><span>of small merchants had irregular cash flow</span></div></div><p class="ed-note">Recorded on the board. Sources: Federal Reserve Small Business Credit Survey (7,653 small businesses); Sharma &amp; Verma, 2014, on how perceived effort lowers the intention to take part in rewards programmes.</p>
+<h3 class="ed-h4 ed-h4--big">The cycle the program follows</h3>
+<div class="ed-lead"><p>The project's communication journey, in four moments.</p></div>
+<div class="cpx-strip">
+<div class="cpx-stage"><b>Entry</b><span>The person opens the app. They can be new to Clip, or an existing user who has the Socios Clip program switched on.</span><em>&#8594;</em></div>
+<div class="cpx-stage"><b>First use</b><span>They open the Socios Clip section for the first time.</span><em>&#8594;</em></div>
+<div class="cpx-stage"><b>Charge</b><span>They take payments that count toward the month's total and move their progress bar.</span><em>&#8594;</em></div>
+<div class="cpx-stage"><b>Level update</b><span>They move down, stay, or move up a level.</span><em></em></div>
+</div>
+<p class="cpx-arg">The program speaks at the charge and goes quiet at the moment that matters most: when the level changes.</p>
+
+</div></section>
+<section class="cs-section ed-section" id="problem"><div class="cs-wrap">
+<p class="ed-label">Starting point</p>
+<h2 class="ed-h2">The starting idea: <mark class="hl">business value, not points.</mark></h2>
+<div class="ed-lead"><p>From there I designed for: <mark class="hl">passive during the sale</mark>, simple to understand, and clear about progress.</p></div>
+</div></section>
+
+<style>
+#immersion .cpx-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+#immersion .cpx-stage{border:2px solid #14141f;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #14141f;padding:16px 16px 14px;position:relative}
+#immersion .cpx-stage b{display:block;font-size:15px;font-weight:800;color:#14141f;margin-bottom:8px}
+#immersion .cpx-stage span{display:block;font-size:13px;line-height:1.45;color:#4a4a5a}
+#immersion .cpx-stage em{position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:#6b6580}
+#immersion .cpx-stage:last-child em{display:none}
+#immersion .cpx-arg{margin:22px 0 0;font-size:17px;line-height:1.5;color:#14141f;max-width:760px}
+#design .cpx-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:22px}
+#design .cpx-node{flex:1 1 150px;min-width:0;border:2px solid #14141f;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #14141f;padding:13px 14px}
+#design .cpx-node b{display:block;font-size:13.5px;font-weight:800;color:#14141f}
+#design .cpx-node span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:#4a4a5a}
+#design .cpx-arrow{align-self:center;font-size:14px;color:#6b6580}
+#design .cpx-moments{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+#design .cpx-moment{border:2px solid #14141f;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #14141f;padding:14px}
+#design .cpx-moment b{display:block;font-size:13.5px;font-weight:800;color:#14141f}
+#design .cpx-moment p{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#4a4a5a}
+#design .cpx-moment i{display:block;margin-top:8px;font-style:normal;font-size:12px;font-weight:700;color:#14141f;background:#e9e5f7;border-radius:6px;padding:6px 8px}
+#design .cpx-plan{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;font-size:12.5px;line-height:1.4;background:#fff;border:2px solid #14141f;border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 #14141f}
+#design .cpx-plan th,#design .cpx-plan td{border-bottom:1px solid #e6e2f2;border-right:1px solid #e6e2f2;padding:10px 12px;vertical-align:top;text-align:left}
+#design .cpx-plan tr:last-child td{border-bottom:0}
+#design .cpx-plan th:last-child,#design .cpx-plan td:last-child{border-right:0}
+#design .cpx-plan thead th{background:#f4f1fb;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4a4a5a;font-weight:700}
+#design .cpx-plan tbody th{width:120px;background:#faf9fe;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#14141f}
+#design .cpx-plan td{color:#4a4a5a}
+#design .cpx-plan td b{display:block;color:#14141f;font-weight:700;margin-bottom:2px}
+#design .cpx-plan tr.ch-app>th{background:#ffc4d9!important}
+#design .cpx-plan tr.ch-mail>th{background:#d9cdfa!important}
+#design .cpx-plan tr.ch-push>th{background:#ffd84d!important}
+#design .cpx-plan tr.ch-other>th{background:#8fe3b0!important}
+
+@media (max-width:900px){
+  #immersion .cpx-strip{grid-template-columns:1fr 1fr}
+  #immersion .cpx-stage em{display:none}
+  #design .cpx-moments{grid-template-columns:1fr 1fr}
+  #design .cpx-arrow{display:none}
+  #design .cpx-node{flex:1 1 100%}
+}
+@media (max-width:700px){
+  #design .cpx-plan{border:0;box-shadow:none;background:none;border-spacing:0}
+  #design .cpx-plan thead{display:none}
+  #design .cpx-plan tbody,#design .cpx-plan tr,#design .cpx-plan td,#design .cpx-plan tbody th{display:block;width:auto}
+  #design .cpx-plan tr{border:2px solid #14141f;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #14141f;margin-top:12px;overflow:hidden}
+  #design .cpx-plan tbody th{background:#f4f1fb;font-size:11px;letter-spacing:.08em;padding:9px 12px;border-right:0;border-bottom:1px solid #e6e2f2}
+  #design .cpx-plan td{border:0;border-bottom:1px solid #eee9f8;padding:10px 12px}
+  #design .cpx-plan tr td:last-child{border-bottom:0}
+  #design .cpx-plan td:before{content:attr(data-col);display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b86a3;margin-bottom:4px}
+  #design .cpx-plan td:empty{display:none}
+}
+@media (max-width:560px){
+  #immersion .cpx-strip{grid-template-columns:1fr}
+  #design .cpx-moments{grid-template-columns:1fr}
+  #design .cpx-plan{font-size:12px}
+  #design .cpx-plan th,#design .cpx-plan td{padding:8px 9px}
+  #design .cpx-plan tbody th{width:auto!important}
+}
+</style>
+<section class="cs-section cs-section--tint ed-section" id="design"><div class="cs-wrap">
+<p class="ed-label">Design</p>
+<h2 class="ed-h2">Three decisions that shaped <mark class="hl">the experience.</mark></h2>
+<div class="ed-sub-block ed-sub-block--first"><h3 class="ed-h4 ed-h4--big ed-h4--num">1. Show progress, not points</h3>
+<div class="ed-lead"><p>The merchant sees what they have processed this month and how close they are to the next level, with the next benefits one tap away. Nothing to redeem or convert.</p></div></div>
+<div class="ed-sub-block"><h3 class="ed-h4 ed-h4--big ed-h4--num">2. Explore two layouts</h3>
+<div class="ed-lead"><p>I explored showing progress with inline transactions and with a breakdown bar by payment channel.</p></div></div>
+<div class="ed-sub-block"><h3 class="ed-h4 ed-h4--big ed-h4--num">3. Make reaching a level feel real</h3>
+<div class="ed-lead"><p>A level-up screen with the new benefits, and a <mark class="hl">coded prototype</mark> of the moment: the amount counts up, the bar fills, the level name rolls over and the screen takes the new level's color. It covers five states plus a loading state.</p></div></div>
+<h3 class="ed-h4 ed-h4--big">The full flow</h3>
+<div class="ed-lead"><p>From the main screen to the benefit, to progress, to the progress detail, to the FAQs.</p></div>
+<div class="cpx-flow">
+<div class="cpx-node"><b>Main screen</b><span>All your benefits and your current level.</span></div>
+<div class="cpx-arrow">&#8594;</div>
+<div class="cpx-node"><b>Benefit</b><span>Take a loan and grow your business.</span></div>
+<div class="cpx-arrow">&#8594;</div>
+<div class="cpx-node"><b>Your progress</b><span>The benefits of each level, and how to move up.</span></div>
+<div class="cpx-arrow">&#8594;</div>
+<div class="cpx-node"><b>Progress detail</b><span>The month's progress, payment by payment.</span></div>
+<div class="cpx-arrow">&#8594;</div>
+<div class="cpx-node"><b>FAQs</b><span>How does the program work? How do I move up a level? What happens if I move down?</span></div>
+</div>
+<h3 class="ed-h4 ed-h4--big">Five ways the month can end</h3>
+<div class="ed-lead"><p>The same moment, resolved five different ways.</p></div>
+<div class="cpx-moments">
+<div class="cpx-moment"><b>Moved up</b><p>Congratulations, you moved up to Oro.</p><i>In October you get your new level's commission on sales.</i></div>
+<div class="cpx-moment"><b>Stayed</b><p>You stayed at Plata.</p><i>In October you keep your level's commission on sales.</i></div>
+<div class="cpx-moment"><b>Grace month</b><p>We are giving you one more month at Plata.</p><i>You keep your level for the month even if you do not reach the minimum sales.</i></div>
+<div class="cpx-moment"><b>Moved down</b><p>This month you are at Bronce.</p><i>You moved down a level, but you keep your benefits.</i></div>
+<div class="cpx-moment"><b>Level 0 / starting point</b><p>This month you do not get the preferential rate.</p><i>With no activity, you go back to Clip's standard rate.</i></div>
+</div>
+<h3 class="ed-h4 ed-h4--big">The channel plan</h3>
+<div class="ed-lead"><p>Which channel speaks at each moment of the cycle.</p></div>
+<table class="cpx-plan">
+<thead><tr><th></th><th>Entry</th><th>First use</th><th>Charge</th><th>Level update</th></tr></thead>
+<tbody>
+<tr class="ch-app"><th>App</th><td data-col="Entry"><b>Home</b>Header pill showing they are part of Socios Clip, with their level</td><td data-col="First use"><b>SC section</b>FTU and bookmarks: a free month at Bronce</td><td data-col="Charge"><b>Home and SC section</b>Header pill, plus a micro-animation of the billed amount and the progress bar</td><td data-col="Level update"><b>Home and SC section</b>Pill on the first day of the month, and a full screen with the new level</td></tr>
+<tr class="ch-mail"><th>Mail</th><td data-col="Entry"></td><td data-col="First use"></td><td data-col="Charge"></td><td data-col="Level update">Stayed, moved up, moved down, and moved down with a grace month</td></tr>
+<tr class="ch-push"><th>Push</th><td data-col="Entry"></td><td data-col="First use"></td><td data-col="Charge">Charge enough to keep your level. You are close to moving up. This charge moved you up.</td><td data-col="Level update"></td></tr>
+<tr class="ch-other"><th>Other flows</th><td data-col="Entry"></td><td data-col="First use"></td><td data-col="Charge">Post-charge congrats: progress from collecting with Mi Clip</td><td data-col="Level update"></td></tr>
+</tbody>
+</table>
+
+</div></section>
+<section class="ed-band" id="outcomes"><div class="cs-wrap">
+<p class="ed-label">Output</p>
+<h2 class="ed-h2">What I designed and built.</h2>
+<h3 class="ed-h4 ed-h4--big">Final designs</h3>
+<div class="ed-lead"><p>The progress, level and level-up screens for the mobile app.</p></div>
+<figure class="ed-stage ed-stage--flush" style="padding:32px 32px 0;background:#e9e5f7"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start"><img src="./6-clip-s1.webp" alt="Start of the month: the path to the first level" style="width:100%;border-radius:8px!important;border:2px solid #14141f"><img src="./7-clip-s2.webp" alt="Mid-month: progress toward Gold" style="width:100%;border-radius:8px!important;border:2px solid #14141f"><img src="./8-clip-s3.webp" alt="Gold reached: the screen takes the new level color" style="width:100%;border-radius:8px!important;border:2px solid #14141f"></div></figure>
+<div class="cpblock">
+<style>
+.cpblock{max-width:560px;margin:22px auto 0}
+.cpblock__label{text-align:center;font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6b6580;margin:0 0 5px}
+.cpblock__desc{text-align:center;font-size:.94rem;color:#4a4560;margin:0 0 18px;line-height:1.5}
+.clp{--clp-ink:#14141f;--clp-yellow:#ffd93d;--clp-lav:#e9e5f7;--clp-blue:#3b5bdb;--clp-gold:#c98a12;}
+.clp{max-width:380px;margin:0 auto;--lvl:#3b5bdb;--lvl-soft:#e6e9fb;--lvl-ink:#2b3f9e;background:#fff;border:2px solid var(--clp-ink);border-radius:20px;box-shadow:6px 6px 0 var(--clp-ink);padding:0;overflow:hidden;transition:background .5s ease}
+.clp__inner{padding:20px 20px 22px}
+.clp__top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.clp__brand{font-weight:700;font-size:.95rem;margin:0;color:var(--clp-ink)}
+.clp__tabs{display:flex;gap:6px;background:#f1eefb;border-radius:999px;padding:3px}
+.clp__tabs span{font-size:.72rem;font-weight:600;padding:5px 10px;border-radius:999px;color:#6b6580}
+.clp__tabs span.is-on{background:#fff;color:var(--clp-ink);box-shadow:0 1px 0 rgba(20,20,31,.08)}
+.clp__title{margin:2px 0 4px;font-size:1.08rem;font-weight:700;color:var(--clp-ink);line-height:1.3}
+.clp__title b{color:var(--lvl);transition:color .4s ease}
+.clp__sub{margin:0 0 16px;font-size:.78rem;color:#6b6580}
+.clp__meter{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;position:relative}
+.clp__pct{font-size:1.5rem;font-weight:800;color:var(--clp-ink);letter-spacing:-.02em}
+.clp__amt{font-size:.8rem;color:#6b6580;margin-left:auto}
+.clp__track{position:relative;height:10px;border-radius:999px;background:#eceaf5;overflow:hidden}
+.clp__fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:999px;background:var(--lvl);transition:width .9s cubic-bezier(.4,0,.2,1),background .4s ease}
+.clp__ticks{display:flex;justify-content:space-between;margin-top:6px;font-size:.68rem;color:#6b6580}
+.clp__ticks b{color:var(--lvl);transition:color .4s}
+.clp__ch{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.clp__ch li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:.78rem;color:var(--clp-ink)}
+.clp__ch i{display:block;grid-column:1/-1;height:8px;border-radius:999px;background:#eceaf5;position:relative;overflow:hidden;font-style:normal}
+.clp__ch i em{position:absolute;inset:0 auto 0 0;width:0%;background:var(--lvl);border-radius:999px;transition:width .9s cubic-bezier(.4,0,.2,1),background .4s}
+.clp__ch span{color:#6b6580;font-variant-numeric:tabular-nums}
+.clp__card{margin-top:18px;border:1px solid #e6e2f2;border-radius:14px;padding:14px;background:var(--lvl-soft);transition:background .45s ease,border-color .45s}
+.clp__card h4{margin:0 0 2px;font-size:.82rem;color:var(--lvl-ink);display:flex;align-items:center;gap:7px}
+.clp__card h4 em{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--lvl);color:#fff;font-size:9px;transition:background .4s}
+.clp__benefit{margin:10px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:9px 11px;font-size:.78rem;font-weight:600;color:var(--clp-ink)}
+.clp__benefit small{font-weight:600;font-size:.62rem;letter-spacing:.06em;color:#6b6580;text-transform:uppercase}
+.clp__benefit b{color:var(--lvl-ink);font-size:.8rem}
+.clp__rows{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.76rem;color:#3b3552}
+.clp__rows b{display:block;color:var(--clp-ink)}
+.clp__foot{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
+.clp__btn{width:100%;text-align:center;appearance:none;border:2px solid var(--clp-ink);background:var(--clp-yellow);color:var(--clp-ink);font:inherit;font-weight:700;font-size:.84rem;padding:10px 16px;border-radius:999px;box-shadow:3px 3px 0 var(--clp-ink);cursor:pointer}
+.clp__btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--clp-ink)}
+.clp__btn[disabled]{opacity:.55;cursor:default}
+.clp__hint{font-size:.74rem;color:#6b6580;margin:0;min-height:3em;line-height:1.45}
+.clp__meter{position:relative}
+.clp__toast{position:absolute;right:0;top:50%;transform:translateY(-50%);visibility:hidden;margin:0;background:var(--clp-yellow);border:2px solid var(--clp-ink);border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:700;color:var(--clp-ink);box-shadow:2px 2px 0 var(--clp-ink);white-space:nowrap;z-index:2}
+.clp.is-gold .clp__toast{visibility:visible}
+.clp.is-gold .clp__amt{visibility:hidden}
+.clp__chwrap{position:relative}
+.clp__skel[hidden]{display:none!important}
+.clp__skel{position:absolute;inset:0;display:grid;gap:9px;align-content:start;padding-top:1px}
+.clp__skel i{display:block;height:26px;border-radius:999px;background:linear-gradient(90deg,#eceaf5 25%,#f7f5fd 37%,#eceaf5 63%);background-size:400% 100%;animation:clp-sk 1.1s ease infinite}
+.clp__skel i:nth-child(2){width:92%}.clp__skel i:nth-child(3){width:97%}
+@keyframes clp-sk{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes clp-roll{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.clp.is-gold .clp__title b{animation:clp-roll .5s cubic-bezier(.2,.7,.3,1) both}
+.clp.is-gold{--lvl:#c98a12;--lvl-soft:#fdf3dd;--lvl-ink:#8a5c07}
+.clp.is-done .clp__hint{color:var(--lvl-ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .clp,.clp__fill,.clp__ch i em,.clp__card,.clp__card h4 em,.clp__title b{transition:none!important;animation:none!important}
+  .clp__skel i{animation:none}
+}
+@media (max-width:520px){
+  .clp__inner{padding:16px 14px 18px}
+  .clp__title{font-size:1rem}
+  .clp__pct{font-size:1.3rem}
+  .clp__btn{width:100%;text-align:center}
+}
+</style>
+<style>
+.cpblock .clp__states{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 16px}
+.cpblock .clp__states button{appearance:none;border:0;background:none;padding:2px 0;font:inherit;font-size:.78rem;font-weight:600;color:#6b6580;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+.cpblock .clp__states button:hover{color:#14141f;text-decoration-thickness:2px}
+.cpblock .clp__states button[aria-pressed="true"]{color:#14141f;text-decoration-thickness:2px}
+.cpblock .clp__states button:focus-visible{outline:2px solid #14141f;outline-offset:3px;border-radius:3px}
+.cpblock .clp__benefit[hidden]{display:none!important}
+.clp.has-toast .clp__toast{visibility:visible}
+.clp.has-toast .clp__amt{visibility:hidden}
+.clp.is-gold .clp__title b{animation:clp-roll .5s cubic-bezier(.2,.7,.3,1) both}
+@media (prefers-reduced-motion:reduce){.cpblock .clp__states button{text-decoration-thickness:2px}}
+</style>
+<p class="cpblock__label">Coded prototype</p>
+<p class="cpblock__desc">Click through the progress screen and the level-up moment.</p>
+  <div class="clp" data-clip-proto>
+    <div class="clp__inner">
+      <div class="clp__top">
+        <p class="clp__brand">Socios Clip</p>
+        <div class="clp__tabs"><span>Tu nivel</span><span class="is-on">Tu progreso</span></div>
+      </div>
+      <p class="clp__title">En octubre serás <b>Plata</b></p>
+      <p class="clp__sub">Podés seguir subiendo de nivel hasta el 30/09</p>
+
+      <div class="clp__meter">
+        <span class="clp__pct">0%</span>
+        <span class="clp__amt">Ventas del mes: $ •••</span>
+      <p class="clp__toast" role="status" aria-live="polite">¡Subiste a Oro!</p>
+      </div>
+      <div class="clp__track"><div class="clp__fill"></div></div>
+      <div class="clp__ticks"><b>Plata</b><span>Oro</span><span>Diamante</span></div>
+
+      <div class="clp__chwrap">
+      <ul class="clp__ch">
+        <li><span>Cobros con QR</span><span class="v">$ •••</span><i><em data-w="62"></em></i></li>
+        <li><span>Transferencias</span><span class="v">$ •••</span><i><em data-w="24"></em></i></li>
+        <li><span>Ventas con tarjeta</span><span class="v">$ •••</span><i><em data-w="14"></em></i></li>
+      </ul>
+      <div class="clp__skel" hidden><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="clp__card">
+        <h4><em>✓</em> <span>Plata</span></h4>
+        <div class="clp__benefit"><small>Comisión por venta en octubre</small><b>Tarifa preferencial</b></div>
+        <ul class="clp__rows">
+          <li><b>Préstamos preferenciales</b>Con una tasa preferencial para tu comercio.</li>
+          <li><b>Liquidación ágil</b>Recibís tus depósitos al siguiente día hábil.</li>
+        </ul>
+      </div>
+
+      <div class="clp__foot">
+        <button class="clp__btn" type="button">Simular el mes</button>
+        <p class="clp__hint">Tocá para ver cómo se mueve el progreso.</p>
+              </div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section class="cs-next">
+  <div class="cs-wrap cs-next__row">
+    <div>
+      <p class="cs-next__label">Next case</p>
+      <a class="cs-next__link" href="#/work/plazo-fijo">Agentic term deposits <i aria-hidden="true">→</i></a>
+      <p class="cs-next__desc">An agent that suggests how much money to set aside and for how long</p>
+    </div>
+  </div>
+</section>
+`,
     "plazo-fijo": `
 
     <section class="cs-hero ed-hero">
