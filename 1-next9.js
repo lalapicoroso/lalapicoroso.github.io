@@ -14637,7 +14637,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="lh__in">
         <p class="lh__name">Lala Picoroso</p>
         <div class="lh__tags"><span class="lh__tag lh__tag--g"><b></b>Available</span><span class="lh__tag">Senior Product Designer</span><span class="lh__tag">Buenos Aires <em id="h7clock"></em></span></div>
-        <h1 class="lh__h">Turning <span class="lh__hl lh__hl--p" id="lhword" aria-label="complex"><span class="lh__sz">complex</span><span class="lh__w" aria-hidden="true">complex</span></span><br> problems into <span class="lh__hl lh__hl--b">products</span><br> people use.</h1>
+        <h1 class="lh__h">Turning <span class="lh__hl lh__hl--p" id="lhword" aria-label="complex"><span class="lh__sz">complex</span><span class="lh__w" aria-hidden="true">complex</span></span><br> problems into <span class="lh__hl lh__hl--b">products</span><br> people use</h1>
         <p class="lh__p">Senior product designer working across fintech, healthcare, marketplaces and AI. I focus on agentic UX and design systems, and I do my best work where UX, product and strategy meet: from ambiguous problem to shipped experience.</p>
         <div class="lh__cta"><a class="lh__btn lh__btn--cv" href="${Laura_Picoroso_CV_default}" target="_blank" rel="noopener" download="Laura Picoroso CV.pdf">Download CV &darr;</a></div>
       </div>
@@ -14650,7 +14650,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     </ul></div></section>
 
 
-    <section class="mf7" id="manifesto"><div class="mf7__in reveal"><h2 class="mf7__h">I design products <span class="mf7__stat">people rely on every day.</span></h2><p class="mf7__p">In fintech, healthcare, marketplaces, food delivery and AI-powered communication, for companies like Dialpad, Kavak, PedidosYa and McKesson.</p><a class="mf7__btn" href="#work">See projects</a></div></section>
+    <section class="mf7" id="manifesto"><div class="mf7__in reveal"><h2 class="mf7__h">I design products <span class="mf7__stat">people rely on every day</span></h2><p class="mf7__p">In fintech, healthcare, marketplaces, food delivery and AI-powered communication, for companies like Dialpad, Kavak, PedidosYa and McKesson.</p><a class="mf7__btn" href="#work">See projects</a></div></section>
     <section class="section" id="work">
       <div class="wrap">
         <div class="section__head reveal">
@@ -14761,7 +14761,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             </div>
             <div class="tile__info">
               <p class="meta">2019–2020 · Retrospective</p>
-              <h3 class="tile__title">iúnigo, revisited.</h3>
+              <h3 class="tile__title">iúnigo, revisited</h3>
               <p class="tile__desc">Three insurance projects, revisited six years later: quoting, rent cover, account statements and payments</p>
               <p class="outcome">35+ workshop ideas, 10 prioritised opportunities and one focused fix that shipped</p>
               <ul class="chips"><li>Insurance</li><li>Retrospective</li></ul>
@@ -14789,7 +14789,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             </div>
             <div class="tile__info">
               <p class="meta">2026 \xB7 Other things I\u2019ve built</p>
-              <h3 class="tile__title">Design, then code.</h3>
+              <h3 class="tile__title">Design, then code</h3>
               <p class="tile__desc">Three products I designed and built myself, live in the wild. The thinking and the code come from the same person.</p>
               <ul class="chips"><li>Product design</li><li>Built in code</li></ul>
               <span class="case__arrow" aria-hidden="true">\u2197</span>
@@ -14923,7 +14923,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="wrap">
         <div class="ab-grid">
           <div class="ab-main">
-            <h2 class="display display--l">The best products feel&nbsp;obvious.<br> Getting there <span class="accent">rarely&nbsp;is.</span></h2>
+            <h2 class="display display--l">The best products feel&nbsp;obvious.<br> Getting there <span class="accent">rarely&nbsp;is</span></h2>
             <div class="ab-bio reveal">
               <p>I've designed products people rely on every day, in fintech, healthcare, marketplaces, food delivery and AI-powered communication, for companies like <strong>Dialpad, Kavak, PedidosYa and McKesson</strong>.</p>
               <p>My work starts before the screens: research, strategy and a lot of conversations with users, PMs and engineers. Then I simplify, prototype and test until the obvious answer shows up.</p>
@@ -14960,7 +14960,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="section" id="ai">
       <div class="wrap">
         <div class="section__head reveal">
-          <h2 class="display display--l">Where AI helps, <span class="accent">and what I never delegate.</span></h2>
+          <h2 class="display display--l">Where AI helps, <span class="accent">and what I never delegate</span></h2>
         </div>
         <p class="lead aip__lead reveal">AI takes the repetitive, time-consuming work off my plate. The thinking, the conversations and the judgment stay with me.</p>
         <div class="aip">
@@ -15003,7 +15003,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="section section--raised" id="experience">
       <div class="wrap">
         <div class="section__head reveal">
-          <h2 class="display display--l">Where I've <span class="accent">done it.</span></h2>
+          <h2 class="display display--l">Where I've <span class="accent">done it</span></h2>
         </div>
         <ul class="xp">
           <li class="xp__row reveal">
@@ -15138,7 +15138,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="section tools8" id="tools">
       <div class="wrap">
         <div class="section__head reveal">
-          <h2 class="display display--l">Everyday <span class="accent">tools.</span></h2>
+          <h2 class="display display--l">Everyday <span class="accent">tools</span></h2>
         </div>
         <p class="tools8__cap reveal"><span>What I use each one for:</span></p>
         <ul class="tools8__grid reveal">
@@ -15293,7 +15293,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   <section class="ct7" id="contacto">
     <div class="wrap">
-      <h2 class="ct7__title reveal">Let&rsquo;s talk.</h2>
+      <h2 class="ct7__title reveal">Let&rsquo;s talk</h2>
       <a class="ct7__mail reveal" href="mailto:lalapicoroso@gmail.com">lalapicoroso@gmail.com</a>
     </div>
   </section>
@@ -15471,7 +15471,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
 <section class="cs-section ed-section" id="immersion"><div class="cs-wrap">
 <p class="ed-label">Immersion</p>
-<h2 class="ed-h2">What the immersion <mark class="hl">found.</mark></h2>
+<h2 class="ed-h2">What the immersion <mark class="hl">found</mark></h2>
 <div class="ed-lead"><p>The immersion phase pointed to merchants valuing better margin and cash flow more than collecting rewards. Four findings shaped what the design had to answer.</p></div>
 <ol class="ed-band__list ed-band__list--plain">
 <li><b><span>Value, not points</span></b><span>The core finding on the board: the value for a merchant is not adding rewards, it is improving their business without adding tasks or fragmenting the experience.</span></li>
@@ -15493,7 +15493,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 </div></section>
 <section class="cs-section ed-section" id="problem"><div class="cs-wrap">
 <p class="ed-label">Starting point</p>
-<h2 class="ed-h2">The starting idea: <mark class="hl">business value, not points.</mark></h2>
+<h2 class="ed-h2">The starting idea: <mark class="hl">business value, not points</mark></h2>
 <div class="ed-lead"><p>From there I designed for: <mark class="hl">passive during the sale</mark>, simple to understand, and clear about progress.</p></div>
 </div></section>
 
@@ -15556,7 +15556,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 </style>
 <section class="cs-section cs-section--tint ed-section" id="design"><div class="cs-wrap">
 <p class="ed-label">Design</p>
-<h2 class="ed-h2">Three decisions that shaped <mark class="hl">the experience.</mark></h2>
+<h2 class="ed-h2">Three decisions that shaped <mark class="hl">the experience</mark></h2>
 <div class="ed-sub-block ed-sub-block--first"><h3 class="ed-h4 ed-h4--big ed-h4--num">1. Show progress, not points</h3>
 <div class="ed-lead"><p>The merchant sees what they have processed this month and how close they are to the next level, with the next benefits one tap away. Nothing to redeem or convert.</p></div></div>
 <div class="ed-sub-block"><h3 class="ed-h4 ed-h4--big ed-h4--num">2. Explore two layouts</h3>
@@ -15600,7 +15600,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 </div></section>
 <section class="ed-band" id="outcomes"><div class="cs-wrap">
 <p class="ed-label">Output</p>
-<h2 class="ed-h2">What I designed and built.</h2>
+<h2 class="ed-h2">What I designed and built</h2>
 <h3 class="ed-h4 ed-h4--big">Final designs</h3>
 <div class="ed-lead"><p>The progress, level and level-up screens for the mobile app.</p></div>
 <figure class="ed-stage ed-stage--flush" style="padding:32px 32px 0;background:#e9e5f7"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start"><img src="./6-clip-s1.webp" alt="Start of the month: the path to the first level" style="width:100%;border-radius:8px!important;border:2px solid #14141f"><img src="./7-clip-s2.webp" alt="Mid-month: progress toward Gold" style="width:100%;border-radius:8px!important;border:2px solid #14141f"><img src="./8-clip-s3.webp" alt="Gold reached: the screen takes the new level color" style="width:100%;border-radius:8px!important;border:2px solid #14141f"></div></figure>
@@ -15744,7 +15744,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">POC \xB7 Fintech \xB7 Agent for term deposits</p>
-        <h1 class="ed-title">Term deposits, <span class="accent">with an agent that does the math.</span></h1>
+        <h1 class="ed-title">Term deposits, <span class="accent">with an agent that does the math</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">A proof of concept for one of Argentina\u2019s largest banks. Instead of asking people to work out on their own how much money they can set aside and for how long, <mark class="hl">an agent suggests it and the person decides</mark>.</p>
@@ -15781,7 +15781,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Problem</p>
-        <h2 class="ed-h2">Many people keep their savings <span class="accent">outside the bank.</span></h2>
+        <h2 class="ed-h2">Many people keep their savings <span class="accent">outside the bank</span></h2>
         <div class="ed-lead">
           <p>A term deposit is simple on paper: you leave money in the bank for a fixed time and get it back with interest you know in advance. Still, many people prefer to keep their savings elsewhere, and in digital banking it competes at a disadvantage against more agile options, like money market funds or interest-bearing accounts.</p>
           <p>There was no research, so I started by writing down hypotheses that could later be tested and proven wrong.</p>
@@ -15798,7 +15798,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="exploration">
       <div class="cs-wrap">
         <p class="ed-label">First exploration</p>
-        <h2 class="ed-h2">A guided flow to decide before committing.</h2>
+        <h2 class="ed-h2">A guided flow to decide before committing</h2>
         <div class="ed-lead"><p>My first idea wasn\u2019t to sell term deposits better, but to solve the moment before: helping people recognize what part of their money they can set aside <mark class="hl">without feeling they lose control</mark>.</p></div>
         <ol class="ed-learn ed-steps">
           <li><b><i>01</i> <span>Your amount first, then your time</span></b><span>How much you set aside and what stays available, before any rates.</span></li>
@@ -15814,7 +15814,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="pivot">
       <div class="cs-wrap">
         <p class="ed-label">The pivot</p>
-        <h2 class="ed-h2">We chose an agent, <span class="accent">to make the decision easier.</span></h2>
+        <h2 class="ed-h2">We chose an agent, <span class="accent">to make the decision easier</span></h2>
         <div class="ed-lead"><p>Instead of the person doing the math, the app does it: it looks at income and expenses, spots idle money and suggests how much to set aside and for how long. The person still decides. The design challenge stopped being the form and became trust.</p></div>
         <div class="ed-methods">
           <div><p class="ed-methods__n">Findability</p><span class="ed-methods__big">No need to look for it: the suggestion shows up on the home screen, when it matters.</span></div>
@@ -15828,7 +15828,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="decisions">
       <div class="cs-wrap">
         <p class="ed-label">Decisions</p>
-        <h2 class="ed-h2">Who decides, and when.</h2>
+        <h2 class="ed-h2">Who decides, and when</h2>
 
         <div class="ed-sub-block ed-sub-block--first">
           <h3 class="ed-h4 ed-h4--big ed-h4--num">1. A ladder of trust</h3>
@@ -15859,7 +15859,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="states">
       <div class="cs-wrap">
         <p class="ed-label">States and edge cases</p>
-        <h2 class="ed-h2">Every state, <span class="accent">mapped before the screens.</span></h2>
+        <h2 class="ed-h2">Every state, <span class="accent">mapped before the screens</span></h2>
         <div class="ed-lead"><p>An agent that moves money can\u2019t have gaps. Before designing the UI, I mapped every state: what triggers it, which rules it checks, what it does at each trust level, what the person decides, and what happens at maturity. Colors follow the system rule: <mark class="hl">teal is the agent, yellow is the person</mark>.</p></div>
 
         <div class="sm" role="img" aria-label="State map of the agentic term deposit">
@@ -15917,7 +15917,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="agent-decides">
       <div class="cs-wrap">
         <p class="ed-label">How the agent decides</p>
-        <h2 class="ed-h2">The model talks, <span class="accent">the bank owns the numbers.</span></h2>
+        <h2 class="ed-h2">The model talks, <span class="accent">the bank owns the numbers</span></h2>
         <div class="ed-lead">
           <p>The agent works from real signals: balances, income patterns, and how long money sits idle. It only acts within strict rules: it never touches the reserve the person sets, and every suggestion stays inside limits the bank controls.</p>
           <p>The model handles language: understanding what the person asks and explaining suggestions in plain words. <mark class="hl">It never writes a number.</mark> Balances, rates, interest and dates always come from the bank\u2019s systems, not the model.</p>
@@ -15938,7 +15938,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="design-system">
       <div class="cs-wrap">
         <p class="ed-label">Design system</p>
-        <h2 class="ed-h2">A module with its own identity.</h2>
+        <h2 class="ed-h2">A module with its own identity</h2>
         <div class="ed-lead"><p>It lives inside the bank\u2019s app, which keeps its navigation, but the module allows itself to feel more like a wallet than a traditional bank: lightly tinted surfaces, a dark glowing block for what matters, violet for action and aqua for the agent. I tried several combinations on the same screens before settling the palette.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_plazo_fijo_ds_color_default}" alt="The palette and the money bar, where each segment has its label underneath" loading="lazy"></figure>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_plazo_fijo_ds_components_default}" alt="Components: buttons, chips, selection, amount stepper, list rows and notices" loading="lazy"></figure>
@@ -15948,7 +15948,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">All 15 screens, clickable, with the numbers updating live. It\u2019s in Spanish, like the app.</p>
         <div class="cs-proto" data-proto="plazo-fijo/prototipo"></div>
         <p class="cs-proto__open"><a href="#" data-proto-open="plazo-fijo/prototipo" target="_blank" rel="noopener">Open the prototype full screen \u2197</a></p>
@@ -15958,7 +15958,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="whatsapp">
       <div class="cs-wrap">
         <p class="ed-label">Another channel</p>
-        <h2 class="ed-h2">The same agent, <span class="accent">on WhatsApp.</span></h2>
+        <h2 class="ed-h2">The same agent, <span class="accent">on WhatsApp</span></h2>
         <div class="ed-lead"><p>Then I took it to the channel many people already use to talk to their bank. Same flows, same rules, shared with the app. But WhatsApp takes away custom color, type and layout, allows three buttons of 20 characters, and keeps old messages tappable for days. <mark class="hl">Each of those limits forced a design decision</mark>.</p></div>
         <figure class="ed-shot ed-shot--bare ed-shot--strip"><img src="${assets_plazo_fijo_whatsapp_setup_v2_default}" alt="On WhatsApp: choosing how much help you want in a native list, the proposal with its image card, the review, and the confirmation with Face ID in the bank's app" loading="lazy"></figure>
         <div class="ed-methods">
@@ -15979,7 +15979,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">How I\u2019d validate it</p>
-        <h2 class="ed-h2">A proof of concept, <span class="accent">ready to test.</span></h2>
+        <h2 class="ed-h2">A proof of concept, <span class="accent">ready to test</span></h2>
         <p class="ed-band__intro">Nothing was shipped or measured yet. This is how I would validate it.</p>
         <ol class="ed-band__list ed-band__list--plain">
           <li><b><span>1. Concept test</span></b><span>Can users explain back what the agent is and isn\u2019t? Success looks like users describing it accurately, unaided.</span></li>
@@ -16008,7 +16008,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">AI \xB7 Assistant for business communication</p>
-        <h1 class="ed-title">Dialpad: designing <span class="accent">trustworthy AI</span> experiences.</h1>
+        <h1 class="ed-title">Dialpad: designing <span class="accent">trustworthy AI</span> experiences</h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">I designed how AI shows up across Dialpad calls \u2014 real-time transcript, call purpose and AI summary \u2014 on desktop, iPad and mobile. The goal: help people <mark class="hl">stay present in the conversation</mark> and walk away with everything they need.</p>
@@ -16038,7 +16038,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">Every business conversation demands <span class="accent">constant attention.</span></h2>
+        <h2 class="ed-h2">Every business conversation demands <span class="accent">constant attention</span></h2>
         <div class="ed-lead"><p>Users need to listen carefully, take notes, capture action items, remember decisions, understand customer sentiment and prepare follow-ups, all while staying present in the conversation. The problem wasn't building AI. It was <mark class="hl">knowing when to use it and when to stay silent</mark>.</p></div>
         <div class="ed-goals">
           <div>
@@ -16066,7 +16066,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section ed-section--rule" id="research">
       <div class="cs-wrap">
         <p class="ed-label">Research &amp; Discovery</p>
-        <h2 class="ed-h2">What I learned <span class="accent">before designing.</span></h2>
+        <h2 class="ed-h2">What I learned <span class="accent">before designing</span></h2>
         <div class="ed-lead">
           <p>Instead of jumping into screens, I started by defining the question the feature had to answer: is this a tool that helps agents <mark class="hl">handle a conversation in real time</mark>, or one that helps managers understand what's happening across the team? Everything that follows comes from these questions.</p>
           <p>To get there, I ran research across four fronts: I interviewed <strong>8 users</strong> (agents and managers at contact centers) to understand their pain points and needs, spoke with stakeholders to align on the business goal, benchmarked similar products, and ran early tests to gather user feedback before committing to a direction.</p>
@@ -16083,7 +16083,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="journey">
       <div class="cs-wrap">
         <p class="ed-label">User journey</p>
-        <h2 class="ed-h2">AI across the communication journey.</h2>
+        <h2 class="ed-h2">AI across the communication journey</h2>
         <ol class="ed-journey">
           <li><span class="ed-journey__tag">Before call</span>
             <div><b>Awaiting call</b><span>System ready and listening for an incoming or outgoing call to begin.</span></div></li>
@@ -16103,7 +16103,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <article class="ed-dive">
           <p class="ed-label">Design deep dive \xB7 01</p>
-          <h2 class="ed-h2">Real-time transcript.</h2>
+          <h2 class="ed-h2">Real-time transcript</h2>
           <div class="ed-dive__grid">
             <dl class="ed-gcd">
               <div><dt>Goal</dt><dd>Help users stay engaged by letting AI capture conversations in real time.</dd></div>
@@ -16117,7 +16117,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
         <article class="ed-dive">
           <p class="ed-label">Design deep dive \xB7 02</p>
-          <h2 class="ed-h2">Call purpose.</h2>
+          <h2 class="ed-h2">Call purpose</h2>
           <div class="ed-dive__grid">
             <dl class="ed-gcd">
               <div><dt>Goal</dt><dd>Help users quickly understand why a conversation took place without reading the full transcript.</dd></div>
@@ -16131,7 +16131,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
         <article class="ed-dive">
           <p class="ed-label">Design deep dive \xB7 03</p>
-          <h2 class="ed-h2">AI summary.</h2>
+          <h2 class="ed-h2">AI summary</h2>
           <div class="ed-dive__grid">
             <dl class="ed-gcd">
               <div><dt>Goal</dt><dd>Provide an actionable recap that helps users understand what happened during the conversation without reading the entire transcript.</dd></div>
@@ -16147,7 +16147,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section ed-section--rule" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">From the call pill to the AI recap.</p>
         <figure class="ed-stage ed-stage--pill" role="img" aria-label="Animated call pill: generate an AI recap, choose its length, and the recap opens with summary, call purposes, action items and follow-up">
           <div class="cp" data-state="1" aria-hidden="true">
@@ -16183,7 +16183,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="principles">
       <div class="cs-wrap">
         <p class="ed-label">Principles</p>
-        <h2 class="ed-h2">An assistant that <span class="accent">shows its work.</span></h2>
+        <h2 class="ed-h2">An assistant that <span class="accent">shows its work</span></h2>
         <p class="ed-band__intro">What guided every design decision.</p>
         <ol class="ed-band__list">
           <li><b><i>01</i> <span>AI should explain itself</span></b><span>Users need confidence.</span></li>
@@ -16198,7 +16198,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="results">
       <div class="cs-wrap">
         <p class="ed-label">Impact</p>
-        <h2 class="ed-h2">What <span class="accent">changed.</span></h2>
+        <h2 class="ed-h2">What <span class="accent">changed</span></h2>
         <div class="stats ed-stats"><div class="stat"><span class="stat__num display">100K+</span><p>users with real-time transcription and AI summary, across web and mobile.</p></div></div>
         <div class="ed-after">
           <h3 class="ed-h4">After launch</h3>
@@ -16210,7 +16210,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section ed-section--rule" id="learnings">
       <div class="cs-wrap">
         <p class="ed-label">Key learnings</p>
-        <h2 class="ed-h2">What I took away.</h2>
+        <h2 class="ed-h2">What I took away</h2>
         <ol class="ed-learn">
           <li><b><i>01</i> <span>Start with the question, not the screens.</span></b><span>Deciding whether this was a tool for agents in the moment or for managers afterwards set the direction for everything else.</span></li>
           <li><b><i>02</i> <span>One transcript, two audiences.</span></b><span>The same data serves different needs: agents need focus, managers need visibility. The third column came from designing for both.</span></li>
@@ -16237,7 +16237,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">Marketplace \xB7 Home services in Paraguay</p>
-        <h1 class="ed-title">Yuda: <span class="accent">building trust</span> in home services.</h1>
+        <h1 class="ed-title">Yuda: <span class="accent">building trust</span> in home services</h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">As Senior Product Designer, I designed Yuda end to end: an app for people who need a plumber, an electrician or a cleaner, an app for <mark class="hl">the professionals who do the work</mark>, and the design system behind both.</p>
@@ -16267,7 +16267,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">In Paraguay, finding a reliable professional ran on <span class="accent">word of mouth.</span></h2>
+        <h2 class="ed-h2">In Paraguay, finding a reliable professional ran on <span class="accent">word of mouth</span></h2>
         <div class="ed-lead"><p>Hiring home services was mostly informal: people relied on word of mouth, Facebook groups or local contacts. The result was uncertainty, lack of trust and inefficiency, for users and for professionals alike. The question: <mark class="hl">how do we design trust into a marketplace from scratch?</mark></p></div>
         <div class="ed-goals">
           <div>
@@ -16294,14 +16294,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="research">
       <div class="cs-wrap">
         <p class="ed-label">Research &amp; Discovery</p>
-        <h2 class="ed-h2">Different types of users, <span class="accent">the same lack of trust.</span></h2>
+        <h2 class="ed-h2">Different types of users, <span class="accent">the same lack of trust</span></h2>
         <div class="ed-lead"><p>We started by understanding both sides of the marketplace in Asunci\xF3n, then validated our hypotheses with usability tests on the professional app.</p></div>
         <div class="ed-methods ed-methods--2">
           <div><p class="ed-methods__n">Users</p><span class="ed-methods__big">Hard to find trustworthy professionals. <strong>Unclear pricing and communication</strong>, and no reviews or quality indicators.</span></div>
           <div><p class="ed-methods__n">Professionals</p><span class="ed-methods__big">Few digital channels to find new clients, <strong>no clear way to manage payments or reviews</strong>, and a hard time showcasing their credibility.</span></div>
         </div>
         <div class="ed-valid">
-          <h3 class="ed-h2 ed-h2--s">Validation process.</h3>
+          <h3 class="ed-h2 ed-h2--s">Validation process</h3>
           <div class="ed-valid__grid">
             <div class="ed-valid__counts">
               <p><b>6 service professionals</b> interviewed in Asunci\xF3n, Paraguay.</p>
@@ -16321,11 +16321,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="design">
       <div class="cs-wrap">
         <p class="ed-label">Design process</p>
-        <h2 class="ed-h2">Two apps, one platform.</h2>
+        <h2 class="ed-h2">Two apps, one platform</h2>
         <div class="ed-lead"><p>One side finds and books help; the other manages the work. Both share the same visual language and the same rules.</p></div>
 
         <div class="ed-sub-block">
-          <h2 class="ed-h2">Decisions that shaped the product.</h2>
+          <h2 class="ed-h2">Decisions that shaped the product</h2>
           <div class="ed-lead"><p>Users had little context to compare professionals, and <mark class="hl">struggled to trust who they were letting into their home</mark>. I prioritized transparency through verified badges, review summaries and flexible booking options.</p></div>
           <ul class="ed-list ed-list--3">
             <li><b>Trust before action</b><span>Verified badges and review summaries before booking.</span></li>
@@ -16336,7 +16336,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         <figure class="ed-strip"><div class="ed-strip__scroll"><img src="${assets_yuda_user_app_default}" alt="Six screens of the user app: explore services, create a request, a list of electricians, a professional's profile, reviews and picking a day" loading="lazy"></div><figcaption>The user app: explore, compare, check ratings and book.</figcaption></figure>
 
         <div class="ed-sub-block">
-          <h2 class="ed-h2">Put urgent jobs first for professionals.</h2>
+          <h2 class="ed-h2">Put urgent jobs first for professionals</h2>
           <div class="ed-lead"><p>Professionals had to act fast on new requests while managing ongoing jobs, a context-switching problem that <mark class="hl">hurt response rates</mark>. I designed a dashboard that surfaces urgent actions first, with a streamlined quoting flow and visit scheduling.</p></div>
         </div>
         <figure class="ed-strip"><div class="ed-strip__scroll"><img src="${assets_yuda_pro_app_default}" alt="Six screens of the professional app: upcoming jobs, choosing to visit or quote, sending a quote, visit details, profile and a job request" loading="lazy"></div><figcaption>The professional app: jobs, quotes and visit details.</figcaption></figure>
@@ -16346,18 +16346,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         <section class="cs-section ed-section ed-section--rule" id="system">
       <div class="cs-wrap">
         <p class="ed-label">Design process</p>
-        <h2 class="ed-h2">The system behind both apps.</h2>
+        <h2 class="ed-h2">The system behind both apps</h2>
         <div class="ed-lead"><p>With two apps and a small team, inconsistency was a real risk. I built Yuda's design system from scratch in Figma (<mark class="hl">color tokens, typography, components and interaction rules</mark>), documented and ready for engineering.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_yuda_design_system_default}" alt="Yuda's design system in Figma: typography, color scales and components" loading="lazy"></figure>
 
         <div class="ed-sub-block yd">
           <p class="ed-eyebrow">Proposed refinement · V 1.0 baseline</p>
-          <h3 class="ed-h4">A shared system for two apps.</h3>
+          <h3 class="ed-h4">A shared system for two apps</h3>
           <div class="ed-lead"><p>A proposed refinement of Yuda's shared mobile system: fewer status tones, clearer actions, and more readable feedback.</p></div>
 
           <div class="yd-block">
             <p class="ed-eyebrow">01 / Status &amp; color</p>
-            <h3 class="ed-h4">Ten labels. Five tones.</h3>
+            <h3 class="ed-h4">Ten labels. Five tones</h3>
             <div class="ed-lead"><p>Keep every workflow label. Give statuses that need a similar response the same color treatment, and let the label carry the exact meaning.</p></div>
 
             <div class="yd-panels">
@@ -16400,7 +16400,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
           <div class="yd-block">
             <p class="ed-eyebrow">02 / Contrast</p>
-            <h3 class="ed-h4">Make feedback readable.</h3>
+            <h3 class="ed-h4">Make feedback readable</h3>
             <div class="ed-lead"><p>Three text and background pairs fall below the 4.5:1 WCAG AA target for normal text. The proposal corrects those pairs without changing the message or its meaning.</p></div>
 
             <div class="yd-cards">
@@ -16431,7 +16431,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
           <div class="yd-block">
             <p class="ed-eyebrow">03 / Action hierarchy</p>
-            <h3 class="ed-h4">Pressed, not replaced.</h3>
+            <h3 class="ed-h4">Pressed, not replaced</h3>
             <div class="ed-lead"><p>Keep the pill shape and preserve the action's visual identity on press. Use primary, secondary, and tertiary for emphasis; use inverse for the surface and destructive for intent.</p></div>
 
             <div class="yd-panels">
@@ -16475,7 +16475,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
           <div class="yd-block">
             <p class="ed-eyebrow">04 / In product</p>
-            <h3 class="ed-h4">One system, two contexts.</h3>
+            <h3 class="ed-h4">One system, two contexts</h3>
             <div class="ed-lead"><p>The customer experience keeps the established blue and pill-shaped actions. The proposed professional example shows the shared status tones in a working queue.</p></div>
 
             <div class="yd-phones">
@@ -16496,7 +16496,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
           <div class="yd-close">
             <p class="yd-close__tag">System direction <span>/ proposed</span></p>
-            <h3 class="yd-close__title">Keep what works. Clarify the rest.</h3>
+            <h3 class="yd-close__title">Keep what works. Clarify the rest</h3>
             <div class="ed-lead"><p>The refinement preserves Yuda's brand and component geometry while tightening the rules for status, actions, and feedback.</p></div>
             <div class="yd-close__cards">
               <div class="yd-close__card"><p class="yd-close__label">Keep</p><b>The foundations</b><span>DM Sans, the blue brand, the spacing scale, and the pill silhouette all stay.</span></div>
@@ -16512,7 +16512,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section ed-section--rule" id="testing">
       <div class="cs-wrap">
         <p class="ed-label">After design</p>
-        <h2 class="ed-h2">Test early, <span class="accent">and locally.</span></h2>
+        <h2 class="ed-h2">Test early, <span class="accent">and locally</span></h2>
         <div class="ed-lead"><p>After the first design stages we tested the professional app with real users. We also looked for technology barriers during onboarding and profile setup.</p></div>
         <dl class="ed-testmeta">
           <div><dt>What we tested</dt><dd>1. Creating a quote<br>2. Adding a service to the profile<br>3. Exploring the Jobs section</dd></div>
@@ -16544,7 +16544,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section ed-section--rule" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">User app: the hiring flow, simplified.</p>
         <figure class="ed-stage ed-stage--video ed-stage--phone"><video autoplay muted loop playsinline preload="metadata" poster="${assets_yuda_video_user_flow_poster_default}" aria-label="User app walkthrough: explore services, pick a specific professional, check their profile, create a request and send it"><source src="https://lalapicoroso.com/assets/yuda/video/user-flow.mp4" type="video/mp4"></video></figure>
         <p class="ed-sub ed-sub--next">Professional app: from a new job to a visit request.</p>
@@ -16555,7 +16555,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">Outcomes</p>
-        <h2 class="ed-h2">What changed, <span class="accent">and what I learned.</span></h2>
+        <h2 class="ed-h2">What changed, <span class="accent">and what I learned</span></h2>
         <p class="ed-band__intro">Working directly with users in Paraguay helped me design not just an app, but a system of trust and opportunity for both sides.</p>
         <div class="ed-band__cols">
           <ol class="ed-band__list ed-band__list--plain">
@@ -16575,7 +16575,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="next-steps">
       <div class="cs-wrap">
         <p class="ed-label">Next steps</p>
-        <h2 class="ed-h2">What comes next.</h2>
+        <h2 class="ed-h2">What comes next</h2>
         <ol class="ed-learn">
           <li><b><i>01</i> <span>Measure activation after launch.</span></b><span>How many registered professionals get to their first job, and how fast.</span></li>
           <li><b><i>02</i> <span>Iterate on quoting.</span></b><span>Give professionals the job details they need to quote accurately, and test again.</span></li>
@@ -16601,7 +16601,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">B2B SaaS \xB7 Match-day ops for soccer facilities</p>
-        <h1 class="ed-title">Plei: running match day <span class="accent">from one screen.</span></h1>
+        <h1 class="ed-title">Plei: running match day <span class="accent">from one screen</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">As Senior Product Designer, I designed Plei's Facilities Dashboard end to end: a web tool for soccer facilities to manage games, player check-ins, field occupancy and daily operations <mark class="hl">in real time</mark>.</p>
@@ -16627,7 +16627,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">Facilities were running match day on <span class="accent">spreadsheets, WhatsApp and memory.</span></h2>
+        <h2 class="ed-h2">Facilities were running match day on <span class="accent">spreadsheets, WhatsApp and memory</span></h2>
         <div class="ed-lead">
           <p>Operating a soccer facility is chaotic: multiple games at once, walk-ins mixed with pre-booked players, manual check-ins and last-minute changes.</p>
           <p>Most of it ran on spreadsheets, WhatsApp, paper lists and verbal coordination. The result: <mark class="hl">operational friction, errors and stress</mark> during peak hours.</p>
@@ -16657,7 +16657,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="research">
       <div class="cs-wrap">
         <p class="ed-label">Research &amp; Discovery</p>
-        <h2 class="ed-h2">What the facilities managers <span class="accent">told us.</span></h2>
+        <h2 class="ed-h2">What the facilities managers <span class="accent">told us</span></h2>
         <div class="ed-lead"><p>I conducted interviews with operations and facilities for a contextual understanding of how a match day actually works.</p></div>
         <div class="ed-methods">
           <div><p class="ed-methods__n">01</p><b>No single source of truth</b><span>Ongoing games lived in mail, WhatsApp and printed spreadsheets.</span></div>
@@ -16666,14 +16666,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           <div><p class="ed-methods__n">04</p><b>Memory as a tool</b><span>Heavy reliance on verbal communication and memory.</span></div>
         </div>
         <div class="ed-valid">
-          <h3 class="ed-h2 ed-h2--s">Who I designed for, and what got in the way.</h3>
+          <h3 class="ed-h2 ed-h2--s">Who I designed for, and what got in the way</h3>
           <div class="ed-methods ed-methods--2">
             <div><p class="ed-methods__n">Users</p><span class="ed-methods__big">Facility managers and front-desk staff: <strong>non-technical users with limited time to learn a tool.</strong></span></div>
             <div><p class="ed-methods__n">Constraints</p><span class="ed-methods__big">A high-pressure, real-time environment where <strong>errors have immediate real-world impact.</strong></span></div>
           </div>
         </div>
         <div class="ed-valid">
-          <h3 class="ed-h2 ed-h2--s">Decisions that shaped the dashboard.</h3>
+          <h3 class="ed-h2 ed-h2--s">Decisions that shaped the dashboard</h3>
           <div class="ed-lead"><p>There were many possible features, and users with no time to learn a new tool. We used a MoSCoW matrix to prioritize. After building it, <mark class="hl">cancellations and player check-in moved up in priority</mark>, which left us with five core flows: selecting a facility or field, requesting and undoing cancellations, field occupancy and player check-in.</p></div>
           <figure class="ed-shot ed-shot--bare"><img src="${assets_plei_moscow_default}" alt="MoSCoW matrix: must have, should have, could have and won't have" loading="lazy"><figcaption>The initial MoSCoW matrix. Cancellations and check-in later became core flows.</figcaption></figure>
         </div>
@@ -16683,7 +16683,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="process">
       <div class="cs-wrap">
         <p class="ed-label">The process</p>
-        <h2 class="ed-h2">How I worked.</h2>
+        <h2 class="ed-h2">How I worked</h2>
         <ol class="ed-learn ed-steps">
           <li><b><i>01</i> <span>Discover and define</span></b><span>Interviews, match-day workflows, and a team workshop to define core flows.</span></li>
           <li><b><i>02</i> <span>Develop</span></b><span>Wireframes, interaction models, visual hierarchy, hi-fi design.</span></li>
@@ -16696,7 +16696,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="design">
       <div class="cs-wrap">
         <p class="ed-label">Design</p>
-        <h2 class="ed-h2">One dashboard for games, players and fields.</h2>
+        <h2 class="ed-h2">One dashboard for games, players and fields</h2>
         <div class="ed-lead"><p>Designed for speed and clarity: the goal was to <mark class="hl">reduce thinking</mark>, not add features.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_plei_desktop_screens_default}" alt="Dashboard screens: games list, facility and field selection, filters and cancellation" loading="lazy"></figure>
 
@@ -16726,7 +16726,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">Match day, from picking a facility to requesting a cancellation.</p>
         <figure class="ed-stage ed-stage--video"><video autoplay muted loop playsinline preload="metadata" poster="${assets_plei_video_plei_flow_poster_default}" aria-label="Dashboard walkthrough: choose a facility, browse fields and filters, select a pending game, request its cancellation with a reason and see it marked as pending cancellation"><source src="https://lalapicoroso.com/assets/plei/video/plei-flow.mp4" type="video/mp4"></video></figure>
       </div>
@@ -16735,7 +16735,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">Outcomes</p>
-        <h2 class="ed-h2">What changed, <span class="accent">and what I learned.</span></h2>
+        <h2 class="ed-h2">What changed, <span class="accent">and what I learned</span></h2>
         <p class="ed-band__intro">We didn't have precise metrics by the time the project wrapped up, but the qualitative signals were clear.</p>
         <div class="ed-band__cols">
           <ol class="ed-band__list ed-band__list--plain">
@@ -16770,7 +16770,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">Fintech \xB7 Car loan self-service in Mexico</p>
-        <h1 class="ed-title">Kavak Capital: manage your car loan <span class="accent">without calling.</span></h1>
+        <h1 class="ed-title">Kavak Capital: manage your car loan <span class="accent">without calling</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">I designed a new post-sales section in the Kavak app, so people with a car loan could check their payment plan, change their debit account and find their insurance policy <mark class="hl">on their own</mark>, instead of calling the Contact Center.</p>
@@ -16800,7 +16800,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">Over 2,000 calls a month were about <span class="accent">post-sales payments.</span></h2>
+        <h2 class="ed-h2">Over 2,000 calls a month were about <span class="accent">post-sales payments</span></h2>
         <div class="ed-lead">
           <p>Kavak is a Mexican online marketplace for used cars: in July 2022, the second most valuable unicorn in Latin America. More than 50% of its sales include financing through Kavak Capital.</p>
           <p>By May 2022, the Contact Center was receiving <strong>over 2,000 calls a month</strong> about post-sales payment issues: <mark class="hl">a huge cost in money, people and time</mark>. Operations turned to the New Products Squad, where I was the principal UX Designer.</p>
@@ -16830,7 +16830,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="research">
       <div class="cs-wrap">
         <p class="ed-label">Research &amp; Discovery</p>
-        <h2 class="ed-h2">Getting the team <span class="accent">on the same page.</span></h2>
+        <h2 class="ed-h2">Getting the team <span class="accent">on the same page</span></h2>
         <ol class="ed-learn ed-steps">
           <li><b><i>01</i> <span>Listen to the calls</span></b><span>To understand our users' primary pain points, my first step was listening to recorded Contact Center calls.</span></li>
           <li><b><i>02</i> <span>Look around</span></b><span>I analyzed direct and indirect competitors and how they handle information about credits, loans, bank statements, payments and reported issues.</span></li>
@@ -16838,7 +16838,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           <li><b><i>04</i> <span>Test with real users</span></b><span>I went to Mexico City to interview real users and test the new section with them.</span></li>
         </ol>
         <div class="ed-valid">
-          <h3 class="ed-h2 ed-h2--s">What the users told us.</h3>
+          <h3 class="ed-h2 ed-h2--s">What the users told us</h3>
           <div class="ed-lead"><p><strong>16 interviews and usability tests</strong> in CDMX with active credit users who had recently contacted customer care.</p></div>
           <div class="ed-results ed-results--4">
             <div class="ed-result"><span class="ed-result__num display" data-count="100" data-suffix="%">100%</span><p class="ed-result__what">understood the section was there to help them manage their payments.</p></div>
@@ -16853,7 +16853,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="design">
       <div class="cs-wrap">
         <p class="ed-label">Design</p>
-        <h2 class="ed-h2">Three decisions that shaped the section.</h2>
+        <h2 class="ed-h2">Three decisions that shaped the section</h2>
 
         <div class="ed-sub-block ed-sub-block--first">
           <h3 class="ed-h4 ed-h4--big ed-h4--num">1. Sketch in the open</h3>
@@ -16876,7 +16876,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section ed-section--rule" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">The new section: payment plan, insurance, warranty, accounts and Kavak score.</p>
         <figure class="ed-stage ed-stage--video ed-stage--phone"><video autoplay muted loop playsinline preload="metadata" poster="${assets_kavak_video_kavak_flow_poster_default}" aria-label="Walkthrough of the new post-sales section: from the Finances home to the payment plan, its breakdown, insurance, warranty, accounts and Kavak score"><source src="https://lalapicoroso.com/assets/kavak/video/kavak-flow.mp4" type="video/mp4"></video></figure>
       </div>
@@ -16885,7 +16885,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">Outcomes</p>
-        <h2 class="ed-h2">What changed, <span class="accent">and what I learned.</span></h2>
+        <h2 class="ed-h2">What changed, <span class="accent">and what I learned</span></h2>
         <p class="ed-band__intro">After launch \xB7 September 2022:</p>
         <ol class="ed-band__list ed-band__list--plain">
           <li><b><span>Positive first signals</span></b><span>An uptick in NPS and favorable feedback in Hotjar surveys.</span></li>
@@ -16912,7 +16912,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">Work in progress \xB7 Pet health \xB7 Mobile app</p>
-        <h1 class="ed-title">Panda: a pet\u2019s whole care, <span class="accent">in one place.</span></h1>
+        <h1 class="ed-title">Panda: a pet\u2019s whole care, <span class="accent">in one place</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">I\u2019m redesigning the app of Panda Cl\xEDnica Veterinaria, a network of veterinary clinics in Buenos Aires open since 1994, with several locations and 24-hour emergency care. A new look and feel built from its brand, a design system and <mark class="hl">every flow a pet owner needs</mark>, from signing up to getting to the ER.</p>
@@ -16938,7 +16938,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">Everything a pet needs, <span class="accent">scattered across calls and chats.</span></h2>
+        <h2 class="ed-h2">Everything a pet needs, <span class="accent">scattered across calls and chats</span></h2>
         <div class="ed-lead">
           <p>Panda has locations across the city, 24-hour emergency care, specialists from surgery to exotic animals, and a health plan for pets. For an owner, all of that lives in different places today: each location\u2019s phone number, WhatsApp, emails with lab results and a paper vaccination booklet.</p>
           <p>There was already a first prototype, with standalone screens and two roles in the same app. The ask was a full redesign: <mark class="hl">a pet\u2019s care shouldn\u2019t depend on remembering dates or finding the right phone number</mark>.</p>
@@ -16968,7 +16968,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="process">
       <div class="cs-wrap">
         <p class="ed-label">The process</p>
-        <h2 class="ed-h2">Where the project stands.</h2>
+        <h2 class="ed-h2">Where the project stands</h2>
         <div class="ed-lead"><p>It\u2019s a redesign without its own research yet, so the decisions below are <mark class="hl">hypotheses to validate</mark> with pet owners and the clinic\u2019s team.</p><p>The first prototype mixed the owner app with the vet team\u2019s. We decided to focus on owners only, to get to complete flows, and to leave the team view for a later stage.</p></div>
         <ol class="ed-learn ed-steps">
           <li><b><i>01</i> <span>Audit what existed</span></b><span>Eleven screens, two roles and no complete flow.</span></li>
@@ -16983,7 +16983,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="design-system">
       <div class="cs-wrap">
         <p class="ed-label">Design system</p>
-        <h2 class="ed-h2">A system for caring without rushing.</h2>
+        <h2 class="ed-h2">A system for caring without rushing</h2>
         <div class="ed-lead"><p>The colors come from the logo: forest green and sage. I added a lime only for what you can tap, and a coral reserved for emergencies. Young Serif for headings, because it echoes the logo\u2019s serif, and Albert Sans for the interface.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_panda_ds_color_default}" alt="The color palette: forest, sage, lime, mist, ink, coral and amber, with their uses" loading="lazy"></figure>
         <ul class="ed-list ed-list--3">
@@ -16999,7 +16999,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="decisions">
       <div class="cs-wrap">
         <p class="ed-label">Decisions</p>
-        <h2 class="ed-h2">The decisions behind the flows.</h2>
+        <h2 class="ed-h2">The decisions behind the flows</h2>
 
         <div class="ed-sub-block ed-sub-block--first">
           <h3 class="ed-h4 ed-h4--big ed-h4--num">1. Sign-up that finds your pets</h3>
@@ -17035,7 +17035,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section ed-section" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">All 43 screens, clickable. Tap through the screen or jump to any step from the list. It\u2019s in Spanish, like the app.</p>
         <div class="cs-proto" data-proto="panda/prototipo"></div>
         <p class="cs-proto__open"><a href="#" data-proto-open="panda/prototipo" target="_blank" rel="noopener">Open the prototype full screen \u2197</a></p>
@@ -17045,7 +17045,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">What\u2019s next</p>
-        <h2 class="ed-h2">A work in progress, <span class="accent">with a lot to validate.</span></h2>
+        <h2 class="ed-h2">A work in progress, <span class="accent">with a lot to validate</span></h2>
         <p class="ed-band__intro">There are no results yet. These are the next steps and what\u2019s still open.</p>
         <div class="ed-band__cols">
           <ol class="ed-band__list ed-band__list--plain">
@@ -17077,7 +17077,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">Healthcare \xB7 On-demand staffing</p>
-        <h1 class="ed-title">ShiftMed: from download <span class="accent">to first shift.</span></h1>
+        <h1 class="ed-title">ShiftMed: from download <span class="accent">to first shift</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">As freelance Lead Product Designer, I redesigned ShiftMed\u2019s mobile app for healthcare workers: a modernized interface, a credentialing flow people could <mark class="hl">actually finish</mark>, and Instant Pay, so they could get paid for a shift the same day.</p>
@@ -17107,7 +17107,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="problem">
       <div class="cs-wrap">
         <p class="ed-label">Context &amp; Problem</p>
-        <h2 class="ed-h2">Most people who downloaded the app <span class="accent">never finished credentialing.</span></h2>
+        <h2 class="ed-h2">Most people who downloaded the app <span class="accent">never finished credentialing</span></h2>
         <div class="ed-lead">
           <p>ShiftMed is an on-demand staffing platform that connects healthcare facilities with nurses and caregivers, with a show rate above 90%. Schedulers and directors of nursing post shifts; CNAs, LPNs and RNs claim them from the app.</p>
           <p>A heuristic analysis and user research showed that a large share of the people who downloaded the app never completed credentialing, the step required before claiming a shift. An outdated look and missing features made it worse.</p>
@@ -17139,7 +17139,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="research">
       <div class="cs-wrap">
         <p class="ed-label">Research &amp; Discovery</p>
-        <h2 class="ed-h2">Listening to <span class="accent">heavy users.</span></h2>
+        <h2 class="ed-h2">Listening to <span class="accent">heavy users</span></h2>
         <div class="ed-lead"><p>I worked with heavy users and caregivers to understand their main pain points, combining a heuristic evaluation with interviews. We benchmarked gig and mobility apps (Uber, Cabify, DiDi) and similar staffing tools for how they collect documents, and wallets like Paylocity and Venmo for withdrawals. Then we tested clickable prototypes with internal users.</p></div>
         <div class="ed-methods ed-methods--2">
           <div><p class="ed-methods__n">Credentialing</p><span class="ed-methods__big">Too many documents with unclear steps. People started, got lost and <strong>didn\u2019t come back to finish</strong>.</span></div>
@@ -17151,7 +17151,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="process">
       <div class="cs-wrap">
         <p class="ed-label">The process</p>
-        <h2 class="ed-h2">How I worked.</h2>
+        <h2 class="ed-h2">How I worked</h2>
         <ol class="ed-learn ed-steps">
           <li><b><i>01</i> <span>Discovery</span></b><span>Heuristic evaluation, interviews and benchmark.</span></li>
           <li><b><i>02</i> <span>Wireframes and prototype</span></b><span>The whole credentialing flow mapped, screen by screen.</span></li>
@@ -17163,7 +17163,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="design">
       <div class="cs-wrap">
         <p class="ed-label">Design</p>
-        <h2 class="ed-h2">A cleaner feed, and a flow you can finish.</h2>
+        <h2 class="ed-h2">A cleaner feed, and a flow you can finish</h2>
         <div class="ed-lead"><p>I combined aesthetic and functional changes, all driven by what I saw in usability tests: modernize the look and feel, improve key features and <mark class="hl">streamline credentialing</mark> to raise completion.</p></div>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_shiftmed_before_2021_default}" alt="The 2021 app before the redesign: feed, My shifts and the first Instant Pay screens" loading="lazy"><figcaption>Before: the app as it was in 2021.</figcaption></figure>
         <figure class="ed-shot ed-shot--bare"><img src="${assets_shiftmed_after_v2_default}" alt="After: the new home feed and My shifts" loading="lazy"><figcaption>After: the home feed and My shifts. Profile progress, earnings ready for Instant Pay and recommended shifts, at a glance.</figcaption></figure>
@@ -17178,7 +17178,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="decisions">
       <div class="cs-wrap">
         <p class="ed-label">Decisions</p>
-        <h2 class="ed-h2">Decisions that shaped the app.</h2>
+        <h2 class="ed-h2">Decisions that shaped the app</h2>
 
         <div class="ed-sub-block ed-sub-block--first">
           <h3 class="ed-h4 ed-h4--big ed-h4--num">1. Credentialing as a guided, step-by-step flow</h3>
@@ -17211,7 +17211,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
     <section class="cs-section cs-section--tint ed-section" id="prototype">
       <div class="cs-wrap">
-        <h2 class="ed-h2">Prototype.</h2>
+        <h2 class="ed-h2">Prototype</h2>
         <p class="ed-sub">Credentialing and Instant Pay, end to end.</p>
         <figure class="ed-stage ed-stage--video"><video autoplay muted loop playsinline preload="metadata" poster="${assets_shiftmed_video_recorrido_v2_poster_default}" aria-label="App walkthrough: the credentialing steps, the home feed, a shift's details, My shifts and an Instant Pay transfer"><source src="https://lalapicoroso.com/assets/shiftmed/video/recorrido-v2.mp4" type="video/mp4"></video></figure>
       </div>
@@ -17220,7 +17220,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="outcomes">
       <div class="cs-wrap">
         <p class="ed-label">Outcomes</p>
-        <h2 class="ed-h2">What changed, <span class="accent">and what I learned.</span></h2>
+        <h2 class="ed-h2">What changed, <span class="accent">and what I learned</span></h2>
         <p class="ed-band__intro">The redesign moved the metric that mattered most, and the qualitative signals backed it up.</p>
         <div class="ed-band__cols">
           <ol class="ed-band__list ed-band__list--plain">
@@ -17253,7 +17253,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">\u2190 Back to portfolio</a>
         <p class="cs-eyebrow">Self-initiated \xB7 2026</p>
-        <h1 class="ed-title">Design, then <span class="accent">code.</span></h1>
+        <h1 class="ed-title">Design, then <span class="accent">code</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">Three products I designed and shipped myself: Filtro, a guide to specialty coffee in Buenos Aires; Open Seat, a job board for people who want to work in tech from Argentina; and REPS, the training log I use five days a week. The research here was the tools, not the users: there was no research team, so I taught myself the backend, the build and the deploy, and designed around what each one can actually do.</p>
@@ -17281,7 +17281,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section">
       <div class="cs-wrap">
         <p class="ed-label">Why these three</p>
-        <h2 class="ed-h2">The design and the build are the same job.</h2>
+        <h2 class="ed-h2">The design and the build are the same job</h2>
         <div class="ed-lead">
           <p>Every product here started from something I needed myself. Filtro came out of not knowing which caf\xE9 in Buenos Aires was worth the trip. Open Seat came out of a job search where half the postings never say whether you can apply from Argentina. REPS came out of a notebook I was tired of carrying to the gym.</p>
           <p>I designed them and then built them, in HTML, CSS and JavaScript. That changes the design: a component I cannot build does not go into the file, and a decision that looks fine on a screen but costs a week of work gets caught the same afternoon.</p>
@@ -17292,7 +17292,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="decisions">
       <div class="cs-wrap">
         <p class="ed-label">Decisions</p>
-        <h2 class="ed-h2">What shaped each one.</h2>
+        <h2 class="ed-h2">What shaped each one</h2>
 
         <div class="ed-sub-block ed-sub-block--first">
           <h3 class="ed-h4 ed-h4--big ed-h4--num">1. REPS: one screen, one set</h3>
@@ -17330,7 +17330,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="next">
       <div class="cs-wrap">
         <p class="ed-label">Still moving</p>
-        <h2 class="ed-h2">What is not finished.</h2>
+        <h2 class="ed-h2">What is not finished</h2>
         <div class="built-next">
           <div class="built-next__row">
             <p class="built-next__name"><a href="https://lalapicoroso.com/reps/prototype/" target="_blank" rel="noopener">REPS: clickable prototype \u2197</a></p>
@@ -17363,7 +17363,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">← Back to portfolio</a>
         <p class="cs-eyebrow">Insurance · Project retrospective</p>
-        <h1 class="ed-title">iúnigo: three projects, <span class="accent">revisited six years later.</span></h1>
+        <h1 class="ed-title">iúnigo: three projects, <span class="accent">revisited six years later</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">A retrospective on three projects at an Argentine insurtech: <mark class="hl">what the problem was, what I did, what changed, and what I can show for it</mark>. Written six years later, with the open questions left in.</p>
@@ -17393,7 +17393,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="setting">
       <div class="cs-wrap">
         <p class="ed-label">01 · Context</p>
-        <h2 class="ed-h2">The setting.</h2>
+        <h2 class="ed-h2">The setting</h2>
         <div class="ed-lead">
           <p>iúnigo sold insurance online, mostly car insurance. I was a senior product designer there from June 2019 to October 2020. Three pieces of work still hold up as stories I can tell with evidence: the car insurance quote flow, rent insurance and a home insurance exploration, and the account statement in the app.</p>
           <p>This is a retrospective, not a conventional case study. Where the evidence stops, the account stops too.</p>
@@ -17404,7 +17404,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="quote">
       <div class="cs-wrap">
         <p class="ed-label">02 · Project one</p>
-        <h2 class="ed-h2">The car insurance quote: <span class="accent">the map, the workshop, and one fix that shipped.</span></h2>
+        <h2 class="ed-h2">The car insurance quote: <span class="accent">the map, the workshop, and one fix that shipped</span></h2>
         <div class="ed-lead">
           <p>This was a flow that already existed and was losing people. People left before they ever saw a price. The team had usability test results and a journey map, but the friction points lived in different people's heads, and nobody had agreed which ones to fix first.</p>
         </div>
@@ -17443,7 +17443,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="workshop">
       <div class="cs-wrap">
         <p class="ed-label">From evidence to alignment</p>
-        <h2 class="ed-h2">Three hours to agree <span class="accent">what was worth fixing.</span></h2>
+        <h2 class="ed-h2">Three hours to agree <span class="accent">what was worth fixing</span></h2>
         <div class="ed-lead">
           <p>I designed and ran a three-hour ideation workshop for the car insurance team: five participants, with me as facilitator. We walked through the quote journey and its tested pain points, framed “how might we” questions, ran two rounds of ideas, clustered them by affinity, voted, and closed with an impact and effort matrix.</p>
         </div>
@@ -17484,7 +17484,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="caucion">
       <div class="cs-wrap">
         <p class="ed-label">03 · Project two</p>
-        <h2 class="ed-h2">Rent insurance, <span class="accent">and home insurance.</span></h2>
+        <h2 class="ed-h2">Rent insurance, <span class="accent">and home insurance</span></h2>
         <div class="ed-lead">
           <p>This one was a product that did not exist yet, and the decision whether to build it. I redesigned the flow for Seguro de Caución, rent insurance. Home insurance was a separate exploration of a new business opportunity, not a redesign of something that already existed.</p>
           <p>The Caución work survives as a landing page and a five-screen quote flow. The home insurance work reached a landing page built at five breakpoints, from 320 to 1680 pixels, before the exploration stopped.</p>
@@ -17496,7 +17496,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="statement">
       <div class="cs-wrap">
         <p class="ed-label">04 · Project three</p>
-        <h2 class="ed-h2">An account statement people <span class="accent">could understand and act on.</span></h2>
+        <h2 class="ed-h2">An account statement people <span class="accent">could understand and act on</span></h2>
         <div class="ed-lead">
           <p>Clients were calling the contact centre because they did not know when to pay or how much. The statement was hard to read, and to pay at all they had to leave the app. There was no way to pay inside it, and people were asking for other payment methods.</p>
           <p>I worked from contact-centre call themes and research, ran usability tests, and redesigned the section: what the statement says, the order it says it in, and how payment works. I handed over the redesign.</p>
@@ -17529,7 +17529,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="payments">
       <div class="cs-wrap">
         <p class="ed-label">05 · The payment flow</p>
-        <h2 class="ed-h2">Eight screens, <span class="accent">one understandable path.</span></h2>
+        <h2 class="ed-h2">Eight screens, <span class="accent">one understandable path</span></h2>
         <div class="ed-lead">
           <p>The redesign moves from the next instalment to history, receipt, methods, preferences, review, payment status and an overdue state of its own. The shipped app instead used accordions and mixed the overdue instalment into the same list as the healthy ones.</p>
           <p>My words run through it: Por vencer, Bonificada, Pagada, Vencida, Revisar y pagar, Ver comprobante. Money follows Argentine formatting: $ 6.083,46, with the space and comma. The state words are the quiet achievement; they read better, though we never tested that wording, so it is not proven better.</p>
@@ -17555,7 +17555,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="retrospective">
       <div class="cs-wrap">
         <p class="ed-label">06 · What I would do differently</p>
-        <h2 class="ed-h2">The part that is <span class="accent">still useful.</span></h2>
+        <h2 class="ed-h2">The part that is <span class="accent">still useful</span></h2>
         <ol class="ed-band__list ed-band__list--plain">
           <li><b><span>1. Measure the step before I touch it</span></b><span>A baseline export with a date takes an hour; six years later, it is the whole argument.</span></li>
           <li><b><span>2. Agree the measure before starting</span></b><span>“Drop-off at the plan screen” is not a measure until someone says by how much and by when.</span></li>
@@ -17572,7 +17572,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap cs-next__row">
         <div>
           <p class="cs-next__label">Next case</p>
-          <a class="cs-next__link" href="#/work/built">Design, then code. <i aria-hidden="true">→</i></a>
+          <a class="cs-next__link" href="#/work/built">Design, then code <i aria-hidden="true">→</i></a>
           <p class="cs-next__desc">Three self-initiated products designed and built in code</p>
         </div>
       </div>
@@ -17584,7 +17584,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       <div class="cs-wrap">
         <a class="cs-back" href="#/home/work">← Back to portfolio</a>
         <p class="cs-eyebrow">Food delivery · Project retrospective</p>
-        <h1 class="ed-title">PedidosYa: the cost of an order, <span class="accent">clear before the last tap.</span></h1>
+        <h1 class="ed-title">PedidosYa: the cost of an order, <span class="accent">clear before the last tap</span></h1>
         <div class="ed-hero__grid">
           <div>
             <p class="ed-intro">A short retrospective on the cart and checkout of a food-delivery app: where the price is explained, when payment options appear, and what can still be changed before the order is sent.</p>
@@ -17615,13 +17615,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="setting">
       <div class="cs-wrap">
         <p class="ed-label">01 · Scope and evidence</p>
-        <h2 class="ed-h2">Many decisions, very little room.</h2>
+        <h2 class="ed-h2">Many decisions, very little room</h2>
         <div class="ed-lead">
           <p>A cart and a checkout hold a lot in a small space: a basket that keeps changing, discounts, delivery, a payment method and the details of the drop-off. My work on this product covered three things: the cart redesign, more payment options, and the coupon system. All three shipped.</p>
           <p>This is a retrospective, and a short one. What survives is the design files, not captures of the live app, so the account follows the screens: <mark class="hl">what each one shows, and the decision it documents</mark>.</p>
         </div>
         <aside class="lp-iunigo-evidence">
-          <h3>What this case can show, and what it cannot.</h3>
+          <h3>What this case can show, and what it cannot</h3>
           <p>The cart redesign, the payment options and the coupon system shipped. The screens here are my design files, and they document how prices, payment options and the final review were organised; the live app may have differed in details. No impact measurements survive in this material, so nothing here claims a change in conversion or abandonment. The amounts on the screens are sample values and do not add up to the total shown.</p>
         </aside>
       </div>
@@ -17630,7 +17630,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="cart">
       <div class="cs-wrap">
         <p class="ed-label">02 · The cart</p>
-        <h2 class="ed-h2">A cart that explains the price.</h2>
+        <h2 class="ed-h2">A cart that explains the price</h2>
         <div class="py-split">
           <figure><a href="./assets/pedidosya/cart.webp" target="_blank" rel="noopener" aria-label="Open the cart screen, full size"><img src="./assets/pedidosya/cart.webp" width="750" height="1724" loading="lazy" alt="Mi pedido: two items, one showing $100 beside a struck-through $150, an upsell for a soft drink, the breakdown and the total"></a><figcaption>Mi pedido · the cart.</figcaption></figure>
           <ol class="py-notes">
@@ -17646,7 +17646,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="payment">
       <div class="cs-wrap">
         <p class="ed-label">03 · Payment options</p>
-        <h2 class="ed-h2">Payment shows up before the checkout.</h2>
+        <h2 class="ed-h2">Payment shows up before the checkout</h2>
         <div class="py-split">
           <div class="py-duo">
             <figure><a href="./assets/pedidosya/list.webp" target="_blank" rel="noopener" aria-label="Open the restaurant list screen, full size"><img src="./assets/pedidosya/list.webp" width="750" height="1334" loading="lazy" alt="Restaurant list with a search field and a Filtros button inside it"></a><figcaption>The list · Filtros sits inside the search field.</figcaption></figure>
@@ -17664,7 +17664,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section ed-section" id="checkout">
       <div class="cs-wrap">
         <p class="ed-label">04 · The checkout</p>
-        <h2 class="ed-h2">The last step keeps the customer in control.</h2>
+        <h2 class="ed-h2">The last step keeps the customer in control</h2>
         <div class="py-split">
           <figure><a href="./assets/pedidosya/checkout.webp" target="_blank" rel="noopener" aria-label="Open the checkout screen, full size"><img src="./assets/pedidosya/checkout.webp" width="507" height="1920" loading="lazy" alt="¡Último paso!: order breakdown, Agregar cupón, total, wallet refund, tip, donation, contactless delivery, delivery details with Editar buttons, a note to the restaurant and Enviar pedido"></a><figcaption>¡Último paso! · the full checkout, top to bottom.</figcaption></figure>
           <ol class="py-notes">
@@ -17680,7 +17680,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="cs-section cs-section--tint ed-section" id="after">
       <div class="cs-wrap">
         <p class="ed-label">05 · Around the checkout</p>
-        <h2 class="ed-h2">Before and after sending the order.</h2>
+        <h2 class="ed-h2">Before and after sending the order</h2>
         <div class="ed-lead">
           <p>I also designed the delivery-time selection and the order confirmation. The two order-status screens are here for context: they show where the flow continues, and they are not part of my work.</p>
         </div>
@@ -17697,7 +17697,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     <section class="ed-band" id="retrospective">
       <div class="cs-wrap">
         <p class="ed-label">06 · Looking back</p>
-        <h2 class="ed-h2">What these screens can show.</h2>
+        <h2 class="ed-h2">What these screens can show</h2>
         <ol class="ed-band__list ed-band__list--plain">
           <li><b><span>1. The price explains itself</span></b><span>Original and discounted prices share a line in the cart, and the breakdown is itemised before the total.</span></li>
           <li><b><span>2. Payment constraints come early</span></b><span>Payment methods are a filter on the restaurant list, not a discovery at the last step.</span></li>
