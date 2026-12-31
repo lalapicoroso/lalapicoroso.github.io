@@ -129,7 +129,7 @@
   var projectTitles = {
     'plazo-fijo': 'Agentic term deposits', dialpad: 'Dialpad', yuda: 'Yuda',
     kavak: 'Kavak Capital', shiftmed: 'ShiftMed', plei: 'Plei',
-    built: 'Design, then code.', iunigo: 'iúnigo, revisited.', pedidosya: 'PedidosYa', clip: 'Socios Clip'
+    built: 'Design, then code', iunigo: 'iúnigo, revisited', pedidosya: 'PedidosYa', clip: 'Socios Clip'
   };
   function updateNextProject() {
     var match = window.location.hash.match(/^#\/work\/([^/]+)/);
@@ -407,7 +407,7 @@
     var head = element('h2', 'lab-home__title');
     var cta = element('a', 'lab-home__cta', 'Enter the Lab');
     section.id = 'lab';
-    head.innerHTML = 'A free space for experiments I design, code and <span class="lab-mark">ship myself.</span>';
+    head.innerHTML = 'A free space for experiments I design, code and <span class="lab-mark">ship myself</span>';
     cta.href = labRoute;
     wrap.appendChild(labLogo());
     wrap.appendChild(head);
@@ -740,7 +740,7 @@
     }
 
     /* Context and research now answer one question together instead of opening two disconnected sections. */
-    var context = storySection('lp-dp-context', '01 · The tension', 'A conversation needs your attention. The workflow asks for more.');
+    var context = storySection('lp-dp-context', '01 · The tension', 'A conversation needs your attention. The workflow asks for more');
     var contextGrid = element('div', 'lp-dp-context__grid');
     var problemCopy = problem.querySelector('.ed-lead');
     var researchCopy = research.querySelector('.ed-lead > p');
@@ -757,15 +757,15 @@
 
     var chapterCopy = [
       {
-        title: 'Make room for the conversation.',
+        title: 'Make room for the conversation',
         bridge: 'Once people could stay with the call, they also needed to understand how the AI interpreted it.'
       },
       {
-        title: 'Make the AI’s reading understandable at a glance.',
+        title: 'Make the AI’s reading understandable at a glance',
         bridge: 'Understanding the call was only half the job. The output also had to help with what came next.'
       },
       {
-        title: 'Turn the call into a useful next step.',
+        title: 'Turn the call into a useful next step',
         bridge: 'The interactions stayed familiar because the decisions extended the same underlying system.'
       }
     ];
@@ -807,10 +807,10 @@
     var prototypeLabel = prototype.querySelector('.ed-label');
     if (prototypeLabel) prototypeLabel.textContent = 'The flow';
     var prototypeTitle = prototype.querySelector('.ed-h2');
-    if (prototypeTitle) prototypeTitle.textContent = 'From the call to a clear next step.';
+    if (prototypeTitle) prototypeTitle.textContent = 'From the call to a clear next step';
 
     /* Principles and contributions explain the same consequence: the work became reusable beyond one feature. */
-    var system = storySection('lp-dp-system', '05 · The system behind the decisions', 'The patterns had to outlive the feature.');
+    var system = storySection('lp-dp-system', '05 · The system behind the decisions', 'The patterns had to outlive the feature');
     var systemIntro = element('p', 'lp-dp-system__intro', 'Five principles guided the interactions. Extending the Design System made those decisions recognizable, reusable and easier for other teams to ship.');
     system.wrap.appendChild(systemIntro);
     var principleItems = principles.querySelectorAll('.ed-band__list > li');
@@ -837,7 +837,7 @@
     });
     system.wrap.appendChild(contributions);
 
-    var result = storySection('lp-dp-results', '06 · Launched product · team outcome', 'The design reached everyday conversations.');
+    var result = storySection('lp-dp-results', '06 · Launched product · team outcome', 'The design reached everyday conversations');
     var resultRow = element('div', 'lp-dp-result');
     resultRow.appendChild(element('strong', 'lp-dp-result__number', '100K+'));
     resultRow.appendChild(element('p', 'lp-dp-result__text', 'users with real-time transcription and AI summaries, across web and mobile.'));
@@ -952,7 +952,7 @@
     proposal.id = 'system-proposal';
     var proposalWrap = element('div', 'cs-wrap');
     proposalWrap.appendChild(element('p', 'ed-label', '09 · Planned refinement, completed later'));
-    proposalWrap.appendChild(element('h2', 'ed-h2', 'A proposed refinement, separate from the tested version.'));
+    proposalWrap.appendChild(element('h2', 'ed-h2', 'A proposed refinement, separate from the tested version'));
     proposalWrap.appendChild(element('p', 'ed-lead', 'This direction was already planned and underway during the project, but we did not get to complete it then. I finished the refinement afterwards. It is presented here separately from the version tested with participants.'));
     var proposalBody = system.cloneNode(true);
     proposalBody.classList.add('lp-yuda-proposal__body');
@@ -1149,7 +1149,7 @@
     var title = main.querySelector('.ed-title');
     if (title) {
       var revisedTitle = element('h1', 'ed-title lp-iunigo-title', 'iúnigo: four launches, ');
-      revisedTitle.appendChild(element('span', 'accent', 'revisited six years later.'));
+      revisedTitle.appendChild(element('span', 'accent', 'revisited six years later'));
       title.after(revisedTitle);
       off(title);
     }
@@ -1170,7 +1170,7 @@
     var wrap = main.querySelector('#setting .cs-wrap');
     if (wrap) {
       var note = element('aside', 'lp-iunigo-evidence');
-      note.appendChild(element('h3', '', 'What shipped — and what this case can show.'));
+      note.appendChild(element('h3', '', 'What shipped — and what this case can show'));
       note.appendChild(element('p', '', 'Car quotation, surety insurance, Home insurance, and statements and payments all launched. The quote-flow result is qualitative; the payment screens below document my delivered design; Home insurance has no surviving capture in this case.'));
       wrap.appendChild(note);
     }
@@ -1205,7 +1205,7 @@
     if (evidence) {
       var evidenceTitle = evidence.querySelector('h3');
       var evidenceCopy = evidence.querySelector('p');
-      if (evidenceTitle) evidenceTitle.textContent = 'Evidence, decisions and limits.';
+      if (evidenceTitle) evidenceTitle.textContent = 'Evidence, decisions and limits';
       if (evidenceCopy) evidenceCopy.textContent = 'Product data and usability testing informed the cart, checkout and coupon decisions. The original metrics, test samples and detailed findings are not in the surviving material, so this account does not assign a result to any one screen. The cart redesign, payment options and coupon system shipped, although the live app may have differed in details. No impact measurements survive; the amounts in these design files are sample values and do not add up to the total shown.';
     }
 
@@ -1213,7 +1213,7 @@
     var retrospective = main.querySelector('#retrospective .cs-wrap');
     if (retrospective) {
       var learning = element('aside', 'lp-iunigo-evidence lp-py-learning');
-      learning.appendChild(element('h3', '', 'The principle I would carry forward.'));
+      learning.appendChild(element('h3', '', 'The principle I would carry forward'));
       learning.appendChild(element('p', '', 'A short checkout is not necessarily a clear one. Show the cost, surface constraints early and let people change their choices without starting over.'));
       retrospective.appendChild(learning);
     }
@@ -1229,53 +1229,53 @@
       question: 'How could insurance feel clearer before buying — and when it was time to pay?',
       status: 'Four initiatives shipped · retrospective with partial surviving evidence',
       sections: {
-        setting: ['01 · Scope and evidence', 'Four launches. Three connected stories.'],
-        quote: ['02 · Car quotation', 'People were asked for a phone number before seeing a price.'],
-        workshop: ['From evidence to alignment', 'One workshop. A smaller change worth shipping.'],
-        caucion: ['03 · Surety and home insurance', 'Two new products, with different surviving evidence.'],
-        statement: ['04 · Statements and payments', 'Make the amount, the due date and the next action clear.'],
-        payments: ['05 · The delivered design', 'Eight screens. One payment journey.'],
-        retrospective: ['06 · Looking back', 'What I would carry into the next project.']
+        setting: ['01 · Scope and evidence', 'Four launches. Three connected stories'],
+        quote: ['02 · Car quotation', 'People were asked for a phone number before seeing a price'],
+        workshop: ['From evidence to alignment', 'One workshop. A smaller change worth shipping'],
+        caucion: ['03 · Surety and home insurance', 'Two new products, with different surviving evidence'],
+        statement: ['04 · Statements and payments', 'Make the amount, the due date and the next action clear'],
+        payments: ['05 · The delivered design', 'Eight screens. One payment journey'],
+        retrospective: ['06 · Looking back', 'What I would carry into the next project']
       }
     },
     'plazo-fijo': {
       question: 'How might a bank help people set money aside without making them feel they lose control?',
       status: 'Proof of concept · not shipped or measured',
       sections: {
-        problem: ['01 · The brief', 'The product was available. The motivation wasn’t.'],
-        exploration: ['02 · First exploration', 'Start with what people could afford to set aside.'],
-        pivot: ['03 · The pivot', 'The flow worked. The math still belonged to the user.'],
-        decisions: ['04 · Designing trust', 'The agent could suggest. The person would decide.'],
-        prototype: ['05 · The working concept', 'See how the agent earns trust.'],
-        whatsapp: ['06 · Another channel', 'The same rules, inside WhatsApp’s constraints.'],
-        outcomes: ['07 · What remains to learn', 'A proof of concept, ready to test.']
+        problem: ['01 · The brief', 'The product was available. The motivation wasn’t'],
+        exploration: ['02 · First exploration', 'Start with what people could afford to set aside'],
+        pivot: ['03 · The pivot', 'The flow worked. The math still belonged to the user'],
+        decisions: ['04 · Designing trust', 'The agent could suggest. The person would decide'],
+        prototype: ['05 · The working concept', 'See how the agent earns trust'],
+        whatsapp: ['06 · Another channel', 'The same rules, inside WhatsApp’s constraints'],
+        outcomes: ['07 · What remains to learn', 'A proof of concept, ready to test']
       }
     },
     yuda: {
       question: 'How do you design trust on both sides of a marketplace?',
       status: 'Unlaunched · high-fidelity prototype tests with 12 participants',
       sections: {
-        problem: ['01 · Two sides, one trust problem', 'People needed confidence. Professionals needed credibility.'],
-        research: ['02 · Research', 'Different needs. The same uncertainty.'],
-        design: ['03 · Two apps, one marketplace', 'Design the action each side needs next.'],
-        system: ['04 · The shared foundation', 'One system for the two tested apps.'],
-        prototype: ['05 · The tested flows', 'See what each group put to the test.'],
-        testing: ['06 · Prototype evidence', 'The value landed. Quoting exposed the gap.'],
-        outcomes: ['07 · Where this leaves the product', 'Trust was designed, not measured.'],
-        'next-steps': ['08 · Next steps', 'What I would improve next.']
+        problem: ['01 · Two sides, one trust problem', 'People needed confidence. Professionals needed credibility'],
+        research: ['02 · Research', 'Different needs. The same uncertainty'],
+        design: ['03 · Two apps, one marketplace', 'Design the action each side needs next'],
+        system: ['04 · The shared foundation', 'One system for the two tested apps'],
+        prototype: ['05 · The tested flows', 'See what each group put to the test'],
+        testing: ['06 · Prototype evidence', 'The value landed. Quoting exposed the gap'],
+        outcomes: ['07 · Where this leaves the product', 'Trust was designed, not measured'],
+        'next-steps': ['08 · Next steps', 'What I would improve next']
       },
-      chapters: ['Make trust visible before booking.', 'Put the next urgent action first.'],
+      chapters: ['Make trust visible before booking', 'Put the next urgent action first'],
       bridge: ['research', 'The answer had to work on both sides, without becoming two disconnected products.']
     },
     kavak: {
       question: 'What would it take to manage a car loan without calling?',
       status: 'Launched September 2022 · research with 16 participants',
       sections: {
-        problem: ['01 · The problem behind the calls', 'The app was missing the answers people called for.'],
-        research: ['02 · From calls to a shared direction', 'Listen first. Decide together. Test with users.'],
-        design: ['03 · The section takes shape', 'Sketch in the open, then refine what tested well.'],
-        prototype: ['04 · The self-service experience', 'Payments, insurance and account details in one place.'],
-        outcomes: ['05 · After launch', 'Fewer reasons to call. More control in the app.']
+        problem: ['01 · The problem behind the calls', 'The app was missing the answers people called for'],
+        research: ['02 · From calls to a shared direction', 'Listen first. Decide together. Test with users'],
+        design: ['03 · The section takes shape', 'Sketch in the open, then refine what tested well'],
+        prototype: ['04 · The self-service experience', 'Payments, insurance and account details in one place'],
+        outcomes: ['05 · After launch', 'Fewer reasons to call. More control in the app']
       },
       bridge: ['research', 'The tested flows became the backbone of the new section.']
     },
@@ -1283,25 +1283,25 @@
       question: 'What stops a caregiver from getting to their first shift—and coming back?',
       status: 'Launched redesign · 30% relative increase in credentialing completion',
       sections: {
-        problem: ['01 · Two leaks in the journey', 'Getting cleared to work—and getting paid—were harder than they should be.'],
-        research: ['02 · Listening to heavy users', 'The friction was practical, not theoretical.'],
-        design: ['03 · A clearer starting point', 'Make progress and earnings visible from the home feed.'],
-        decisions: ['04 · Three product decisions', 'Remove the steps that made people stop.'],
-        prototype: ['05 · End to end', 'Credentialing and Instant Pay, connected.'],
-        outcomes: ['06 · Results & learning', 'Completion improved. The biggest gains came from removing friction.']
+        problem: ['01 · Two leaks in the journey', 'Getting cleared to work—and getting paid—were harder than they should be'],
+        research: ['02 · Listening to heavy users', 'The friction was practical, not theoretical'],
+        design: ['03 · A clearer starting point', 'Make progress and earnings visible from the home feed'],
+        decisions: ['04 · Three product decisions', 'Remove the steps that made people stop'],
+        prototype: ['05 · End to end', 'Credentialing and Instant Pay, connected'],
+        outcomes: ['06 · Results & learning', 'Completion improved. The biggest gains came from removing friction']
       },
-      chapters: ['Make the next document obvious.', 'Make the whole app easier to navigate.', 'Make pay feel as familiar as the apps people already use.'],
+      chapters: ['Make the next document obvious', 'Make the whole app easier to navigate', 'Make pay feel as familiar as the apps people already use'],
       bridge: ['research', 'The redesign focused on the two moments where people dropped off.']
     },
     plei: {
       question: 'How do you make match-day operations clear when everything is happening at once?',
       status: 'Implemented dashboard · qualitative feedback, no precise metrics',
       sections: {
-        problem: ['01 · Match day, before the dashboard', 'The operation lived in too many places at once.'],
-        research: ['02 · Designing under pressure', 'Prioritize what staff need when there’s no time to think.'],
-        design: ['03 · One operational picture', 'Games, players and fields—readable at a glance.'],
-        prototype: ['04 · The working flow', 'From choosing a facility to handling a cancellation.'],
-        outcomes: ['05 · What changed', 'Less manual coordination. Clearer match days.']
+        problem: ['01 · Match day, before the dashboard', 'The operation lived in too many places at once'],
+        research: ['02 · Designing under pressure', 'Prioritize what staff need when there’s no time to think'],
+        design: ['03 · One operational picture', 'Games, players and fields—readable at a glance'],
+        prototype: ['04 · The working flow', 'From choosing a facility to handling a cancellation'],
+        outcomes: ['05 · What changed', 'Less manual coordination. Clearer match days']
       },
       bridge: ['research', 'Five flows survived prioritization. Everything else could wait.']
     }
@@ -1355,7 +1355,7 @@
       var designWrap = main.querySelector('#design .cs-wrap');
       if (designWrap) {
         var note = element('div', 'lp-system-note');
-        note.appendChild(element('h3', '', 'The Design System stayed shared.'));
+        note.appendChild(element('h3', '', 'The Design System stayed shared'));
         note.appendChild(element('p', '', 'Weekly check-ins with the Design System team kept the new section coherent with the app; its new components supported other teams in their own projects.'));
         designWrap.appendChild(note);
       }
